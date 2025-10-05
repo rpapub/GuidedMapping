@@ -1,0 +1,21 @@
+{
+  "id": "MSG-0001",
+  "subject": "Q1 Budget Review Meeting",
+  "from": {
+    "address": "user1@example.com"
+  },
+  "to": [
+    "user2@example.com",
+    "user3@example.com"
+  ],
+  "receivedDateTime": "2025-03-15T09:30:00Z",
+  "isRead": true,
+  "hasAttachments": true,
+  "attachments": [
+    {
+      "id": "MSGA-0001",
+      "name": "Q1_Budget_Summary.xlsx",
+      "size": 524288
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaxRule",
+  "description": "Schema for a tax rule",
+  "type": "object",
+  "properties": {
+    "jurisdiction": {
+      "type": "string"
+    },
+    "rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": ["vat", "sales"]
+    },
+    "appliesTo": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["standard", "reduced", "exempt"]
+      }
+    }
+  },
+  "required": ["jurisdiction", "rate", "type", "appliesTo"]
+}

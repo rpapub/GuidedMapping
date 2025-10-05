@@ -1,0 +1,122 @@
+[
+  {
+    "employeeId": "USR-0001",
+    "date": "2025-03-15",
+    "project": "PRJ-Budget-2025",
+    "task": "Q1 Financial Analysis",
+    "hours": 8,
+    "notes": "Completed budget variance analysis for Q1"
+  },
+  {
+    "employeeId": "USR-0001",
+    "date": "2025-03-16",
+    "project": "PRJ-Budget-2025",
+    "task": "Financial Reporting",
+    "hours": 7,
+    "notes": "Prepared executive summary report"
+  },
+  {
+    "employeeId": "USR-0002",
+    "date": "2025-04-10",
+    "project": "PRJ-Launch-Phoenix",
+    "task": "Campaign Strategy",
+    "hours": 6,
+    "notes": "Developed marketing campaign strategy for new product launch"
+  },
+  {
+    "employeeId": "USR-0002",
+    "date": "2025-04-11",
+    "project": "PRJ-Launch-Phoenix",
+    "task": "Content Creation",
+    "hours": 8,
+    "notes": "Created marketing materials and social media content"
+  },
+  {
+    "employeeId": "USR-0003",
+    "date": "2025-05-05",
+    "project": "PRJ-Infrastructure",
+    "task": "Maintenance Planning",
+    "hours": 5,
+    "notes": "Planned infrastructure maintenance schedule"
+  },
+  {
+    "employeeId": "USR-0003",
+    "date": "2025-05-07",
+    "project": "PRJ-Infrastructure",
+    "task": "System Upgrade",
+    "hours": 10,
+    "notes": "Executed system upgrade during maintenance window"
+  },
+  {
+    "employeeId": "USR-0004",
+    "date": "2025-07-20",
+    "project": "PRJ-Onboarding",
+    "task": "New Hire Setup",
+    "hours": 6,
+    "notes": "Coordinated onboarding for 3 new employees"
+  },
+  {
+    "employeeId": "USR-0005",
+    "date": "2025-06-12",
+    "project": "PRJ-Security",
+    "task": "Incident Response",
+    "hours": 9,
+    "notes": "Handled security breach and implemented fixes"
+  },
+  {
+    "employeeId": "USR-0005",
+    "date": "2025-03-15",
+    "project": "PRJ-Network",
+    "task": "Network Troubleshooting",
+    "hours": 7,
+    "notes": "Resolved connectivity issues in Building-A"
+  },
+  {
+    "employeeId": "USR-0006",
+    "date": "2025-04-28",
+    "project": "PRJ-Sales-Q2",
+    "task": "Sales Forecasting",
+    "hours": 8,
+    "notes": "Prepared Q2 sales forecast and analysis"
+  },
+  {
+    "employeeId": "USR-0006",
+    "date": "2025-04-29",
+    "project": "PRJ-Sales-Q2",
+    "task": "Client Meetings",
+    "hours": 6,
+    "notes": "Met with key clients to discuss Q2 opportunities"
+  },
+  {
+    "employeeId": "USR-0007",
+    "date": "2025-08-15",
+    "project": "PRJ-CRM-Bug",
+    "task": "Bug Investigation",
+    "hours": 5,
+    "notes": "Investigated and documented CRM bug in marketing module"
+  },
+  {
+    "employeeId": "USR-0007",
+    "date": "2025-08-16",
+    "project": "PRJ-CRM-Bug",
+    "task": "Bug Fix Deployment",
+    "hours": 4,
+    "notes": "Deployed workaround and communicated to users"
+  },
+  {
+    "employeeId": "USR-0005",
+    "date": "2025-09-01",
+    "project": "PRJ-DB-Upgrade",
+    "task": "Database Planning",
+    "hours": 7,
+    "notes": "Planned PostgreSQL upgrade strategy and timeline"
+  },
+  {
+    "employeeId": "USR-0003",
+    "date": "2025-08-28",
+    "project": "PRJ-Procurement",
+    "task": "Vendor Management",
+    "hours": 6,
+    "notes": "Coordinated with suppliers for Q4 orders"
+  }
+]

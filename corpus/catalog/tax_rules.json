@@ -1,0 +1,76 @@
+[
+  {
+    "jurisdiction": "US-Federal",
+    "rate": 0.00,
+    "type": "sales",
+    "appliesTo": [
+      "standard",
+      "reduced",
+      "exempt"
+    ]
+  },
+  {
+    "jurisdiction": "US-CA",
+    "rate": 0.0725,
+    "type": "sales",
+    "appliesTo": [
+      "standard"
+    ]
+  },
+  {
+    "jurisdiction": "US-CA",
+    "rate": 0.04,
+    "type": "sales",
+    "appliesTo": [
+      "reduced"
+    ]
+  },
+  {
+    "jurisdiction": "US-NY",
+    "rate": 0.08,
+    "type": "sales",
+    "appliesTo": [
+      "standard"
+    ]
+  },
+  {
+    "jurisdiction": "US-NY",
+    "rate": 0.04,
+    "type": "sales",
+    "appliesTo": [
+      "reduced"
+    ]
+  },
+  {
+    "jurisdiction": "EU-DE",
+    "rate": 0.19,
+    "type": "vat",
+    "appliesTo": [
+      "standard"
+    ]
+  },
+  {
+    "jurisdiction": "EU-DE",
+    "rate": 0.07,
+    "type": "vat",
+    "appliesTo": [
+      "reduced"
+    ]
+  },
+  {
+    "jurisdiction": "EU-FR",
+    "rate": 0.20,
+    "type": "vat",
+    "appliesTo": [
+      "standard"
+    ]
+  },
+  {
+    "jurisdiction": "EU-FR",
+    "rate": 0.055,
+    "type": "vat",
+    "appliesTo": [
+      "reduced"
+    ]
+  }
+]

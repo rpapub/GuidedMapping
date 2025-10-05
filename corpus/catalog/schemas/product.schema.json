@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product",
+  "description": "Schema for a product catalog entry",
+  "type": "object",
+  "properties": {
+    "sku": {
+      "type": "string",
+      "pattern": "^SKU-\\d{4}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "taxClass": {
+      "type": "string",
+      "enum": ["standard", "reduced", "exempt"]
+    }
+  },
+  "required": ["sku", "name", "category", "unit", "active", "taxClass"]
+}

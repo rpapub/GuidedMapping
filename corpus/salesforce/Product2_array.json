@@ -1,0 +1,86 @@
+[
+  {
+    "Id": "01txx00000IJKL1AAP",
+    "Name": "Enterprise Platform License",
+    "ProductCode": "EPL-001",
+    "Family": "Software",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKL2AAP",
+    "Name": "Professional Services - Implementation",
+    "ProductCode": "PS-IMP-001",
+    "Family": "Services",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKL3AAP",
+    "Name": "Premium Support Package",
+    "ProductCode": "SUP-PREM-001",
+    "Family": "Support",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKL4AAP",
+    "Name": "Standard Platform License",
+    "ProductCode": "SPL-001",
+    "Family": "Software",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKL5AAP",
+    "Name": "Analytics Module Add-on",
+    "ProductCode": "ANA-MOD-001",
+    "Family": "Software",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKL6AAP",
+    "Name": "Training Workshop - Advanced",
+    "ProductCode": "TRN-ADV-001",
+    "Family": "Services",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKL7AAP",
+    "Name": "API Integration Package",
+    "ProductCode": "API-INT-001",
+    "Family": "Software",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKL8AAP",
+    "Name": "Basic Support Package",
+    "ProductCode": "SUP-BASIC-001",
+    "Family": "Support",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKL9AAP",
+    "Name": "Mobile App License",
+    "ProductCode": "MOB-LIC-001",
+    "Family": "Software",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKLAAP",
+    "Name": "Consulting Services - Hourly",
+    "ProductCode": "CS-HOUR-001",
+    "Family": "Services",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKLBAP",
+    "Name": "Data Migration Service",
+    "ProductCode": "DMS-001",
+    "Family": "Services",
+    "IsActive": true
+  },
+  {
+    "Id": "01txx00000IJKLCAP",
+    "Name": "Legacy Integration Module",
+    "ProductCode": "LEG-INT-001",
+    "Family": "Software",
+    "IsActive": false
+  }
+]

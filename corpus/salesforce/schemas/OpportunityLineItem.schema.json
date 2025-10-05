@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpportunityLineItem",
+  "description": "Salesforce OpportunityLineItem standard object schema",
+  "type": "object",
+  "properties": {
+    "Id": {
+      "type": "string",
+      "pattern": "^00k[a-zA-Z0-9]{15}$",
+      "description": "18-character Salesforce ID"
+    },
+    "OpportunityId": {
+      "type": "string",
+      "pattern": "^006[a-zA-Z0-9]{15}$",
+      "description": "Opportunity ID"
+    },
+    "Product2Id": {
+      "type": "string",
+      "pattern": "^01t[a-zA-Z0-9]{15}$",
+      "description": "Product ID"
+    },
+    "Quantity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "UnitPrice": {
+      "type": "number",
+      "minimum": 0
+    },
+    "TotalPrice": {
+      "type": "number",
+      "minimum": 0
+    },
+    "CurrencyIsoCode": {
+      "type": "string",
+      "enum": ["USD", "EUR", "GBP", "JPY", "CAD"]
+    }
+  },
+  "required": ["Id", "OpportunityId", "Product2Id", "Quantity", "UnitPrice", "TotalPrice"]
+}

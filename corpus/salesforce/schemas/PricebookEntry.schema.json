@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PricebookEntry",
+  "description": "Salesforce PricebookEntry standard object schema",
+  "type": "object",
+  "properties": {
+    "Id": {
+      "type": "string",
+      "pattern": "^01u[a-zA-Z0-9]{15}$",
+      "description": "18-character Salesforce ID"
+    },
+    "Product2Id": {
+      "type": "string",
+      "pattern": "^01t[a-zA-Z0-9]{15}$",
+      "description": "Product ID"
+    },
+    "Pricebook2Id": {
+      "type": "string",
+      "pattern": "^01s[a-zA-Z0-9]{15}$",
+      "description": "Pricebook ID"
+    },
+    "UnitPrice": {
+      "type": "number",
+      "minimum": 0
+    },
+    "CurrencyIsoCode": {
+      "type": "string",
+      "enum": ["USD", "EUR", "GBP", "JPY", "CAD"]
+    },
+    "IsActive": {
+      "type": "boolean"
+    }
+  },
+  "required": ["Id", "Product2Id", "Pricebook2Id", "UnitPrice", "IsActive"]
+}

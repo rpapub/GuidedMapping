@@ -1,0 +1,110 @@
+[
+  {
+    "id": "USR-0001",
+    "name": "Alice Johnson",
+    "email": "user1@example.com",
+    "dept": "Finance",
+    "managerId": "USR-0008",
+    "startDate": "2020-03-15",
+    "status": "active"
+  },
+  {
+    "id": "USR-0002",
+    "name": "Bob Smith",
+    "email": "user2@example.com",
+    "dept": "Marketing",
+    "managerId": "USR-0009",
+    "startDate": "2019-07-22",
+    "status": "active"
+  },
+  {
+    "id": "USR-0003",
+    "name": "Carol Davis",
+    "email": "user3@example.com",
+    "dept": "Operations",
+    "managerId": "USR-0010",
+    "startDate": "2021-01-10",
+    "status": "active"
+  },
+  {
+    "id": "USR-0004",
+    "name": "David Martinez",
+    "email": "user4@example.com",
+    "dept": "HR",
+    "managerId": "USR-0008",
+    "startDate": "2018-11-05",
+    "status": "active"
+  },
+  {
+    "id": "USR-0005",
+    "name": "Emma Wilson",
+    "email": "user5@example.com",
+    "dept": "IT",
+    "managerId": "USR-0009",
+    "startDate": "2022-02-14",
+    "status": "active"
+  },
+  {
+    "id": "USR-0006",
+    "name": "Frank Thomas",
+    "email": "user6@example.com",
+    "dept": "Sales",
+    "managerId": "USR-0010",
+    "startDate": "2020-09-01",
+    "status": "active"
+  },
+  {
+    "id": "USR-0007",
+    "name": "Grace Lee",
+    "email": "user7@example.com",
+    "dept": "IT",
+    "managerId": "USR-0009",
+    "startDate": "2021-06-18",
+    "status": "active"
+  },
+  {
+    "id": "USR-0008",
+    "name": "Henry Brown",
+    "email": "user8@example.com",
+    "dept": "Executive",
+    "managerId": null,
+    "startDate": "2015-04-01",
+    "status": "active"
+  },
+  {
+    "id": "USR-0009",
+    "name": "Irene Garcia",
+    "email": "user9@example.com",
+    "dept": "Executive",
+    "managerId": null,
+    "startDate": "2016-08-12",
+    "status": "active"
+  },
+  {
+    "id": "USR-0010",
+    "name": "Jack Robinson",
+    "email": "user10@example.com",
+    "dept": "Executive",
+    "managerId": null,
+    "startDate": "2017-01-20",
+    "status": "active"
+  },
+  {
+    "id": "USR-0011",
+    "name": "Karen White",
+    "email": "user11@example.com",
+    "dept": "Marketing",
+    "managerId": "USR-0009",
+    "startDate": "2019-05-30",
+    "status": "inactive"
+  },
+  {
+    "id": "USR-0012",
+    "name": "Leo Harris",
+    "email": "user12@example.com",
+    "dept": "Sales",
+    "managerId": "USR-0010",
+    "startDate": "2018-03-12",
+    "status": "inactive"
+  }
+]

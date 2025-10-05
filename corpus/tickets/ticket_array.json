@@ -1,0 +1,152 @@
+[
+  {
+    "id": "TKT-0001",
+    "type": "incident",
+    "priority": "high",
+    "status": "in_progress",
+    "requesterId": "USR-0001",
+    "assigneeId": "USR-0005",
+    "createdAt": "2025-03-15T10:30:00Z",
+    "updatedAt": "2025-03-16T14:20:00Z",
+    "tags": ["network", "connectivity"],
+    "custom": {
+      "department": "IT",
+      "location": "Building-A"
+    }
+  },
+  {
+    "id": "TKT-0002",
+    "type": "request",
+    "priority": "medium",
+    "status": "new",
+    "requesterId": "USR-0002",
+    "assigneeId": "USR-0006",
+    "createdAt": "2025-04-10T09:15:00Z",
+    "updatedAt": "2025-04-10T09:15:00Z",
+    "tags": ["software", "access"],
+    "custom": {
+      "department": "HR",
+      "softwareName": "SAP"
+    }
+  },
+  {
+    "id": "TKT-0003",
+    "type": "change",
+    "priority": "low",
+    "status": "resolved",
+    "requesterId": "USR-0003",
+    "assigneeId": "USR-0007",
+    "createdAt": "2025-05-05T11:00:00Z",
+    "updatedAt": "2025-05-08T16:30:00Z",
+    "tags": ["infrastructure", "maintenance"],
+    "custom": {
+      "department": "Operations",
+      "changeWindow": "2025-05-07T22:00:00Z"
+    }
+  },
+  {
+    "id": "TKT-0004",
+    "type": "incident",
+    "priority": "urgent",
+    "status": "resolved",
+    "requesterId": "USR-0004",
+    "assigneeId": "USR-0005",
+    "createdAt": "2025-06-12T15:45:00Z",
+    "updatedAt": "2025-06-12T18:30:00Z",
+    "tags": ["security", "breach"],
+    "custom": {
+      "department": "Security",
+      "severity": "critical"
+    }
+  },
+  {
+    "id": "TKT-0005",
+    "type": "request",
+    "priority": "medium",
+    "status": "in_progress",
+    "requesterId": "USR-0001",
+    "assigneeId": "USR-0006",
+    "createdAt": "2025-07-20T10:00:00Z",
+    "updatedAt": "2025-07-22T13:15:00Z",
+    "tags": ["hardware", "laptop"],
+    "custom": {
+      "department": "Finance",
+      "itemType": "Lenovo ThinkPad"
+    }
+  },
+  {
+    "id": "TKT-0006",
+    "type": "incident",
+    "priority": "low",
+    "status": "closed",
+    "requesterId": "USR-0002",
+    "assigneeId": "USR-0007",
+    "createdAt": "2025-08-15T12:30:00Z",
+    "updatedAt": "2025-08-16T10:00:00Z",
+    "tags": ["software", "bug"],
+    "custom": {
+      "department": "Marketing",
+      "application": "CRM"
+    }
+  },
+  {
+    "id": "TKT-0007",
+    "type": "change",
+    "priority": "high",
+    "status": "new",
+    "requesterId": "USR-0003",
+    "assigneeId": "USR-0005",
+    "createdAt": "2025-09-01T08:00:00Z",
+    "updatedAt": "2025-09-01T08:00:00Z",
+    "tags": ["upgrade", "database"],
+    "custom": {
+      "department": "IT",
+      "systemName": "PostgreSQL"
+    }
+  },
+  {
+    "id": "TKT-0008",
+    "type": "request",
+    "priority": "low",
+    "status": "resolved",
+    "requesterId": "USR-0004",
+    "assigneeId": "USR-0006",
+    "createdAt": "2025-03-22T14:20:00Z",
+    "updatedAt": "2025-03-25T09:30:00Z",
+    "tags": ["access", "permissions"],
+    "custom": {
+      "department": "Sales",
+      "resource": "SharePoint"
+    }
+  },
+  {
+    "id": "TKT-0009",
+    "type": "incident",
+    "priority": "medium",
+    "status": "in_progress",
+    "requesterId": "USR-0001",
+    "assigneeId": "USR-0007",
+    "createdAt": "2025-04-28T11:45:00Z",
+    "updatedAt": "2025-04-29T15:00:00Z",
+    "tags": ["email", "delivery"],
+    "custom": {
+      "department": "Customer Support",
+      "issueType": "delayed"
+    }
+  },
+  {
+    "id": "TKT-0010",
+    "type": "request",
+    "priority": "urgent",
+    "status": "new",
+    "requesterId": "USR-0002",
+    "assigneeId": "USR-0005",
+    "createdAt": "2025-09-28T16:00:00Z",
+    "updatedAt": "2025-09-28T16:00:00Z",
+    "tags": ["urgent", "vip"],
+    "custom": {
+      "department": "Executive",
+      "requester": "CEO"
+    }
+  }
+]

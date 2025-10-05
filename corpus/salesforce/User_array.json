@@ -1,0 +1,51 @@
+[
+  {
+    "Id": "005xx00000ABCD1AAP",
+    "Name": "Sarah Johnson",
+    "Email": "sjohnson@example.com",
+    "Title": "VP of Sales",
+    "IsActive": true
+  },
+  {
+    "Id": "005xx00000ABCD2AAP",
+    "Name": "Michael Chen",
+    "Email": "mchen@example.com",
+    "Title": "Account Executive",
+    "IsActive": true
+  },
+  {
+    "Id": "005xx00000ABCD3AAP",
+    "Name": "Jennifer Martinez",
+    "Email": "jmartinez@example.com",
+    "Title": "Customer Success Manager",
+    "IsActive": true
+  },
+  {
+    "Id": "005xx00000ABCD4AAP",
+    "Name": "David Thompson",
+    "Email": "dthompson@example.com",
+    "Title": "Sales Representative",
+    "IsActive": true
+  },
+  {
+    "Id": "005xx00000ABCD5AAP",
+    "Name": "Emily Davis",
+    "Email": "edavis@example.com",
+    "Title": "Support Specialist",
+    "IsActive": true
+  },
+  {
+    "Id": "005xx00000ABCD6AAP",
+    "Name": "Robert Wilson",
+    "Email": "rwilson@example.com",
+    "Title": "Sales Engineer",
+    "IsActive": false
+  },
+  {
+    "Id": "005xx00000ABCD7AAP",
+    "Name": "Lisa Anderson",
+    "Email": "landerson@example.com",
+    "Title": "Regional Manager",
+    "IsActive": false
+  }
+]

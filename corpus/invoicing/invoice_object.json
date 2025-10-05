@@ -1,0 +1,38 @@
+{
+  "id": "INV-0001",
+  "number": "2025-INV-0001",
+  "vendorId": "VND-0001",
+  "issueDate": "2025-03-15T09:00:00Z",
+  "dueDate": "2025-04-14T23:59:59Z",
+  "currency": "USD",
+  "lines": [
+    {
+      "sku": "PRD-1003",
+      "qty": 10,
+      "unitPrice": 45.99,
+      "taxRate": 0.08
+    },
+    {
+      "sku": "PRD-1008",
+      "qty": 5,
+      "unitPrice": 129.99,
+      "taxRate": 0.08
+    }
+  ],
+  "totals": {
+    "subtotal": 1109.85,
+    "tax": 88.79,
+    "total": 1198.64
+  },
+  "status": "issued",
+  "references": {
+    "poNumber": "PO-0001"
+  },
+  "attachments": [
+    {
+      "id": "ATT-0001",
+      "name": "invoice_2025_0001.pdf",
+      "size": 245678
+    }
+  ]
+}

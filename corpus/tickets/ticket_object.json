@@ -1,0 +1,15 @@
+{
+  "id": "TKT-0001",
+  "type": "incident",
+  "priority": "high",
+  "status": "in_progress",
+  "requesterId": "USR-0001",
+  "assigneeId": "USR-0005",
+  "createdAt": "2025-03-15T10:30:00Z",
+  "updatedAt": "2025-03-16T14:20:00Z",
+  "tags": ["network", "connectivity"],
+  "custom": {
+    "department": "IT",
+    "location": "Building-A"
+  }
+}

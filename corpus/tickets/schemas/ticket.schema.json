@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ticket",
+  "description": "Schema for a support ticket",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^TKT-\\d{4}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["incident", "request", "change"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "urgent"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["new", "in_progress", "resolved", "closed"]
+    },
+    "requesterId": {
+      "type": "string",
+      "pattern": "^USR-\\d{4}$"
+    },
+    "assigneeId": {
+      "type": "string",
+      "pattern": "^USR-\\d{4}$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "custom": {
+      "type": "object"
+    }
+  },
+  "required": ["id", "type", "priority", "status", "requesterId", "assigneeId", "createdAt", "updatedAt"]
+}

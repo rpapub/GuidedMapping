@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "seed": "GuidedMapping-001",
+    "generatedAt": "2025-10-05T12:00:00Z"
+  },
+  "files": [
+    {
+      "path": "corpus/invoicing/invoice_object.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/invoicing/invoice_array.json",
+      "type": "array",
+      "records": 10
+    },
+    {
+      "path": "corpus/invoicing/payment_array.json",
+      "type": "array",
+      "records": 9
+    },
+    {
+      "path": "corpus/invoicing/vendor_object.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/invoicing/schemas/invoice.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/invoicing/schemas/payment.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/invoicing/schemas/vendor.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/procurement/po_object.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/procurement/po_array.json",
+      "type": "array",
+      "records": 10
+    },
+    {
+      "path": "corpus/procurement/supplier_object.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/procurement/schemas/po.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/procurement/schemas/supplier.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/tickets/ticket_object.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/tickets/ticket_array.json",
+      "type": "array",
+      "records": 10
+    },
+    {
+      "path": "corpus/tickets/comment_array.json",
+      "type": "array",
+      "records": 15
+    },
+    {
+      "path": "corpus/tickets/sla_policy.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/tickets/schemas/ticket.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/tickets/schemas/comment.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/tickets/schemas/sla_policy.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/messaging/msgraph/message.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/messaging/msgraph/messages.json",
+      "type": "array",
+      "records": 10
+    },
+    {
+      "path": "corpus/messaging/msgraph/attachment_array.json",
+      "type": "array",
+      "records": 8
+    },
+    {
+      "path": "corpus/messaging/msgraph/schemas/message.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/messaging/msgraph/schemas/attachment.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/hr/employee_array.json",
+      "type": "array",
+      "records": 12
+    },
+    {
+      "path": "corpus/hr/timesheet_array.json",
+      "type": "array",
+      "records": 15
+    },
+    {
+      "path": "corpus/hr/schemas/employee.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/hr/schemas/timesheet.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/catalog/product_array.json",
+      "type": "array",
+      "records": 15
+    },
+    {
+      "path": "corpus/catalog/price_list.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/catalog/tax_rules.json",
+      "type": "array",
+      "records": 9
+    },
+    {
+      "path": "corpus/catalog/currency_rates.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/catalog/schemas/product.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/catalog/schemas/price_list.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/catalog/schemas/tax_rules.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/catalog/schemas/currency_rates.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/ops/event_array.json",
+      "type": "array",
+      "records": 10
+    },
+    {
+      "path": "corpus/ops/run_log.jsonl",
+      "type": "stream",
+      "records": 21
+    },
+    {
+      "path": "corpus/ops/audit_log.jsonl",
+      "type": "stream",
+      "records": 22
+    },
+    {
+      "path": "corpus/ops/schemas/event.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/ops/schemas/run_log.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/ops/schemas/audit_log.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/Account_object.json",
+      "type": "object",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/Account_array.json",
+      "type": "array",
+      "records": 20
+    },
+    {
+      "path": "corpus/salesforce/Contact_array.json",
+      "type": "array",
+      "records": 15
+    },
+    {
+      "path": "corpus/salesforce/Opportunity_array.json",
+      "type": "array",
+      "records": 15
+    },
+    {
+      "path": "corpus/salesforce/OpportunityLineItem_array.json",
+      "type": "array",
+      "records": 20
+    },
+    {
+      "path": "corpus/salesforce/Case_array.json",
+      "type": "array",
+      "records": 13
+    },
+    {
+      "path": "corpus/salesforce/Product2_array.json",
+      "type": "array",
+      "records": 12
+    },
+    {
+      "path": "corpus/salesforce/Pricebook2_array.json",
+      "type": "array",
+      "records": 3
+    },
+    {
+      "path": "corpus/salesforce/PricebookEntry_array.json",
+      "type": "array",
+      "records": 15
+    },
+    {
+      "path": "corpus/salesforce/User_array.json",
+      "type": "array",
+      "records": 7
+    },
+    {
+      "path": "corpus/salesforce/schemas/Account.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/schemas/Contact.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/schemas/Opportunity.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/schemas/OpportunityLineItem.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/schemas/Case.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/schemas/Product2.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/schemas/Pricebook2.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/schemas/PricebookEntry.schema.json",
+      "type": "schema",
+      "records": 1
+    },
+    {
+      "path": "corpus/salesforce/schemas/User.schema.json",
+      "type": "schema",
+      "records": 1
+    }
+  ]
+}

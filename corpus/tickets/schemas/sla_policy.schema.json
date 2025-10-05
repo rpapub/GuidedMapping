@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SLAPolicy",
+  "description": "Schema for an SLA policy definition",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^SLA-\\d{4}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["first_response", "resolution"]
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "urgent"]
+          },
+          "withinHours": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": ["type", "priority", "withinHours"]
+      }
+    }
+  },
+  "required": ["id", "name", "targets"]
+}

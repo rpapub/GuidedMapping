@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Employee",
+  "description": "Schema for an employee record",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^USR-\\d{4}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "dept": {
+      "type": "string"
+    },
+    "managerId": {
+      "type": ["string", "null"],
+      "pattern": "^USR-\\d{4}$"
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "inactive"]
+    }
+  },
+  "required": ["id", "name", "email", "dept", "managerId", "startDate", "status"]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product2",
+  "description": "Salesforce Product2 standard object schema",
+  "type": "object",
+  "properties": {
+    "Id": {
+      "type": "string",
+      "pattern": "^01t[a-zA-Z0-9]{15}$",
+      "description": "18-character Salesforce ID"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "ProductCode": {
+      "type": "string"
+    },
+    "Family": {
+      "type": "string",
+      "enum": ["Software", "Services", "Support", "Hardware"]
+    },
+    "IsActive": {
+      "type": "boolean"
+    }
+  },
+  "required": ["Id", "Name", "IsActive"]
+}

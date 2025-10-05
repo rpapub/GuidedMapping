@@ -1,0 +1,11 @@
+{
+  "id": "VND-0001",
+  "name": "TechSupply Corp",
+  "email": "accounts@techsupply.example.com",
+  "taxId": "US-TAX-001234567",
+  "address": {
+    "country": "USA",
+    "city": "San Francisco"
+  },
+  "active": true
+}

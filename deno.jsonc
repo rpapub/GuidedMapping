@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["deno.ns", "esnext"]
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@1",
+    "zod": "npm:zod@3"
+  },
+  "tasks": {
+    "fmt": "deno fmt && deno lint",
+    "test": "deno test -A",
+    "salesforce": "deno run -A src/runners/run_pipeline.ts salesforce --seed GuidedMapping-001",
+    "msgraph": "deno run -A src/runners/run_pipeline.ts msgraph --seed GuidedMapping-001",
+    "op": "deno run -A src/runners/run_op.ts"
+  }
+}

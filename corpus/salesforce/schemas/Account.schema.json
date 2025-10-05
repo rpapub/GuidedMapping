@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Account",
+  "description": "Salesforce Account standard object schema",
+  "type": "object",
+  "properties": {
+    "Id": {
+      "type": "string",
+      "pattern": "^001[a-zA-Z0-9]{15}$",
+      "description": "18-character Salesforce ID"
+    },
+    "Name": {
+      "type": "string",
+      "description": "Account name"
+    },
+    "Industry": {
+      "type": "string",
+      "enum": [
+        "Technology",
+        "Healthcare",
+        "Banking",
+        "Retail",
+        "Education",
+        "Manufacturing",
+        "Energy",
+        "Telecommunications",
+        "Consulting",
+        "Food & Beverage",
+        "Transportation",
+        "Real Estate",
+        "Insurance",
+        "Media",
+        "Biotechnology",
+        "Agriculture",
+        "Legal",
+        "Construction"
+      ]
+    },
+    "Type": {
+      "type": "string",
+      "enum": [
+        "Customer - Direct",
+        "Customer - Channel",
+        "Prospect",
+        "Partner"
+      ]
+    },
+    "BillingCountry": {
+      "type": "string"
+    },
+    "OwnerId": {
+      "type": "string",
+      "pattern": "^005[a-zA-Z0-9]{15}$",
+      "description": "User ID"
+    }
+  },
+  "required": ["Id", "Name", "OwnerId"]
+}

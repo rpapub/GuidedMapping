@@ -1,23 +1,99 @@
 # GuidedMapping
 
-A minimal Deno-based sandbox for exploring how structured business data is **validated**, **normalized**, **transformed**, and **aggregated** across domains such as invoicing, procurement, messaging, HR, and operations.
+A modular, deterministic data transformation pipeline implementing the **Eleven Fundamental Data Operations** for structured data processing.
 
-The repository includes:
-- A **synthetic JSON corpus** of realistic business objects and schemas  
-- **Modular Deno scripts** demonstrating fundamental data operations  
-- Fully reproducible, dependency-free workflows using Deno’s native tooling  
+## Overview
 
-## Quick Start
+This Deno-based TypeScript repository provides a complete pipeline architecture for transforming structured data through 11 core operations:
+
+1. **Validation** - Validate data against JSON schemas
+2. **Normalization** - Align field names, types, and formats
+3. **Deduplication** - Remove duplicate records
+4. **Transformation** - Derive and enrich data fields
+5. **Joining & Merging** - Combine multiple datasets
+6. **Filtering & Sorting** - Apply criteria and ordering
+7. **Aggregation & Windowing** - Calculate metrics and aggregates
+8. **Redaction & Masking** - Protect sensitive information
+9. **Response Construction** - Assemble final output structures
+10. **Persistence** - Write results to storage
+11. **Lineage & Observability** - Track data provenance and metrics
+
+## Architecture
+
+- **`src/common/`** - Shared utilities (I/O, logging, context, schema validation)
+- **`src/ops/`** - Pure function modules for each operation
+- **`src/pipelines/`** - Orchestration pipelines for different data domains
+- **`src/runners/`** - CLI entrypoints for execution
+- **`corpus/`** - Synthetic input data (Salesforce, MS Graph, etc.)
+- **`out/`** - Pipeline execution results
+
+## Usage
+
+### Run Full Pipeline
+
 ```bash
-deno task t1    # run first transformation
-deno task test  # validate corpus and scripts
+# Salesforce data pipeline
+deno task salesforce
+
+# MS Graph data pipeline
+deno task msgraph
+
+# Or directly:
+deno run -A src/runners/run_pipeline.ts salesforce --seed GuidedMapping-001
 ```
+
+### Run Single Operation
+
+```bash
+deno task op 02_normalization corpus/salesforce/Account_array.json
+
+# Or:
+deno run -A src/runners/run_op.ts 03_deduplication corpus/msgraph/messages.json
+```
+
+### Run Tests
+
+```bash
+deno task test
+```
+
+### Format & Lint
+
+```bash
+deno task fmt
+```
+
+## Output Structure
+
+Pipeline runs create timestamped output directories:
+
+```
+out/
+  runs/
+    2025-10-05T12-00-00Z/
+      01_validation/
+        Account.json
+        report.json
+      02_normalization/
+        Account.json
+        report.json
+      ...
+      lineage.json
+  latest/ -> symlink to most recent run
+```
+
+## Key Features
+
+- **Deterministic**: Same seed produces identical results
+- **Pure Functions**: No side effects, all state via `RunContext`
+- **Modular**: Each operation is independently testable
+- **Type Safe**: Full TypeScript with strict mode
+- **Observable**: Complete lineage tracking and metrics
 
 ## Author
 
-Christian Prior-Mamulyan <cprior@gmail.com>
+Christian Prior-Mamulyan
 
 ## License
 
 Creative Commons Attribution (CC-BY)
-

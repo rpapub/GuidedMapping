@@ -1,0 +1,132 @@
+[
+  {
+    "Id": "500xx00000ABCD1AAP",
+    "Subject": "Unable to access dashboard after login",
+    "Status": "New",
+    "Priority": "High",
+    "Origin": "Web",
+    "AccountId": "001xx00000ABCDQAA4",
+    "ContactId": "003xx00000EFGH1AAP",
+    "OwnerId": "005xx00000ABCD5AAP"
+  },
+  {
+    "Id": "500xx00000ABCD2AAP",
+    "Subject": "Request for API documentation",
+    "Status": "Working",
+    "Priority": "Medium",
+    "Origin": "Email",
+    "AccountId": "001xx00000ABCDRAA4",
+    "ContactId": "003xx00000EFGH3AAP",
+    "OwnerId": "005xx00000ABCD5AAP"
+  },
+  {
+    "Id": "500xx00000ABCD3AAP",
+    "Subject": "Data export functionality not working",
+    "Status": "Escalated",
+    "Priority": "High",
+    "Origin": "Phone",
+    "AccountId": "001xx00000ABCDSAA4",
+    "ContactId": "003xx00000EFGH4AAP",
+    "OwnerId": "005xx00000ABCD5AAP"
+  },
+  {
+    "Id": "500xx00000ABCD4AAP",
+    "Subject": "Training session for new users",
+    "Status": "Closed",
+    "Priority": "Low",
+    "Origin": "Web",
+    "AccountId": "001xx00000ABCDTAA4",
+    "ContactId": "003xx00000EFGH5AAP",
+    "OwnerId": "005xx00000ABCD3AAP"
+  },
+  {
+    "Id": "500xx00000ABCD5AAP",
+    "Subject": "Performance issues during peak hours",
+    "Status": "Working",
+    "Priority": "High",
+    "Origin": "Email",
+    "AccountId": "001xx00000ABCDUAA4",
+    "ContactId": "003xx00000EFGH6AAP",
+    "OwnerId": "005xx00000ABCD5AAP"
+  },
+  {
+    "Id": "500xx00000ABCD6AAP",
+    "Subject": "Feature request: bulk import capability",
+    "Status": "New",
+    "Priority": "Medium",
+    "Origin": "Web",
+    "AccountId": "001xx00000ABCDVAA4",
+    "ContactId": "003xx00000EFGH7AAP",
+    "OwnerId": "005xx00000ABCD5AAP"
+  },
+  {
+    "Id": "500xx00000ABCD7AAP",
+    "Subject": "Integration with third-party system failing",
+    "Status": "Escalated",
+    "Priority": "High",
+    "Origin": "Phone",
+    "AccountId": "001xx00000ABCDWAA4",
+    "ContactId": "003xx00000EFGH8AAP",
+    "OwnerId": "005xx00000ABCD5AAP"
+  },
+  {
+    "Id": "500xx00000ABCD8AAP",
+    "Subject": "Invoice discrepancy inquiry",
+    "Status": "Closed",
+    "Priority": "Medium",
+    "Origin": "Email",
+    "AccountId": "001xx00000ABCDXAA4",
+    "ContactId": "003xx00000EFGH9AAP",
+    "OwnerId": "005xx00000ABCD3AAP"
+  },
+  {
+    "Id": "500xx00000ABCD9AAP",
+    "Subject": "Mobile app login credentials not working",
+    "Status": "Working",
+    "Priority": "High",
+    "Origin": "Phone",
+    "AccountId": "001xx00000ABCDYAA4",
+    "ContactId": "003xx00000EFGHAAP",
+    "OwnerId": "005xx00000ABCD5AAP"
+  },
+  {
+    "Id": "500xx00000ABCDAAP",
+    "Subject": "Request for system upgrade consultation",
+    "Status": "New",
+    "Priority": "Low",
+    "Origin": "Web",
+    "AccountId": "001xx00000ABCDZAA4",
+    "ContactId": "003xx00000EFGHBAP",
+    "OwnerId": "005xx00000ABCD3AAP"
+  },
+  {
+    "Id": "500xx00000ABCDBAP",
+    "Subject": "Data migration support needed",
+    "Status": "Closed",
+    "Priority": "Medium",
+    "Origin": "Email",
+    "AccountId": "001xx00000ABCE0AA4",
+    "ContactId": "003xx00000EFGHCAP",
+    "OwnerId": "005xx00000ABCD3AAP"
+  },
+  {
+    "Id": "500xx00000ABCDCAP",
+    "Subject": "Custom report not displaying correct data",
+    "Status": "Working",
+    "Priority": "Medium",
+    "Origin": "Web",
+    "AccountId": "001xx00000ABCE1AA4",
+    "ContactId": "003xx00000EFGHDAP",
+    "OwnerId": "005xx00000ABCD5AAP"
+  },
+  {
+    "Id": "500xx00000ABCDDAP",
+    "Subject": "Security audit compliance questions",
+    "Status": "New",
+    "Priority": "High",
+    "Origin": "Phone",
+    "AccountId": "001xx00000ABCE3AA4",
+    "ContactId": "003xx00000EFGHFAP",
+    "OwnerId": "005xx00000ABCD5AAP"
+  }
+]

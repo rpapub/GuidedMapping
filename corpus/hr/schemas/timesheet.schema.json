@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Timesheet",
+  "description": "Schema for a timesheet entry",
+  "type": "object",
+  "properties": {
+    "employeeId": {
+      "type": "string",
+      "pattern": "^USR-\\d{4}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "project": {
+      "type": "string"
+    },
+    "task": {
+      "type": "string"
+    },
+    "hours": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": ["employeeId", "date", "project", "task", "hours"]
+}

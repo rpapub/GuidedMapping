@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Opportunity",
+  "description": "Salesforce Opportunity standard object schema",
+  "type": "object",
+  "properties": {
+    "Id": {
+      "type": "string",
+      "pattern": "^006[a-zA-Z0-9]{15}$",
+      "description": "18-character Salesforce ID"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "StageName": {
+      "type": "string",
+      "enum": [
+        "Prospecting",
+        "Qualification",
+        "Needs Analysis",
+        "Proposal/Price Quote",
+        "Negotiation/Review",
+        "Closed Won",
+        "Closed Lost"
+      ]
+    },
+    "CloseDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "Amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "CurrencyIsoCode": {
+      "type": "string",
+      "enum": ["USD", "EUR", "GBP", "JPY", "CAD"]
+    },
+    "AccountId": {
+      "type": "string",
+      "pattern": "^001[a-zA-Z0-9]{15}$",
+      "description": "Account ID"
+    },
+    "OwnerId": {
+      "type": "string",
+      "pattern": "^005[a-zA-Z0-9]{15}$",
+      "description": "User ID"
+    }
+  },
+  "required": ["Id", "Name", "StageName", "CloseDate", "OwnerId"]
+}

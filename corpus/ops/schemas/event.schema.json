@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event",
+  "description": "Schema for a system event",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EVT-\\d{4}$"
+    },
+    "source": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    },
+    "correlationId": {
+      "type": "string"
+    }
+  },
+  "required": ["id", "source", "type", "time", "subject", "data", "correlationId"]
+}

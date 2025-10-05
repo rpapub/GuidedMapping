@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PriceList",
+  "description": "Schema for a price list",
+  "type": "object",
+  "properties": {
+    "currency": {
+      "type": "string",
+      "enum": ["USD", "EUR", "GBP", "JPY", "CAD"]
+    },
+    "effectiveFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "pattern": "^SKU-\\d{4}$"
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": ["sku", "price"]
+      }
+    }
+  },
+  "required": ["currency", "effectiveFrom", "items"]
+}

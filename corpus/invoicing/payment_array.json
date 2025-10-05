@@ -1,0 +1,92 @@
+[
+  {
+    "id": "PAY-0001",
+    "invoiceId": "INV-0001",
+    "method": "wire",
+    "amount": 923.40,
+    "currency": "USD",
+    "paidDate": "2025-04-10T14:30:00Z",
+    "txRef": "TXN-20250410-9234",
+    "status": "settled"
+  },
+  {
+    "id": "PAY-0002",
+    "invoiceId": "INV-0005",
+    "method": "bank",
+    "amount": 1326.00,
+    "currency": "EUR",
+    "paidDate": "2025-08-15T09:15:00Z",
+    "txRef": "TXN-20250815-1326",
+    "status": "settled"
+  },
+  {
+    "id": "PAY-0003",
+    "invoiceId": "INV-0009",
+    "method": "card",
+    "amount": 1431.00,
+    "currency": "USD",
+    "paidDate": "2025-05-20T16:45:00Z",
+    "txRef": "TXN-20250520-1431",
+    "status": "settled"
+  },
+  {
+    "id": "PAY-0004",
+    "invoiceId": "INV-0002",
+    "method": "wire",
+    "amount": 378.00,
+    "currency": "EUR",
+    "paidDate": "2025-05-08T10:00:00Z",
+    "txRef": "TXN-20250508-0378",
+    "status": "pending"
+  },
+  {
+    "id": "PAY-0005",
+    "invoiceId": "INV-0003",
+    "method": "bank",
+    "amount": 810.00,
+    "currency": "USD",
+    "paidDate": "2025-06-01T11:30:00Z",
+    "txRef": "TXN-20250601-0810",
+    "status": "pending"
+  },
+  {
+    "id": "PAY-0006",
+    "invoiceId": "INV-0006",
+    "method": "wire",
+    "amount": 414.72,
+    "currency": "USD",
+    "paidDate": "2025-09-10T13:20:00Z",
+    "txRef": "TXN-20250910-4147",
+    "status": "pending"
+  },
+  {
+    "id": "PAY-0007",
+    "invoiceId": "INV-0004",
+    "method": "cash",
+    "amount": 295.65,
+    "currency": "USD",
+    "paidDate": "2025-07-05T15:00:00Z",
+    "txRef": "TXN-20250705-2956",
+    "status": "failed"
+  },
+  {
+    "id": "PAY-0008",
+    "invoiceId": "INV-0007",
+    "method": "bank",
+    "amount": 1150.20,
+    "currency": "USD",
+    "paidDate": "2025-09-28T12:00:00Z",
+    "txRef": "TXN-20250928-1150",
+    "status": "pending"
+  },
+  {
+    "id": "PAY-0009",
+    "invoiceId": "INV-0010",
+    "method": "card",
+    "amount": 1065.60,
+    "currency": "EUR",
+    "paidDate": "2025-06-15T14:45:00Z",
+    "txRef": "TXN-20250615-1065",
+    "status": "pending"
+  }
+]

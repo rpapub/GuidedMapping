@@ -1,0 +1,17 @@
+[
+  {
+    "Id": "01sxx00000MNOP1AAP",
+    "Name": "Standard Price Book",
+    "IsActive": true
+  },
+  {
+    "Id": "01sxx00000MNOP2AAP",
+    "Name": "Enterprise Price Book",
+    "IsActive": true
+  },
+  {
+    "Id": "01sxx00000MNOP3AAP",
+    "Name": "Partner Price Book",
+    "IsActive": true
+  }
+]

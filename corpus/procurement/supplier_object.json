@@ -1,0 +1,10 @@
+{
+  "id": "SUP-0001",
+  "name": "GlobalParts Inc",
+  "email": "sales@globalparts.example.com",
+  "address": {
+    "country": "USA",
+    "city": "Chicago"
+  },
+  "active": true
+}

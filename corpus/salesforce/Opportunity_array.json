@@ -1,0 +1,152 @@
+[
+  {
+    "Id": "006xx00000UVWX1AAP",
+    "Name": "Acme Corp - Enterprise Platform",
+    "StageName": "Closed Won",
+    "CloseDate": "2025-04-15",
+    "Amount": 125000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCDQAA4",
+    "OwnerId": "005xx00000ABCD1AAP"
+  },
+  {
+    "Id": "006xx00000UVWX2AAP",
+    "Name": "GlobalTech - Standard Platform Upgrade",
+    "StageName": "Negotiation/Review",
+    "CloseDate": "2025-06-30",
+    "Amount": 85000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCDRAA4",
+    "OwnerId": "005xx00000ABCD2AAP"
+  },
+  {
+    "Id": "006xx00000UVWX3AAP",
+    "Name": "MediCare Plus - Implementation Services",
+    "StageName": "Proposal/Price Quote",
+    "CloseDate": "2025-07-15",
+    "Amount": 65000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCDSAA4",
+    "OwnerId": "005xx00000ABCD3AAP"
+  },
+  {
+    "Id": "006xx00000UVWX4AAP",
+    "Name": "FinanceFirst - Analytics Module",
+    "StageName": "Closed Won",
+    "CloseDate": "2025-05-20",
+    "Amount": 45000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCDTAA4",
+    "OwnerId": "005xx00000ABCD1AAP"
+  },
+  {
+    "Id": "006xx00000UVWX5AAP",
+    "Name": "RetailMax - Enterprise Solution",
+    "StageName": "Prospecting",
+    "CloseDate": "2025-08-30",
+    "Amount": 150000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCDUAA4",
+    "OwnerId": "005xx00000ABCD2AAP"
+  },
+  {
+    "Id": "006xx00000UVWX6AAP",
+    "Name": "EduLearn - Platform Evaluation",
+    "StageName": "Qualification",
+    "CloseDate": "2025-09-15",
+    "Amount": 75000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCDVAA4",
+    "OwnerId": "005xx00000ABCD4AAP"
+  },
+  {
+    "Id": "006xx00000UVWX7AAP",
+    "Name": "Manufacturing Pro - API Integration",
+    "StageName": "Closed Won",
+    "CloseDate": "2025-03-25",
+    "Amount": 35000.00,
+    "CurrencyIsoCode": "EUR",
+    "AccountId": "001xx00000ABCDWAA4",
+    "OwnerId": "005xx00000ABCD2AAP"
+  },
+  {
+    "Id": "006xx00000UVWX8AAP",
+    "Name": "Energy Solutions - Premium Support",
+    "StageName": "Closed Won",
+    "CloseDate": "2025-06-01",
+    "Amount": 24000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCDXAA4",
+    "OwnerId": "005xx00000ABCD3AAP"
+  },
+  {
+    "Id": "006xx00000UVWX9AAP",
+    "Name": "TeleComm - Mobile App License",
+    "StageName": "Needs Analysis",
+    "CloseDate": "2025-07-31",
+    "Amount": 55000.00,
+    "CurrencyIsoCode": "EUR",
+    "AccountId": "001xx00000ABCDYAA4",
+    "OwnerId": "005xx00000ABCD1AAP"
+  },
+  {
+    "Id": "006xx00000UVWXAAP",
+    "Name": "ConsultPro - Training Workshop",
+    "StageName": "Closed Lost",
+    "CloseDate": "2025-04-30",
+    "Amount": 15000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCDZAA4",
+    "OwnerId": "005xx00000ABCD4AAP"
+  },
+  {
+    "Id": "006xx00000UVWXBAP",
+    "Name": "FoodService - Data Migration",
+    "StageName": "Closed Won",
+    "CloseDate": "2025-05-10",
+    "Amount": 42000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCE0AA4",
+    "OwnerId": "005xx00000ABCD2AAP"
+  },
+  {
+    "Id": "006xx00000UVWXCAP",
+    "Name": "TransLogistics - Standard Platform",
+    "StageName": "Proposal/Price Quote",
+    "CloseDate": "2025-08-15",
+    "Amount": 95000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCE1AA4",
+    "OwnerId": "005xx00000ABCD3AAP"
+  },
+  {
+    "Id": "006xx00000UVWXDAP",
+    "Name": "RealEstate - Platform Demo",
+    "StageName": "Prospecting",
+    "CloseDate": "2025-09-30",
+    "Amount": 110000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCE2AA4",
+    "OwnerId": "005xx00000ABCD1AAP"
+  },
+  {
+    "Id": "006xx00000UVWXEAP",
+    "Name": "Insurance Plus - Consulting Services",
+    "StageName": "Negotiation/Review",
+    "CloseDate": "2025-07-20",
+    "Amount": 28000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCE3AA4",
+    "OwnerId": "005xx00000ABCD2AAP"
+  },
+  {
+    "Id": "006xx00000UVWXFAP",
+    "Name": "MediaStream - Enterprise Platform",
+    "StageName": "Closed Won",
+    "CloseDate": "2025-06-20",
+    "Amount": 135000.00,
+    "CurrencyIsoCode": "USD",
+    "AccountId": "001xx00000ABCE4AA4",
+    "OwnerId": "005xx00000ABCD4AAP"
+  }
+]

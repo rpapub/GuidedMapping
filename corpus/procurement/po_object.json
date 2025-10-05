@@ -1,0 +1,27 @@
+{
+  "id": "PO-0001",
+  "number": "2025-PO-0001",
+  "buyerId": "USR-0001",
+  "supplierId": "SUP-0001",
+  "createDate": "2025-03-10T10:00:00Z",
+  "lines": [
+    {
+      "sku": "SKU-1001",
+      "qty": 10,
+      "unitPrice": 25.50,
+      "taxRate": 0.08
+    },
+    {
+      "sku": "SKU-1002",
+      "qty": 5,
+      "unitPrice": 120.00,
+      "taxRate": 0.08
+    }
+  ],
+  "totals": {
+    "subtotal": 855.00,
+    "tax": 68.40,
+    "total": 923.40
+  },
+  "status": "closed"
+}

@@ -1,0 +1,203 @@
+[
+  {
+    "id": "MSG-0001",
+    "subject": "Q1 Budget Review Meeting",
+    "from": {
+      "address": "user1@example.com"
+    },
+    "to": [
+      "user2@example.com",
+      "user3@example.com"
+    ],
+    "receivedDateTime": "2025-03-15T09:30:00Z",
+    "isRead": true,
+    "hasAttachments": true,
+    "attachments": [
+      {
+        "id": "MSGA-0001",
+        "name": "Q1_Budget_Summary.xlsx",
+        "size": 524288
+      }
+    ]
+  },
+  {
+    "id": "MSG-0002",
+    "subject": "IT System Maintenance Notice",
+    "from": {
+      "address": "user5@example.com"
+    },
+    "to": [
+      "user1@example.com",
+      "user2@example.com",
+      "user3@example.com",
+      "user4@example.com"
+    ],
+    "receivedDateTime": "2025-04-10T08:00:00Z",
+    "isRead": true,
+    "hasAttachments": false,
+    "attachments": []
+  },
+  {
+    "id": "MSG-0003",
+    "subject": "New Product Launch Campaign",
+    "from": {
+      "address": "user2@example.com"
+    },
+    "to": [
+      "user6@example.com",
+      "user7@example.com"
+    ],
+    "receivedDateTime": "2025-05-05T14:20:00Z",
+    "isRead": false,
+    "hasAttachments": true,
+    "attachments": [
+      {
+        "id": "MSGA-0003",
+        "name": "Campaign_Strategy.pdf",
+        "size": 2097152
+      },
+      {
+        "id": "MSGA-0004",
+        "name": "Marketing_Budget.xlsx",
+        "size": 327680
+      }
+    ]
+  },
+  {
+    "id": "MSG-0004",
+    "subject": "Security Alert: Password Policy Update",
+    "from": {
+      "address": "security@example.com"
+    },
+    "to": [
+      "user1@example.com"
+    ],
+    "receivedDateTime": "2025-06-12T10:15:00Z",
+    "isRead": true,
+    "hasAttachments": false,
+    "attachments": []
+  },
+  {
+    "id": "MSG-0005",
+    "subject": "Employee Onboarding Schedule",
+    "from": {
+      "address": "user4@example.com"
+    },
+    "to": [
+      "user6@example.com",
+      "user1@example.com"
+    ],
+    "receivedDateTime": "2025-07-20T11:45:00Z",
+    "isRead": false,
+    "hasAttachments": true,
+    "attachments": [
+      {
+        "id": "MSGA-0005",
+        "name": "Onboarding_Checklist.docx",
+        "size": 65536
+      }
+    ]
+  },
+  {
+    "id": "MSG-0006",
+    "subject": "Project Status Update - Phoenix",
+    "from": {
+      "address": "user3@example.com"
+    },
+    "to": [
+      "user1@example.com",
+      "user2@example.com"
+    ],
+    "receivedDateTime": "2025-08-15T16:30:00Z",
+    "isRead": true,
+    "hasAttachments": false,
+    "attachments": []
+  },
+  {
+    "id": "MSG-0007",
+    "subject": "Vendor Contract Renewal",
+    "from": {
+      "address": "user7@example.com"
+    },
+    "to": [
+      "user1@example.com",
+      "user5@example.com"
+    ],
+    "receivedDateTime": "2025-09-01T09:00:00Z",
+    "isRead": false,
+    "hasAttachments": true,
+    "attachments": [
+      {
+        "id": "MSGA-0007",
+        "name": "Contract_Terms_2025.pdf",
+        "size": 1048576
+      }
+    ]
+  },
+  {
+    "id": "MSG-0008",
+    "subject": "Team Building Event - Save the Date",
+    "from": {
+      "address": "user4@example.com"
+    },
+    "to": [
+      "user1@example.com",
+      "user2@example.com",
+      "user3@example.com",
+      "user5@example.com",
+      "user6@example.com",
+      "user7@example.com"
+    ],
+    "receivedDateTime": "2025-03-22T13:15:00Z",
+    "isRead": true,
+    "hasAttachments": false,
+    "attachments": []
+  },
+  {
+    "id": "MSG-0009",
+    "subject": "Q2 Sales Forecast Review",
+    "from": {
+      "address": "user6@example.com"
+    },
+    "to": [
+      "user1@example.com",
+      "user2@example.com"
+    ],
+    "receivedDateTime": "2025-04-28T10:30:00Z",
+    "isRead": true,
+    "hasAttachments": true,
+    "attachments": [
+      {
+        "id": "MSGA-0009",
+        "name": "Q2_Sales_Forecast.xlsx",
+        "size": 786432
+      }
+    ]
+  },
+  {
+    "id": "MSG-0010",
+    "subject": "Network Infrastructure Upgrade Plan",
+    "from": {
+      "address": "user5@example.com"
+    },
+    "to": [
+      "user1@example.com",
+      "user3@example.com"
+    ],
+    "receivedDateTime": "2025-05-18T15:00:00Z",
+    "isRead": false,
+    "hasAttachments": true,
+    "attachments": [
+      {
+        "id": "MSGA-0010",
+        "name": "Infrastructure_Plan_v2.pdf",
+        "size": 3145728
+      },
+      {
+        "id": "MSGA-0011",
+        "name": "Cost_Analysis.xlsx",
+        "size": 245760
+      }
+    ]
+  }
+]

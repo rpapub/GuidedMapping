@@ -1,0 +1,322 @@
+[
+  {
+    "id": "INV-0001",
+    "number": "2025-INV-0001",
+    "vendorId": "VND-0001",
+    "issueDate": "2025-03-15T09:00:00Z",
+    "dueDate": "2025-04-14T23:59:59Z",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SKU-1001",
+        "qty": 10,
+        "unitPrice": 25.50,
+        "taxRate": 0.08
+      },
+      {
+        "sku": "SKU-1002",
+        "qty": 5,
+        "unitPrice": 120.00,
+        "taxRate": 0.08
+      }
+    ],
+    "totals": {
+      "subtotal": 855.00,
+      "tax": 68.40,
+      "total": 923.40
+    },
+    "status": "paid",
+    "references": {
+      "poNumber": "PO-0001"
+    },
+    "attachments": [
+      {
+        "id": "ATT-0001",
+        "name": "invoice_2025_0001.pdf",
+        "size": 245678
+      }
+    ]
+  },
+  {
+    "id": "INV-0002",
+    "number": "2025-INV-0002",
+    "vendorId": "VND-0002",
+    "issueDate": "2025-04-10T10:30:00Z",
+    "dueDate": "2025-05-10T23:59:59Z",
+    "currency": "EUR",
+    "lines": [
+      {
+        "sku": "SKU-1003",
+        "qty": 20,
+        "unitPrice": 15.75,
+        "taxRate": 0.20
+      }
+    ],
+    "totals": {
+      "subtotal": 315.00,
+      "tax": 63.00,
+      "total": 378.00
+    },
+    "status": "approved",
+    "references": {
+      "poNumber": "PO-0003"
+    },
+    "attachments": []
+  },
+  {
+    "id": "INV-0003",
+    "number": "2025-INV-0003",
+    "vendorId": "VND-0001",
+    "issueDate": "2025-05-05T14:15:00Z",
+    "dueDate": "2025-06-04T23:59:59Z",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SKU-1004",
+        "qty": 8,
+        "unitPrice": 45.00,
+        "taxRate": 0.08
+      },
+      {
+        "sku": "SKU-1005",
+        "qty": 12,
+        "unitPrice": 32.50,
+        "taxRate": 0.08
+      }
+    ],
+    "totals": {
+      "subtotal": 750.00,
+      "tax": 60.00,
+      "total": 810.00
+    },
+    "status": "issued",
+    "references": {
+      "poNumber": "PO-0002"
+    },
+    "attachments": [
+      {
+        "id": "ATT-0003",
+        "name": "invoice_2025_0003.pdf",
+        "size": 198432
+      }
+    ]
+  },
+  {
+    "id": "INV-0004",
+    "number": "2025-INV-0004",
+    "vendorId": "VND-0003",
+    "issueDate": "2025-06-12T08:45:00Z",
+    "dueDate": "2025-07-12T23:59:59Z",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SKU-1006",
+        "qty": 15,
+        "unitPrice": 18.25,
+        "taxRate": 0.08
+      }
+    ],
+    "totals": {
+      "subtotal": 273.75,
+      "tax": 21.90,
+      "total": 295.65
+    },
+    "status": "overdue",
+    "references": {
+      "poNumber": "PO-0005"
+    },
+    "attachments": []
+  },
+  {
+    "id": "INV-0005",
+    "number": "2025-INV-0005",
+    "vendorId": "VND-0002",
+    "issueDate": "2025-07-20T11:00:00Z",
+    "dueDate": "2025-08-19T23:59:59Z",
+    "currency": "EUR",
+    "lines": [
+      {
+        "sku": "SKU-1007",
+        "qty": 25,
+        "unitPrice": 22.00,
+        "taxRate": 0.20
+      },
+      {
+        "sku": "SKU-1008",
+        "qty": 10,
+        "unitPrice": 55.50,
+        "taxRate": 0.20
+      }
+    ],
+    "totals": {
+      "subtotal": 1105.00,
+      "tax": 221.00,
+      "total": 1326.00
+    },
+    "status": "paid",
+    "references": {
+      "poNumber": "PO-0006"
+    },
+    "attachments": [
+      {
+        "id": "ATT-0005",
+        "name": "invoice_2025_0005.pdf",
+        "size": 312456
+      }
+    ]
+  },
+  {
+    "id": "INV-0006",
+    "number": "2025-INV-0006",
+    "vendorId": "VND-0004",
+    "issueDate": "2025-08-15T13:30:00Z",
+    "dueDate": "2025-09-14T23:59:59Z",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SKU-1009",
+        "qty": 30,
+        "unitPrice": 12.80,
+        "taxRate": 0.08
+      }
+    ],
+    "totals": {
+      "subtotal": 384.00,
+      "tax": 30.72,
+      "total": 414.72
+    },
+    "status": "approved",
+    "references": {
+      "poNumber": "PO-0008"
+    },
+    "attachments": []
+  },
+  {
+    "id": "INV-0007",
+    "number": "2025-INV-0007",
+    "vendorId": "VND-0001",
+    "issueDate": "2025-09-01T09:15:00Z",
+    "dueDate": "2025-10-01T23:59:59Z",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SKU-1010",
+        "qty": 18,
+        "unitPrice": 28.00,
+        "taxRate": 0.08
+      },
+      {
+        "sku": "SKU-1001",
+        "qty": 22,
+        "unitPrice": 25.50,
+        "taxRate": 0.08
+      }
+    ],
+    "totals": {
+      "subtotal": 1065.00,
+      "tax": 85.20,
+      "total": 1150.20
+    },
+    "status": "issued",
+    "references": {
+      "poNumber": "PO-0009"
+    },
+    "attachments": [
+      {
+        "id": "ATT-0007",
+        "name": "invoice_2025_0007.pdf",
+        "size": 278901
+      }
+    ]
+  },
+  {
+    "id": "INV-0008",
+    "number": "2025-INV-0008",
+    "vendorId": "VND-0003",
+    "issueDate": "2025-03-22T10:00:00Z",
+    "dueDate": "2025-04-21T23:59:59Z",
+    "currency": "EUR",
+    "lines": [
+      {
+        "sku": "SKU-1003",
+        "qty": 14,
+        "unitPrice": 15.75,
+        "taxRate": 0.20
+      }
+    ],
+    "totals": {
+      "subtotal": 220.50,
+      "tax": 44.10,
+      "total": 264.60
+    },
+    "status": "void",
+    "references": {
+      "poNumber": "PO-0004"
+    },
+    "attachments": []
+  },
+  {
+    "id": "INV-0009",
+    "number": "2025-INV-0009",
+    "vendorId": "VND-0002",
+    "issueDate": "2025-04-28T15:45:00Z",
+    "dueDate": "2025-05-28T23:59:59Z",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SKU-1002",
+        "qty": 8,
+        "unitPrice": 120.00,
+        "taxRate": 0.08
+      },
+      {
+        "sku": "SKU-1006",
+        "qty": 20,
+        "unitPrice": 18.25,
+        "taxRate": 0.08
+      }
+    ],
+    "totals": {
+      "subtotal": 1325.00,
+      "tax": 106.00,
+      "total": 1431.00
+    },
+    "status": "paid",
+    "references": {
+      "poNumber": "PO-0007"
+    },
+    "attachments": [
+      {
+        "id": "ATT-0009",
+        "name": "invoice_2025_0009.pdf",
+        "size": 289543
+      }
+    ]
+  },
+  {
+    "id": "INV-0010",
+    "number": "2025-INV-0010",
+    "vendorId": "VND-0004",
+    "issueDate": "2025-05-18T12:20:00Z",
+    "dueDate": "2025-06-17T23:59:59Z",
+    "currency": "EUR",
+    "lines": [
+      {
+        "sku": "SKU-1008",
+        "qty": 16,
+        "unitPrice": 55.50,
+        "taxRate": 0.20
+      }
+    ],
+    "totals": {
+      "subtotal": 888.00,
+      "tax": 177.60,
+      "total": 1065.60
+    },
+    "status": "approved",
+    "references": {
+      "poNumber": "PO-0010"
+    },
+    "attachments": []
+  }
+]

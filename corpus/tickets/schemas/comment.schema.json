@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Comment",
+  "description": "Schema for a ticket comment",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CMT-\\d{4}$"
+    },
+    "ticketId": {
+      "type": "string",
+      "pattern": "^TKT-\\d{4}$"
+    },
+    "authorId": {
+      "type": "string",
+      "pattern": "^USR-\\d{4}$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "body": {
+      "type": "string"
+    }
+  },
+  "required": ["id", "ticketId", "authorId", "createdAt", "body"]
+}

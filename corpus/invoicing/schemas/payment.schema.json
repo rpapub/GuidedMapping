@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Payment",
+  "description": "Schema for a payment transaction",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PAY-\\d{4}$"
+    },
+    "invoiceId": {
+      "type": "string",
+      "pattern": "^INV-\\d{4}$"
+    },
+    "method": {
+      "type": "string",
+      "enum": ["bank", "card", "wire", "cash"]
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "enum": ["USD", "EUR"]
+    },
+    "paidDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "txRef": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "settled", "failed"]
+    }
+  },
+  "required": ["id", "invoiceId", "method", "amount", "currency", "paidDate", "txRef", "status"]
+}

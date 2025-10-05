@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pricebook2",
+  "description": "Salesforce Pricebook2 standard object schema",
+  "type": "object",
+  "properties": {
+    "Id": {
+      "type": "string",
+      "pattern": "^01s[a-zA-Z0-9]{15}$",
+      "description": "18-character Salesforce ID"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "IsActive": {
+      "type": "boolean"
+    }
+  },
+  "required": ["Id", "Name", "IsActive"]
+}

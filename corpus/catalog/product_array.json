@@ -1,0 +1,122 @@
+[
+  {
+    "sku": "PRD-1001",
+    "name": "Ergonomic Office Chair",
+    "category": "Furniture",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1002",
+    "name": "Standing Desk Converter",
+    "category": "Furniture",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1003",
+    "name": "Wireless Mouse",
+    "category": "Electronics",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1004",
+    "name": "USB-C Dock Station",
+    "category": "Electronics",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1005",
+    "name": "Copy Paper A4 (500 sheets)",
+    "category": "Office Supplies",
+    "unit": "ream",
+    "active": true,
+    "taxClass": "reduced"
+  },
+  {
+    "sku": "PRD-1006",
+    "name": "Ballpoint Pens (Box of 50)",
+    "category": "Office Supplies",
+    "unit": "box",
+    "active": true,
+    "taxClass": "reduced"
+  },
+  {
+    "sku": "PRD-1007",
+    "name": "27-inch 4K Monitor",
+    "category": "Electronics",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1008",
+    "name": "Mechanical Keyboard",
+    "category": "Electronics",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1009",
+    "name": "Desk Lamp LED",
+    "category": "Furniture",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1010",
+    "name": "File Cabinet 4-Drawer",
+    "category": "Furniture",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1011",
+    "name": "Whiteboard Markers (Set of 12)",
+    "category": "Office Supplies",
+    "unit": "set",
+    "active": true,
+    "taxClass": "reduced"
+  },
+  {
+    "sku": "PRD-1012",
+    "name": "Notebook A5 Ruled",
+    "category": "Office Supplies",
+    "unit": "each",
+    "active": true,
+    "taxClass": "reduced"
+  },
+  {
+    "sku": "PRD-1013",
+    "name": "Laptop Stand Aluminum",
+    "category": "Electronics",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1014",
+    "name": "Webcam 1080p",
+    "category": "Electronics",
+    "unit": "each",
+    "active": true,
+    "taxClass": "standard"
+  },
+  {
+    "sku": "PRD-1015",
+    "name": "Conference Room Speaker",
+    "category": "Electronics",
+    "unit": "each",
+    "active": false,
+    "taxClass": "standard"
+  }
+]

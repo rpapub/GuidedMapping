@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Case",
+  "description": "Salesforce Case standard object schema",
+  "type": "object",
+  "properties": {
+    "Id": {
+      "type": "string",
+      "pattern": "^500[a-zA-Z0-9]{15}$",
+      "description": "18-character Salesforce ID"
+    },
+    "Subject": {
+      "type": "string"
+    },
+    "Status": {
+      "type": "string",
+      "enum": ["New", "Working", "Escalated", "Closed"]
+    },
+    "Priority": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"]
+    },
+    "Origin": {
+      "type": "string",
+      "enum": ["Web", "Email", "Phone"]
+    },
+    "AccountId": {
+      "type": "string",
+      "pattern": "^001[a-zA-Z0-9]{15}$",
+      "description": "Account ID"
+    },
+    "ContactId": {
+      "type": "string",
+      "pattern": "^003[a-zA-Z0-9]{15}$",
+      "description": "Contact ID"
+    },
+    "OwnerId": {
+      "type": "string",
+      "pattern": "^005[a-zA-Z0-9]{15}$",
+      "description": "User ID"
+    }
+  },
+  "required": ["Id", "Status", "OwnerId"]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Message",
+  "description": "Schema for a Microsoft Graph-like email message",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^MSG-\\d{4}$"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "from": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "format": "email"
+        }
+      },
+      "required": ["address"]
+    },
+    "to": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "email"
+      }
+    },
+    "receivedDateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "isRead": {
+      "type": "boolean"
+    },
+    "hasAttachments": {
+      "type": "boolean"
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^MSGA-\\d{4}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": ["id", "name", "size"]
+      }
+    }
+  },
+  "required": ["id", "subject", "from", "to", "receivedDateTime", "isRead", "hasAttachments", "attachments"]
+}

@@ -1,0 +1,66 @@
+{
+  "currency": "USD",
+  "effectiveFrom": "2025-01-01T00:00:00Z",
+  "items": [
+    {
+      "sku": "PRD-1001",
+      "price": 349.99
+    },
+    {
+      "sku": "PRD-1002",
+      "price": 229.99
+    },
+    {
+      "sku": "PRD-1003",
+      "price": 45.99
+    },
+    {
+      "sku": "PRD-1004",
+      "price": 149.99
+    },
+    {
+      "sku": "PRD-1005",
+      "price": 8.99
+    },
+    {
+      "sku": "PRD-1006",
+      "price": 12.50
+    },
+    {
+      "sku": "PRD-1007",
+      "price": 499.99
+    },
+    {
+      "sku": "PRD-1008",
+      "price": 129.99
+    },
+    {
+      "sku": "PRD-1009",
+      "price": 59.99
+    },
+    {
+      "sku": "PRD-1010",
+      "price": 289.99
+    },
+    {
+      "sku": "PRD-1011",
+      "price": 15.99
+    },
+    {
+      "sku": "PRD-1012",
+      "price": 4.99
+    },
+    {
+      "sku": "PRD-1013",
+      "price": 79.99
+    },
+    {
+      "sku": "PRD-1014",
+      "price": 89.99
+    },
+    {
+      "sku": "PRD-1015",
+      "price": 199.99
+    }
+  ]
+}

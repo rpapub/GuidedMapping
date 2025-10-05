@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CurrencyRates",
+  "description": "Schema for currency exchange rates",
+  "type": "object",
+  "properties": {
+    "asOf": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "base": {
+      "type": "string",
+      "enum": ["USD", "EUR", "GBP", "JPY", "CAD"]
+    },
+    "rates": {
+      "type": "object",
+      "properties": {
+        "USD": {
+          "type": "number",
+          "minimum": 0
+        },
+        "EUR": {
+          "type": "number",
+          "minimum": 0
+        },
+        "GBP": {
+          "type": "number",
+          "minimum": 0
+        },
+        "JPY": {
+          "type": "number",
+          "minimum": 0
+        },
+        "CAD": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": ["USD", "EUR"]
+    }
+  },
+  "required": ["asOf", "base", "rates"]
+}

@@ -1,0 +1,52 @@
+# Deno
+.deno/
+deno.lock
+
+# Output directories
+out/
+*.log
+
+# Node modules (if any npm packages are used)
+node_modules/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE files
+.idea/
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/settings.json
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Generated files
+repo_files.json
+INSTRUCTIONS_initial.md
+INSTRUCTIONS.md
+INSTRUCITIONS_deno.md
+
+# Test coverage
+coverage/
+.coverage
+
+# Build artifacts
+dist/
+build/

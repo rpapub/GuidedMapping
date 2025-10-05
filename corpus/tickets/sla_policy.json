@@ -1,0 +1,46 @@
+{
+  "id": "SLA-0001",
+  "name": "Standard Support SLA",
+  "targets": [
+    {
+      "type": "first_response",
+      "priority": "urgent",
+      "withinHours": 1
+    },
+    {
+      "type": "first_response",
+      "priority": "high",
+      "withinHours": 4
+    },
+    {
+      "type": "first_response",
+      "priority": "medium",
+      "withinHours": 8
+    },
+    {
+      "type": "first_response",
+      "priority": "low",
+      "withinHours": 24
+    },
+    {
+      "type": "resolution",
+      "priority": "urgent",
+      "withinHours": 4
+    },
+    {
+      "type": "resolution",
+      "priority": "high",
+      "withinHours": 24
+    },
+    {
+      "type": "resolution",
+      "priority": "medium",
+      "withinHours": 72
+    },
+    {
+      "type": "resolution",
+      "priority": "low",
+      "withinHours": 168
+    }
+  ]
+}
