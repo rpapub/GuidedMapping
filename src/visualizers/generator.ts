@@ -89,8 +89,8 @@ async function generateIndex(operations: string[]): Promise<void> {
   md += `## Available Visualizations\n\n`;
 
   for (const op of operations) {
-    md += `### [${op}](./${op}/input-output.md)\n\n`;
-    md += `- **[Input → Output Comparison](./${op}/input-output.md)** - Sample record transformation\n\n`;
+    md += `### [${op}](/visualizations/${op}/input-output/)\n\n`;
+    md += `- **[Input → Output Comparison](/visualizations/${op}/input-output/)** - Sample record transformation\n\n`;
   }
 
   md += `---\n\n`;
@@ -103,7 +103,7 @@ async function generateIndex(operations: string[]): Promise<void> {
   md += `\`\`\`\n\n`;
 
   md += `---\n\n`;
-  md += `*See [Pipeline Architecture](../pipeline-architecture.md) for complete pipeline overview*\n`;
+  md += `*See [Pipeline Architecture](/pipeline-architecture/) for complete pipeline overview*\n`;
 
   await Deno.writeTextFile("docs/visualizations/index.md", md);
   console.log(`  ✓ index.md`);

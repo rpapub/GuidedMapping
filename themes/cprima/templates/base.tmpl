@@ -1,0 +1,131 @@
+## -*- coding: utf-8 -*-
+<%namespace name="base" file="base_helper.tmpl" import="*"/>
+${set_locale(lang)}
+${base.html_headstart()}
+<%block name="extra_head">
+    ### This is where we can add extra stuff to the <head>
+    <link rel="stylesheet" href="/assets/css/custom.css">
+
+    ### Mermaid.js for diagram rendering
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script>
+</%block>
+${template_hooks['extra_head']()}
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">${messages("Skip to main content")}</a>
+    <div id="container">
+        <%block name="header">
+        <header id="header">
+            <div class="container">
+                <h1 id="brand"><a href="${_link("root", None, lang)}" title="${blog_title|h}" rel="home">
+                    ${blog_title|h}
+                </a></h1>
+                %if blog_description:
+                <p id="blog-description">${blog_description|h}</p>
+                %endif
+
+                <%block name="navigation">
+                <nav id="menu">
+                    <ul>
+                    %for url, text in navigation_links[lang]:
+                        <li><a href="${url}">${text}</a></li>
+                    %endfor
+                    </ul>
+                </nav>
+                </%block>
+            </div>
+        </header>
+        </%block>
+
+        <main id="content">
+            <div class="container">
+                <%block name="content"></%block>
+            </div>
+        </main>
+
+        <%block name="footer">
+        <footer id="footer">
+            <div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="${_link("root", None, lang)}">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        &copy; ${blog_author}
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+        </%block>
+    </div>
+
+    ${base.late_load_js()}
+    <%block name="extra_js"></%block>
+    ${body_end}
+    ${template_hooks['body_end']()}
+</body>
+</html>

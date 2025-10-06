@@ -522,10 +522,10 @@ const customPipeline = [
 
 ## Related Documentation
 
-- **[ADR-001: Documentation Strategy](./adr/ADR-001-documentation-strategy.md)** - JSDoc architecture decision
-- **[Visual Documentation Standards](./styleguide/02-visual-documentation.md)** - Diagram guidelines
-- **[Documentation Standards](./styleguide/01-documentation.md)** - JSDoc tag requirements
-- **[Operations Index](./index.md)** - Complete operation reference
+- **[ADR-001: Documentation Strategy](/adr/adr-001-documentation-strategy)** - JSDoc architecture decision
+- **[Visual Documentation Standards](/styleguide/02-visual-documentation)** - Diagram guidelines
+- **[Documentation Standards](/styleguide/01-documentation)** - JSDoc tag requirements
+- **[Operations Index](/)** - Complete operation reference
 
 ---
 

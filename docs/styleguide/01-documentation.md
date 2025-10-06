@@ -828,8 +828,8 @@ fi
 
 ### Internal
 
-- [ADR-001: Documentation Strategy](../adr/ADR-001-documentation-strategy.md)
-- [Generated Operations Documentation](../index.md)
+- [ADR-001: Documentation Strategy](/adr/adr-001-documentation-strategy)
+- [Generated Operations Documentation](/)
 - [Example: 04_transformation.ts](../../src/ops/04_transformation.ts)
 
 ### External Standards

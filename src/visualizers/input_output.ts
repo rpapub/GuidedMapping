@@ -41,7 +41,7 @@ export function generateInputOutputVisualization(
   md += `\n`;
 
   md += `---\n\n`;
-  md += `*Auto-generated visualization • [View operation documentation](../../operations/${operation}.md)*\n`;
+  md += `*Auto-generated visualization • [View operation documentation](/operations/${operation}/)*\n`;
 
   return md;
 }

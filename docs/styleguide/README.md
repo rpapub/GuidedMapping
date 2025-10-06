@@ -19,7 +19,7 @@ This styleguide defines the coding standards, best practices, and conventions fo
 
 ## Styleguide Sections
 
-### [01-documentation.md](./01-documentation.md)
+### [01-documentation.md](/styleguide/01-documentation)
 
 **Documentation Standards**
 
@@ -41,7 +41,7 @@ Comprehensive guide to writing high-quality JSDoc documentation for operations, 
 
 ---
 
-### [02-visual-documentation.md](./02-visual-documentation.md)
+### [02-visual-documentation.md](/styleguide/02-visual-documentation)
 
 **Visual Documentation Standards**
 
@@ -87,8 +87,8 @@ Best practices for TypeScript type definitions, generics, and type inference.
 
 ### For New Contributors
 
-1. Read the [Documentation Standards](./01-documentation.md) before writing any code
-2. Review [Visual Documentation Standards](./02-visual-documentation.md) when adding diagrams
+1. Read the [Documentation Standards](/styleguide/01-documentation) before writing any code
+2. Review [Visual Documentation Standards](/styleguide/02-visual-documentation) when adding diagrams
 3. Use the quality checklists to self-review your work
 4. Reference examples when unsure about conventions
 5. Ask maintainers if guidelines are unclear
@@ -143,7 +143,7 @@ Other guidelines require human judgment during code review:
 
 The styleguide evolves with the project. To propose changes:
 
-1. Create an [Architecture Decision Record (ADR)](../adr/) for significant changes
+1. Create an [Architecture Decision Record (ADR)](/adr/) for significant changes
 2. Open a pull request with the proposed update
 3. Discuss with maintainers in PR comments
 4. Update related documentation and examples
@@ -153,9 +153,9 @@ The styleguide evolves with the project. To propose changes:
 ## Relationship to Other Documentation
 
 - **[README.md](../../README.md)**: Project overview and quick start
-- **[docs/index.md](../index.md)**: Generated operation documentation
-- **[docs/adr/](../adr/)**: Architecture decision records
-- **[docs/operations/](../operations/)**: Auto-generated from JSDoc
+- **[docs/index.md](/)**: Generated operation documentation
+- **[docs/adr/](/adr/)**: Architecture decision records
+- **[docs/operations/](/operations/)**: Auto-generated from JSDoc
 
 The styleguide defines **how to write** documentation and code.
 The other docs show **what has been written**.

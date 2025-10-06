@@ -53,3 +53,13 @@ coverage/
 # Build artifacts
 dist/
 build/
+
+# Nikola static site generator
+output/
+cache/
+.doit.db*
+__pycache__/
+*.pyc
+
+# uv Python package manager
+uv.lock

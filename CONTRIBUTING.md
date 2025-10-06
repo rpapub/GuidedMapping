@@ -26,6 +26,23 @@ deno task test
 deno task docs
 ```
 
+### Documentation Preview (Optional)
+
+Preview documentation locally with live reload:
+
+```bash
+# Install Nikola static site generator
+make install
+
+# Start local preview server
+make serve
+
+# Opens browser at http://localhost:8000
+# Auto-refreshes when you edit markdown
+```
+
+See [docs/README_NIKOLA.md](docs/README_NIKOLA.md) for detailed Nikola documentation.
+
 ---
 
 ## Development Workflow
@@ -170,14 +187,17 @@ GuidedMapping/
 │   ├── ops/           # 11 fundamental operations (document these!)
 │   ├── common/        # Shared utilities
 │   ├── pipelines/     # Pipeline orchestrators
-│   └── runners/       # CLI entrypoints
+│   ├── runners/       # CLI entrypoints
+│   └── visualizers/   # Auto-generation of operation visualizations
 ├── tests/             # Test files
-├── docs/
+├── docs/              # Documentation (markdown files)
 │   ├── styleguide/    # Code standards
 │   ├── operations/    # Auto-generated (don't edit directly)
+│   ├── visualizations/# Auto-generated (don't edit directly)
 │   └── adr/           # Architecture decisions
 ├── corpus/            # Test data
-└── out/               # Pipeline outputs (gitignored)
+├── out/               # Pipeline outputs (gitignored)
+└── deno.jsonc         # Deno tasks and configuration
 ```
 
 ---
