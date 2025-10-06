@@ -37,6 +37,9 @@ desktop.ini
 .env.local
 .env.*.local
 
+# Claude Code local settings
+.claude/settings.local.json
+
 # Generated files
 repo_files.json
 INSTRUCTIONS_initial.md
