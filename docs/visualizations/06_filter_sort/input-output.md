@@ -1,7 +1,7 @@
 # 06_filter_sort: Input → Output Comparison
 
-**Auto-generated from:** `out/runs/2025-10-06T11-39-56Z`
-**Timestamp:** 2025-10-06T11:39:56.473Z
+**Auto-generated from:** `out/runs/2025-10-06T11-46-15Z`
+**Timestamp:** 2025-10-06T11:46:15.167Z
 **Seed:** GuidedMapping-default
 
 ---
@@ -12,16 +12,26 @@
 
 ```json
 {
-  "Id": "001xx00000ABCDQAA4",
-  "Name": "Acme Corporation",
-  "Industry": "Technology",
-  "Type": "Customer - Direct",
-  "BillingCountry": "USA",
-  "OwnerId": "005xx00000ABCD1AAP",
-  "id": "001xx00000ABCDQAA4",
-  "name": "Acme Corporation",
-  "fullName": "Acme Corporation",
-  "processedAt": "2025-10-06T11:39:56.473Z",
+  "id": "MSG-0001",
+  "subject": "Q1 Budget Review Meeting",
+  "from": {
+    "address": "user1@example.com"
+  },
+  "to": [
+    "user2@example.com",
+    "user3@example.com"
+  ],
+  "receivedDateTime": "2025-03-15T09:30:00Z",
+  "isRead": true,
+  "hasAttachments": true,
+  "attachments": [
+    {
+      "id": "MSGA-0001",
+      "name": "Q1_Budget_Summary.xlsx",
+      "size": 524288
+    }
+  ],
+  "processedAt": "2025-10-06T11:46:15.167Z",
   "processSeed": "GuidedMapping-default"
 }
 ```
@@ -29,44 +39,30 @@
 ### Output Record
 
 ```json
-{
-  "Id": "001xx00000ABCDQAA4",
-  "Name": "Acme Corporation",
-  "Industry": "Technology",
-  "Type": "Customer - Direct",
-  "BillingCountry": "USA",
-  "OwnerId": "005xx00000ABCD1AAP",
-  "id": "001xx00000ABCDQAA4",
-  "name": "Acme Corporation",
-  "fullName": "Acme Corporation",
-  "processedAt": "2025-10-06T11:39:56.473Z",
-  "processSeed": "GuidedMapping-default"
-}
+{}
 ```
 
 ## Field Changes
 
 | Field | Status | Note |
 |-------|--------|------|
-| `BillingCountry` | Preserved | Unchanged |
-| `Id` | Preserved | Unchanged |
-| `Industry` | Preserved | Unchanged |
-| `Name` | Preserved | Unchanged |
-| `OwnerId` | Preserved | Unchanged |
-| `Type` | Preserved | Unchanged |
-| `fullName` | Preserved | Unchanged |
-| `id` | Preserved | Unchanged |
-| `name` | Preserved | Unchanged |
-| `processSeed` | Preserved | Unchanged |
-| `processedAt` | Preserved | Unchanged |
+| `attachments` | **Removed** | Field dropped |
+| `from` | **Removed** | Field dropped |
+| `hasAttachments` | **Removed** | Field dropped |
+| `id` | **Removed** | Field dropped |
+| `isRead` | **Removed** | Field dropped |
+| `processSeed` | **Removed** | Field dropped |
+| `processedAt` | **Removed** | Field dropped |
+| `receivedDateTime` | **Removed** | Field dropped |
+| `subject` | **Removed** | Field dropped |
+| `to` | **Removed** | Field dropped |
 
 ## Statistics
 
-- **Input records:** 12
-- **Output records:** 12
-- **Input fields per record:** 11
-- **Output fields per record:** 11
-- **Records filtered out:** 0
+- **Input records:** 10
+- **Output records:** 0
+- **Input fields per record:** 10
+- **Records filtered out:** 6
 
 ---
 

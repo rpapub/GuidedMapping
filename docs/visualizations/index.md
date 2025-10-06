@@ -2,7 +2,7 @@
 
 Auto-generated visualizations showing input/output transformations for each operation.
 
-**Last generated:** 2025-10-06T11:39:57.083Z
+**Last generated:** 2025-10-06T11:46:15.734Z
 
 ---
 
@@ -27,10 +27,6 @@ Auto-generated visualizations showing input/output transformations for each oper
 ### [06_filter_sort](./06_filter_sort/input-output.md)
 
 - **[Input → Output Comparison](./06_filter_sort/input-output.md)** - Sample record transformation
-
-### [07_aggregation](./07_aggregation/input-output.md)
-
-- **[Input → Output Comparison](./07_aggregation/input-output.md)** - Sample record transformation
 
 ### [08_redaction](./08_redaction/input-output.md)
 

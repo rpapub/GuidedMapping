@@ -1,7 +1,7 @@
 # 01_validation: Input → Output Comparison
 
-**Auto-generated from:** `out/runs/2025-10-06T11-39-56Z`
-**Timestamp:** 2025-10-06T11:39:56.473Z
+**Auto-generated from:** `out/runs/2025-10-06T11-46-15Z`
+**Timestamp:** 2025-10-06T11:46:15.167Z
 **Seed:** GuidedMapping-default
 
 ---
@@ -11,26 +11,32 @@
 ### Input Record
 
 ```json
-{
-  "Id": "001xx00000ABCDQAA4",
-  "Name": "Acme Corporation",
-  "Industry": "Technology",
-  "Type": "Customer - Direct",
-  "BillingCountry": "USA",
-  "OwnerId": "005xx00000ABCD1AAP"
-}
+{}
 ```
 
 ### Output Record
 
 ```json
 {
-  "Id": "001xx00000ABCDQAA4",
-  "Name": "Acme Corporation",
-  "Industry": "Technology",
-  "Type": "Customer - Direct",
-  "BillingCountry": "USA",
-  "OwnerId": "005xx00000ABCD1AAP"
+  "id": "MSG-0001",
+  "subject": "Q1 Budget Review Meeting",
+  "from": {
+    "address": "user1@example.com"
+  },
+  "to": [
+    "user2@example.com",
+    "user3@example.com"
+  ],
+  "receivedDateTime": "2025-03-15T09:30:00Z",
+  "isRead": true,
+  "hasAttachments": true,
+  "attachments": [
+    {
+      "id": "MSGA-0001",
+      "name": "Q1_Budget_Summary.xlsx",
+      "size": 524288
+    }
+  ]
 }
 ```
 
@@ -38,20 +44,21 @@
 
 | Field | Status | Note |
 |-------|--------|------|
-| `BillingCountry` | Preserved | Unchanged |
-| `Id` | Preserved | Unchanged |
-| `Industry` | Preserved | Unchanged |
-| `Name` | Preserved | Unchanged |
-| `OwnerId` | Preserved | Unchanged |
-| `Type` | Preserved | Unchanged |
+| `attachments` | **Added** | New field |
+| `from` | **Added** | New field |
+| `hasAttachments` | **Added** | New field |
+| `id` | **Added** | New field |
+| `isRead` | **Added** | New field |
+| `receivedDateTime` | **Added** | New field |
+| `subject` | **Added** | New field |
+| `to` | **Added** | New field |
 
 ## Statistics
 
-- **Input records:** 20
-- **Output records:** 20
-- **Input fields per record:** 6
-- **Output fields per record:** 6
-- **Valid records:** 20
+- **Input records:** 0
+- **Output records:** 10
+- **Output fields per record:** 8
+- **Valid records:** 10
 - **Invalid records:** 0
 
 ---

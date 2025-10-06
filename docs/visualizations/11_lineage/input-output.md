@@ -1,7 +1,7 @@
 # 11_lineage: Input → Output Comparison
 
-**Auto-generated from:** `out/runs/2025-10-06T11-39-56Z`
-**Timestamp:** 2025-10-06T11:39:56.473Z
+**Auto-generated from:** `out/runs/2025-10-06T11-46-15Z`
+**Timestamp:** 2025-10-06T11:46:15.167Z
 **Seed:** GuidedMapping-default
 
 ---

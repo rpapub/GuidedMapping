@@ -24,8 +24,10 @@ This Deno-based TypeScript repository provides a complete pipeline architecture 
 - **`src/ops/`** - Pure function modules for each operation
 - **`src/pipelines/`** - Orchestration pipelines for different data domains
 - **`src/runners/`** - CLI entrypoints for execution
+- **`src/visualizers/`** - Auto-generation of operation visualizations
 - **`corpus/`** - Synthetic input data (Salesforce, MS Graph, etc.)
 - **`out/`** - Pipeline execution results
+- **`docs/`** - Auto-generated documentation and visualizations
 
 ## Usage
 
@@ -38,8 +40,14 @@ deno task salesforce
 # MS Graph data pipeline
 deno task msgraph
 
+# With visualization generation
+deno task salesforce:viz
+
 # Or directly:
 deno run -A src/runners/run_pipeline.ts salesforce --seed GuidedMapping-001
+
+# With visualizations:
+deno run -A src/runners/run_pipeline.ts salesforce --seed GuidedMapping-001 --generate-viz
 ```
 
 ### Run Single Operation
@@ -105,6 +113,21 @@ deno task docs:check
 ```
 
 See [ADR-001](docs/adr/ADR-001-documentation-strategy.md) for the documentation architecture decision.
+
+### Visualizations
+
+Auto-generated visualizations show input/output transformations for each operation based on real pipeline runs. Generate visualizations using the `--generate-viz` flag:
+
+```bash
+deno run -A src/runners/run_pipeline.ts salesforce --generate-viz
+```
+
+This creates input-output comparison markdown files in [docs/visualizations/](docs/visualizations/), including:
+- Sample record transformations (before/after JSON)
+- Field-level change analysis (added, modified, removed fields)
+- Operation metrics and statistics
+
+Browse all visualizations at [docs/visualizations/index.md](docs/visualizations/index.md).
 
 ## Code Styleguide
 

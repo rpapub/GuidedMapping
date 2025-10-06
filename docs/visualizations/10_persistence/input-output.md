@@ -1,7 +1,7 @@
 # 10_persistence: Input → Output Comparison
 
-**Auto-generated from:** `out/runs/2025-10-06T11-39-56Z`
-**Timestamp:** 2025-10-06T11:39:56.473Z
+**Auto-generated from:** `out/runs/2025-10-06T11-46-15Z`
+**Timestamp:** 2025-10-06T11:46:15.167Z
 **Seed:** GuidedMapping-default
 
 ---
@@ -13,21 +13,36 @@
 ```json
 {
   "data": {
-    "Id": "001xx00000ABCDQAA4",
-    "Name": "Acme Corporation",
-    "Industry": "Technology",
-    "Type": "Customer - Direct",
-    "BillingCountry": "USA",
-    "OwnerId": "005xx00000ABCD1AAP",
-    "id": "001xx00000ABCDQAA4",
-    "name": "Acme Corporation",
-    "fullName": "Acme Corporation",
-    "processedAt": "2025-10-06T11:39:56.473Z",
+    "id": "MSG-0003",
+    "subject": "New Product Launch Campaign",
+    "from": {
+      "address": "user2@example.com"
+    },
+    "to": [
+      "user6@example.com",
+      "user7@example.com"
+    ],
+    "receivedDateTime": "2025-05-05T14:20:00Z",
+    "isRead": false,
+    "hasAttachments": true,
+    "attachments": [
+      {
+        "id": "MSGA-0003",
+        "name": "Campaign_Strategy.pdf",
+        "size": 2097152
+      },
+      {
+        "id": "MSGA-0004",
+        "name": "Marketing_Budget.xlsx",
+        "size": 327680
+      }
+    ],
+    "processedAt": "2025-10-06T11:46:15.167Z",
     "processSeed": "GuidedMapping-default"
   },
   "metadata": {
-    "processedAt": "2025-10-06T11:39:56.473Z",
-    "domain": "salesforce",
+    "processedAt": "2025-10-06T11:46:15.167Z",
+    "domain": "msgraph",
     "seed": "GuidedMapping-default"
   }
 }
@@ -48,7 +63,7 @@
 
 ## Statistics
 
-- **Input records:** 12
+- **Input records:** 4
 - **Output records:** 0
 - **Input fields per record:** 2
 
