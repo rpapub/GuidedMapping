@@ -107,4 +107,4 @@
 
 ---
 
-*Auto-generated visualization • [View operation documentation](../../operations/09_response.md)*
+*Auto-generated visualization • [View operation documentation](/operations/09_response/)*

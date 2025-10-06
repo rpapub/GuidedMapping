@@ -70,4 +70,4 @@
 
 ---
 
-*Auto-generated visualization • [View operation documentation](../../operations/08_redaction.md)*
+*Auto-generated visualization • [View operation documentation](/operations/08_redaction/)*

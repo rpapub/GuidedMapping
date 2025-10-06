@@ -124,12 +124,17 @@ export function generateIndex(opDocs: OperationDoc[]): string {
   let md = `# GuidedMapping Documentation\n\n`;
   md += `Complete documentation for the GuidedMapping data transformation pipeline.\n\n`;
 
+  md += `## Architecture & Pipeline\n\n`;
+  md += `- **[Pipeline Architecture](/pipeline-architecture/)** - Visual overview of the 11-operation pipeline with Mermaid diagrams\n`;
+  md += `- **[Operation Visualizations](/visualizations/)** - Auto-generated input/output comparisons from real pipeline runs\n\n`;
+
   md += `## Code Styleguide\n\n`;
-  md += `- **[Styleguide Overview](./styleguide/README.md)** - Coding standards and best practices\n`;
-  md += `- **[Documentation Standards](./styleguide/01-documentation.md)** - JSDoc formatting and quality guidelines\n\n`;
+  md += `- **[Styleguide Overview](/styleguide/readme)** - Coding standards and best practices\n`;
+  md += `- **[Documentation Standards](/styleguide/01-documentation)** - JSDoc formatting and quality guidelines\n`;
+  md += `- **[Visual Documentation Standards](/styleguide/02-visual-documentation)** - Diagram guidelines and visualization best practices\n\n`;
 
   md += `## Architecture Decision Records\n\n`;
-  md += `- **[ADR-001: Documentation Strategy](./adr/ADR-001-documentation-strategy.md)** - JSDoc-style documentation with automated extraction\n\n`;
+  md += `- **[ADR-001: Documentation Strategy](/adr/adr-001-documentation-strategy)** - JSDoc-style documentation with automated extraction\n\n`;
 
   md += `## Operations Reference\n\n`;
   md += `Auto-generated documentation from JSDoc comments in operation source files.\n\n`;
@@ -140,11 +145,11 @@ export function generateIndex(opDocs: OperationDoc[]): string {
   );
 
   for (const opDoc of sorted) {
-    const filename = opDoc.operationId + ".md";
+    const operationSlug = opDoc.operationId;
     const category = opDoc.doc.category || "General";
     const description = opDoc.doc.description || "No description";
 
-    md += `### [${opDoc.doc.operation}](./operations/${filename})\n\n`;
+    md += `### [${opDoc.doc.operation}](/operations/${operationSlug})\n\n`;
     md += `**Category:** ${category}\n\n`;
     md += `${description}\n\n`;
   }

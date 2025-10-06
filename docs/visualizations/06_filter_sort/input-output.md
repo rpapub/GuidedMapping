@@ -66,4 +66,4 @@
 
 ---
 
-*Auto-generated visualization • [View operation documentation](../../operations/06_filter_sort.md)*
+*Auto-generated visualization • [View operation documentation](/operations/06_filter_sort/)*

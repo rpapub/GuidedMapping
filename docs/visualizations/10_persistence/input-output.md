@@ -69,4 +69,4 @@
 
 ---
 
-*Auto-generated visualization • [View operation documentation](../../operations/10_persistence.md)*
+*Auto-generated visualization • [View operation documentation](/operations/10_persistence/)*

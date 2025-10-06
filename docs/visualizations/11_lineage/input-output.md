@@ -32,4 +32,4 @@
 
 ---
 
-*Auto-generated visualization • [View operation documentation](../../operations/11_lineage.md)*
+*Auto-generated visualization • [View operation documentation](/operations/11_lineage/)*

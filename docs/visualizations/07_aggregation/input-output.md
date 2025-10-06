@@ -56,4 +56,4 @@
 
 ---
 
-*Auto-generated visualization • [View operation documentation](../../operations/07_aggregation.md)*
+*Auto-generated visualization • [View operation documentation](/operations/07_aggregation/)*

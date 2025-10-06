@@ -86,4 +86,4 @@
 
 ---
 
-*Auto-generated visualization • [View operation documentation](../../operations/04_transformation.md)*
+*Auto-generated visualization • [View operation documentation](/operations/04_transformation/)*

@@ -82,4 +82,4 @@
 
 ---
 
-*Auto-generated visualization • [View operation documentation](../../operations/02_normalization.md)*
+*Auto-generated visualization • [View operation documentation](/operations/02_normalization/)*

@@ -63,4 +63,4 @@
 
 ---
 
-*Auto-generated visualization • [View operation documentation](../../operations/01_validation.md)*
+*Auto-generated visualization • [View operation documentation](/operations/01_validation/)*
