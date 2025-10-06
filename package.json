@@ -1,0 +1,20 @@
+{
+  "name": "guidedmapping-docs",
+  "version": "0.1.0",
+  "description": "GuidedMapping Documentation - Nikola static site with reveal.js slides",
+  "private": true,
+  "scripts": {
+    "generate-pdfs": "node scripts/generate-slide-pdfs.js"
+  },
+  "devDependencies": {
+    "decktape": "^3.14.0"
+  },
+  "keywords": [
+    "documentation",
+    "nikola",
+    "revealjs",
+    "slides"
+  ],
+  "author": "Christian Prior-Mamulyan",
+  "license": "CC-BY"
+}

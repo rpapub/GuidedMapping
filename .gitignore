@@ -6,8 +6,9 @@ deno.lock
 out/
 *.log
 
-# Node modules (if any npm packages are used)
+# Node modules and npm
 node_modules/
+package-lock.json
 
 # Temporary files
 tmp/
@@ -55,7 +56,7 @@ dist/
 build/
 
 # Nikola static site generator
-output/
+output/              # Includes generated slide PDFs in output/slides/pdfs/
 cache/
 .doit.db*
 __pycache__/

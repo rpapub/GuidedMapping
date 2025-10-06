@@ -191,7 +191,7 @@ graph LR
     A[Processed<br/>Records] --> B[09_response_construct]
     B --> C[API Response<br/>With Metadata]
     C --> D[10_persistence]
-    D --> E[💾 JSON File<br/>Saved to Disk]
+    D --> E[💾 JSON Output<br/>POSTed to API]
 
     style A fill:#e1f5ff
     style E fill:#e7f9e7
@@ -466,19 +466,19 @@ graph TB
 
 **Time Complexity per Operation** (for n records):
 
-| Operation | Complexity | Notes |
-|-----------|-----------|-------|
-| 01_validation | O(n) | Schema validation per record |
-| 02_normalization | O(n) | Field mapping per record |
-| 03_deduplication | O(n) | Hash table lookup |
-| 04_transformation | O(n) | Field derivation per record |
-| 05_join_merge | O(n + m) | n primary + m secondary |
-| 06_filter_sort | O(n log n) | Sorting dominates |
-| 07_aggregation | O(n) | Single pass grouping |
-| 08_redaction | O(n) | Masking per record |
-| 09_response_construct | O(n) | Template mapping |
-| 10_persistence | O(n) | File write |
-| 11_lineage | O(1) | Metadata aggregation |
+| Operation             | Complexity | Notes                        |
+| --------------------- | ---------- | ---------------------------- |
+| 01_validation         | O(n)       | Schema validation per record |
+| 02_normalization      | O(n)       | Field mapping per record     |
+| 03_deduplication      | O(n)       | Hash table lookup            |
+| 04_transformation     | O(n)       | Field derivation per record  |
+| 05_join_merge         | O(n + m)   | n primary + m secondary      |
+| 06_filter_sort        | O(n log n) | Sorting dominates            |
+| 07_aggregation        | O(n)       | Single pass grouping         |
+| 08_redaction          | O(n)       | Masking per record           |
+| 09_response_construct | O(n)       | Template mapping             |
+| 10_persistence        | O(n)       | File write                   |
+| 11_lineage            | O(1)       | Metadata aggregation         |
 
 **Overall Pipeline**: O(n log n) dominated by sorting operation
 

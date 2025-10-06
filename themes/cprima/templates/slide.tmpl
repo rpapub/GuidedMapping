@@ -1,0 +1,177 @@
+## -*- coding: utf-8 -*-
+<%namespace name="base" file="base_helper.tmpl" import="*"/>
+<!DOCTYPE html>
+<html prefix="og: http://ogp.me/ns# article: http://ogp.me/ns/article#" vocab="http://ogp.me/ns" lang="${lang}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>${title|h} | ${blog_title|h}</title>
+
+    <!-- reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/solarized.css" id="theme">
+
+    <!-- Documentation site CSS -->
+    <link href="${abs_link('/assets/css/all-nocdn.css')}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="${abs_link('/assets/css/custom.css')}">
+
+    <!-- Custom Solarized Light theme overrides -->
+    <link rel="stylesheet" href="${abs_link('/assets/css/slides-solarized.css')}">
+
+    <!-- Code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/highlight/monokai.css">
+
+    <!-- Mermaid diagrams -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Track which diagrams have been rendered to avoid re-rendering
+        const renderedDiagrams = new Set();
+
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+            }
+        });
+
+        // Render only unrendered mermaid diagrams in visible slides
+        async function renderVisibleMermaidDiagrams() {
+            const currentSlide = document.querySelector('.reveal .slides .present');
+            if (!currentSlide) return;
+
+            const mermaidDivs = currentSlide.querySelectorAll('.mermaid');
+
+            for (const div of mermaidDivs) {
+                // Skip if already rendered
+                if (renderedDiagrams.has(div)) continue;
+
+                // Skip if already has SVG
+                if (div.querySelector('svg')) continue;
+
+                try {
+                    // Mark as rendered before attempting
+                    renderedDiagrams.add(div);
+
+                    // Render this specific diagram
+                    await mermaid.run({ nodes: [div] });
+                } catch (error) {
+                    console.warn('Failed to render mermaid diagram:', error);
+                    renderedDiagrams.delete(div); // Allow retry
+                }
+            }
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            // Wait for reveal.js to be ready
+            if (window.Reveal) {
+                window.Reveal.on('ready', renderVisibleMermaidDiagrams);
+                window.Reveal.on('slidechanged', renderVisibleMermaidDiagrams);
+
+                // Initial render
+                setTimeout(renderVisibleMermaidDiagrams, 100);
+            } else {
+                // Fallback if Reveal not found
+                setTimeout(renderVisibleMermaidDiagrams, 500);
+            }
+        });
+    </script>
+
+    <!-- Meta tags -->
+    <meta name="theme-color" content="#cb4b16">
+    <meta name="generator" content="Nikola (getnikola.com)">
+    <meta name="author" content="${blog_author}">
+    <meta property="og:site_name" content="${blog_title}">
+    <meta property="og:title" content="${title}">
+    <meta property="og:type" content="article">
+
+    <!-- Printing and PDF exports -->
+    <script>
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = window.location.search.match(/print-pdf/gi) ? 'https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/css/print/pdf.css' : 'https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/css/print/paper.css';
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            ${post.text()}
+        </div>
+    </div>
+
+    <!-- reveal.js -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/zoom/zoom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/search/search.js"></script>
+
+    <script>
+        // Initialize reveal.js with Solarized Light configuration
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            showSlideNumber: 'speaker',
+
+            // Navigation controls
+            controls: true,
+            progress: true,
+            center: true,
+
+            // Transition style
+            transition: 'slide', // none/fade/slide/convex/concave/zoom
+
+            // Enable plugins
+            plugins: [
+                RevealMarkdown,
+                RevealHighlight,
+                RevealNotes,
+                RevealZoom,
+                RevealSearch
+            ],
+
+            // Markdown configuration
+            markdown: {
+                smartypants: true
+            },
+
+            // Code highlighting
+            highlight: {
+                highlightOnLoad: true
+            }
+        });
+    </script>
+
+    <!-- Navigation help overlay -->
+    <div id="slide-help" style="position: fixed; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #fdf6e3; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 12px; display: none; z-index: 1000;">
+        <div><kbd>←</kbd><kbd>→</kbd> Navigate | <kbd>ESC</kbd> Overview | <kbd>S</kbd> Speaker | <kbd>F</kbd> Fullscreen</div>
+    </div>
+    <script>
+        // Show help on first load
+        setTimeout(() => {
+            document.getElementById('slide-help').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('slide-help').style.display = 'none';
+            }, 5000);
+        }, 1000);
+
+        // Press '?' to toggle help
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '?') {
+                const help = document.getElementById('slide-help');
+                help.style.display = help.style.display === 'none' ? 'block' : 'none';
+            }
+        });
+    </script>
+</body>
+</html>

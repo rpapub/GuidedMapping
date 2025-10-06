@@ -45,6 +45,13 @@ PAGES = (
     (os.path.join("docs", "visualizations", "11_lineage", "input-output.md"), "visualizations/11_lineage", "story.tmpl"),
     (os.path.join("docs", "styleguide", "*.md"), "styleguide", "story.tmpl"),
     (os.path.join("docs", "adr", "*.md"), "adr", "story.tmpl"),
+    # Slides - reveal.js presentations
+    # Convention: All slide decks MUST include ".. template: slide.tmpl" and ".. is_html: true" in file metadata
+    # The wildcards below enable future files in these directories but don't override file-level template metadata
+    (os.path.join("docs", "slides", "index.md"), "slides", "story.tmpl"),  # Landing page only
+    (os.path.join("docs", "slides", "test", "*.md"), "slides/test", "slide.tmpl"),
+    (os.path.join("docs", "slides", "operations", "*.md"), "slides/operations", "slide.tmpl"),
+    (os.path.join("docs", "slides", "styleguide", "*.md"), "slides/styleguide", "slide.tmpl"),
 )
 
 # No blog posts (this is documentation, not a blog)
@@ -71,6 +78,7 @@ NAVIGATION_LINKS = {
         ("/pipeline-architecture/", "Pipeline Architecture"),
         ("/operations/", "Operations"),
         ("/visualizations/", "Visualizations"),
+        ("/slides/", "Slides"),
         ("/styleguide/", "Styleguide"),
     ),
 }
