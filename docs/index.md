@@ -2,10 +2,15 @@
 
 Complete documentation for the GuidedMapping data transformation pipeline.
 
+## Architecture & Pipeline
+
+- **[Pipeline Architecture](./pipeline-architecture.md)** - Visual overview of the 11-operation pipeline with Mermaid diagrams
+
 ## Code Styleguide
 
 - **[Styleguide Overview](./styleguide/README.md)** - Coding standards and best practices
 - **[Documentation Standards](./styleguide/01-documentation.md)** - JSDoc formatting and quality guidelines
+- **[Visual Documentation Standards](./styleguide/02-visual-documentation.md)** - Diagram guidelines and visualization best practices
 
 ## Architecture Decision Records
 

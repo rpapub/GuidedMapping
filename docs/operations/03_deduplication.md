@@ -33,6 +33,79 @@ Removes duplicate records based on configurable key fields using deterministic h
 5. Preserve insertion order of first occurrences
 6. Missing key field values treated as empty string
 
+## Operation Flow
+
+```mermaid
+flowchart TD
+    A["Input Array<br/>[record₀, record₁, ..., recordₙ]"] --> B[Initialize seen = new Set]
+    B --> C[Initialize result = []]
+    C --> D{For each record}
+    D --> E["Build composite key<br/>keyFields.join('|')"]
+    E --> F["hash = hash(compositeKey, seed)"]
+    F --> G{hash in seen?}
+    G -->|Yes| H["Skip record<br/>(duplicate)"]
+    G -->|No| I["Add hash to seen"]
+    I --> J["Add record to result"]
+    H --> K{More records?}
+    J --> K
+    K -->|Yes| D
+    K -->|No| L["Return deduplicated array"]
+
+    style A fill:#e1f5ff
+    style L fill:#e7f9e7
+    style H fill:#ffe1e1
+    style J fill:#e7f9e7
+```
+
+### Hash-Based Matching Visualization
+
+```
+┌────────────────────────────────────────────────┐
+│ Input: 4 records                               │
+│ ┌──────────────────────────────────────────┐   │
+│ │ 0: { "id": "001", "name": "Alice" }      │   │
+│ │ 1: { "id": "002", "name": "Bob" }        │   │
+│ │ 2: { "id": "001", "name": "Alice Upd." } │   │  ← duplicate!
+│ │ 3: { "id": "003", "name": "Charlie" }    │   │
+│ └──────────────────────────────────────────┘   │
+└──────────────┬─────────────────────────────────┘
+               │ keyFields = ["id"]
+               ▼
+┌────────────────────────────────────────────────┐
+│ Build Composite Keys & Hash                    │
+│                                                 │
+│ Record 0: key="001" → hash("001",seed) → h₁    │
+│ Record 1: key="002" → hash("002",seed) → h₂    │
+│ Record 2: key="001" → hash("001",seed) → h₁    │  ← same hash!
+│ Record 3: key="003" → hash("003",seed) → h₃    │
+└──────────────┬─────────────────────────────────┘
+               │
+               ▼
+┌────────────────────────────────────────────────┐
+│ Hash Table (seen)                              │
+│ ┌───────────┬─────────┬──────────────────────┐ │
+│ │ Iteration │ Hash    │ Action               │ │
+│ ├───────────┼─────────┼──────────────────────┤ │
+│ │ 0         │ h₁      │ ✓ New → Keep         │ │
+│ │ 1         │ h₂      │ ✓ New → Keep         │ │
+│ │ 2         │ h₁      │ ✗ Duplicate → Skip   │ │
+│ │ 3         │ h₃      │ ✓ New → Keep         │ │
+│ └───────────┴─────────┴──────────────────────┘ │
+│ seen = {h₁, h₂, h₃}                            │
+└──────────────┬─────────────────────────────────┘
+               │ Keep only first occurrences
+               ▼
+┌────────────────────────────────────────────────┐
+│ Output: 3 records                              │
+│ ┌──────────────────────────────────────────┐   │
+│ │ 0: { "id": "001", "name": "Alice" }      │   │  ← first kept
+│ │ 1: { "id": "002", "name": "Bob" }        │   │
+│ │ 2: { "id": "003", "name": "Charlie" }    │   │
+│ └──────────────────────────────────────────┘   │
+│ duplicatesRemoved: 1                           │
+└────────────────────────────────────────────────┘
+```
+
 ## Examples
 
 ### Example 1

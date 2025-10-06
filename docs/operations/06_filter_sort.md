@@ -34,6 +34,88 @@ Filters records based on custom criteria and sorts results by specified field us
 5. Both filter and sort are optional (can apply either, both, or neither)
 6. Filter is applied before sort
 
+## Operation Flow
+
+```mermaid
+flowchart TD
+    A["Input Array"] --> B{filterFn<br/>provided?}
+    B -->|Yes| C[Apply Filter]
+    B -->|No| D[Skip Filter]
+    C --> E["Filtered Array"]
+    D --> E
+    E --> F{sortKey<br/>provided?}
+    F -->|Yes| G["Sort by sortKey<br/>(stable, lexicographic)"]
+    F -->|No| H[Skip Sort]
+    G --> I["Sorted Array"]
+    H --> I
+    I --> J["Return Result +<br/>Report"]
+
+    style A fill:#e1f5ff
+    style J fill:#e7f9e7
+```
+
+### Filter Operation (Marble Diagram)
+
+Shows how filter predicate selects records:
+
+```
+Input Records:    ──①(A)──②(I)──③(A)──④(I)──⑤(A)──>
+                     │      │      │      │      │
+Filter Predicate:    ✓      ✗      ✓      ✗      ✓    (status === "active")
+(r => r.status       │             │             │
+    === "active")    │             │             │
+                     ▼             ▼             ▼
+Output Records:   ──①─────────────③─────────────⑤──>
+
+Legend: (A) = active, (I) = inactive, ✓ = keep, ✗ = discard
+```
+
+### Sort Operation (Before/After)
+
+Shows reordering by field value:
+
+```
+Input Order (unsorted):
+  ┌────┬─────────┬────────┐
+  │ #  │ name    │ status │
+  ├────┼─────────┼────────┤
+  │ 1  │ Charlie │ active │
+  │ 2  │ Alice   │ active │
+  │ 3  │ Bob     │ active │
+  └────┴─────────┴────────┘
+           │
+           ▼ Sort by "name" (lexicographic)
+           │
+Output Order (sorted):
+  ┌────┬─────────┬────────┐
+  │ #  │ name    │ status │
+  ├────┼─────────┼────────┤
+  │ 1  │ Alice   │ active │  ← moved from #2
+  │ 2  │ Bob     │ active │  ← moved from #3
+  │ 3  │ Charlie │ active │  ← moved from #1
+  └────┴─────────┴────────┘
+```
+
+### Combined Filter + Sort (Timeline)
+
+Shows complete operation flow:
+
+```
+Step 1: Input
+  ──Charlie(A)──Alice(I)──Bob(A)──Diana(I)──Eve(A)──>
+
+Step 2: Filter (status === "active")
+  ──Charlie(A)─────────────Bob(A)────────────Eve(A)──>
+       │                     │                  │
+       ✓                     ✓                  ✓
+
+Step 3: Sort by "name"
+  ──Bob(A)──────Charlie(A)──────Eve(A)──>
+    (1st)         (2nd)           (3rd)
+
+Result: 3 records, alphabetically ordered, all active
+```
+
 ## Examples
 
 ### Example 1

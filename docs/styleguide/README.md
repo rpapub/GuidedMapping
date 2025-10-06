@@ -41,6 +41,30 @@ Comprehensive guide to writing high-quality JSDoc documentation for operations, 
 
 ---
 
+### [02-visual-documentation.md](./02-visual-documentation.md)
+
+**Visual Documentation Standards**
+
+Guidelines for creating educational diagrams and visualizations to enhance operation documentation.
+
+**Topics covered:**
+- Diagram selection matrix (when to use which type)
+- Mermaid diagram syntax and examples
+- ASCII/Unicode box diagrams and templates
+- Marble diagrams for filter/map/reduce operations
+- Before/after comparison tables
+- Best practices and anti-patterns
+- Color coding standards
+- Tool recommendations
+
+**When to read this:**
+- Before adding visual diagrams to operation documentation
+- When designing educational materials
+- To choose appropriate visualization for complex transformations
+- When reviewing documentation that includes diagrams
+
+---
+
 ### Code Style (Coming Soon)
 
 Standards for TypeScript code formatting, naming conventions, and code organization.
@@ -64,9 +88,10 @@ Best practices for TypeScript type definitions, generics, and type inference.
 ### For New Contributors
 
 1. Read the [Documentation Standards](./01-documentation.md) before writing any code
-2. Use the quality checklists to self-review your work
-3. Reference examples when unsure about conventions
-4. Ask maintainers if guidelines are unclear
+2. Review [Visual Documentation Standards](./02-visual-documentation.md) when adding diagrams
+3. Use the quality checklists to self-review your work
+4. Reference examples when unsure about conventions
+5. Ask maintainers if guidelines are unclear
 
 ### For Code Reviewers
 
