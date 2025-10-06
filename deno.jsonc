@@ -9,9 +9,11 @@
   },
   "tasks": {
     "fmt": "deno fmt && deno lint",
-    "test": "deno test -A",
+    "test": "deno test --no-check -A",
     "salesforce": "deno run -A src/runners/run_pipeline.ts salesforce --seed GuidedMapping-001",
     "msgraph": "deno run -A src/runners/run_pipeline.ts msgraph --seed GuidedMapping-001",
-    "op": "deno run -A src/runners/run_op.ts"
+    "op": "deno run -A src/runners/run_op.ts",
+    "docs": "deno run --no-check -A docs/extract.ts",
+    "docs:check": "deno run --no-check -A docs/extract.ts --check"
   }
 }

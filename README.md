@@ -90,6 +90,41 @@ out/
 - **Type Safe**: Full TypeScript with strict mode
 - **Observable**: Complete lineage tracking and metrics
 
+## Documentation
+
+Detailed documentation for each operation is available in [docs/index.md](docs/index.md).
+
+Documentation is automatically generated from JSDoc comments in the source code:
+
+```bash
+# Generate/update documentation
+deno task docs
+
+# Check documentation without writing files
+deno task docs:check
+```
+
+See [ADR-001](docs/adr/ADR-001-documentation-strategy.md) for the documentation architecture decision.
+
+## Code Styleguide
+
+Coding standards and best practices are documented in [docs/styleguide/](docs/styleguide/):
+
+- **[Documentation Standards](docs/styleguide/01-documentation.md)** - JSDoc formatting, required tags, quality checklist
+- **Code Style** (coming soon) - Formatting, naming conventions, code organization
+- **Testing Standards** (coming soon) - Unit testing, fixtures, test patterns
+- **Type Safety** (coming soon) - TypeScript best practices
+
+Contributors should review the styleguide before making changes to ensure consistency across the codebase.
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for:
+- Development setup and workflow
+- Code standards and testing requirements
+- Pull request process
+- How to add new operations
+
 ## Author
 
 Christian Prior-Mamulyan
