@@ -5,6 +5,7 @@ Complete documentation for the GuidedMapping data transformation pipeline.
 ## Architecture & Pipeline
 
 - **[Pipeline Architecture](./pipeline-architecture.md)** - Visual overview of the 11-operation pipeline with Mermaid diagrams
+- **[Operation Visualizations](./visualizations/index.md)** - Auto-generated input/output comparisons from real pipeline runs
 
 ## Code Styleguide
 

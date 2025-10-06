@@ -11,8 +11,10 @@
     "fmt": "deno fmt && deno lint",
     "test": "deno test --no-check -A",
     "salesforce": "deno run -A src/runners/run_pipeline.ts salesforce --seed GuidedMapping-001",
+    "salesforce:viz": "deno run -A src/runners/run_pipeline.ts salesforce --seed GuidedMapping-001 --generate-viz",
     "msgraph": "deno run -A src/runners/run_pipeline.ts msgraph --seed GuidedMapping-001",
-    "op": "deno run -A src/runners/run_op.ts",
+    "msgraph:viz": "deno run -A src/runners/run_pipeline.ts msgraph --seed GuidedMapping-001 --generate-viz",
+    "op": "deno run -A src/runners/run_pipeline.ts",
     "docs": "deno run --no-check -A docs/extract.ts",
     "docs:check": "deno run --no-check -A docs/extract.ts --check"
   }

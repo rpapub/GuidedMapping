@@ -4,18 +4,22 @@ import { log, getLogs } from "../common/log.ts";
 import * as salesforce from "../pipelines/salesforce.ts";
 import * as msgraph from "../pipelines/msgraph.ts";
 import * as demoAll from "../pipelines/demo_all.ts";
+import { generateAllVisualizations } from "../visualizers/generator.ts";
 
 const domain = Deno.args[0];
 
 if (!domain) {
-  console.error("Usage: deno run -A run_pipeline.ts <domain> [--seed=<seed>]");
+  console.error("Usage: deno run -A run_pipeline.ts <domain> [--seed=<seed>] [--generate-viz]");
   console.error("Domains: salesforce, msgraph, demo_all");
+  console.error("Flags:");
+  console.error("  --seed=<seed>      Set deterministic seed");
+  console.error("  --generate-viz     Generate visualizations after pipeline run");
   Deno.exit(1);
 }
 
 const ctx = await ctxFromCli(domain);
 
-log("INFO", "Initializing pipeline", { domain, seed: ctx.seed });
+log("INFO", "Initializing pipeline", { domain, seed: ctx.seed, generateViz: ctx.generateViz });
 
 const startTime = performance.now();
 
@@ -41,6 +45,11 @@ try {
   await snapshotLatest(ctx);
 
   console.log(`\nOutput directory: ${ctx.outDir}`);
+
+  // Generate visualizations if requested
+  if (ctx.generateViz) {
+    await generateAllVisualizations(ctx);
+  }
 } catch (error) {
   log("ERROR", "Pipeline failed", { error: String(error) });
   Deno.exit(1);
