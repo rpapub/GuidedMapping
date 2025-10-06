@@ -44,7 +44,7 @@ flowchart TD
     C --> G{Has email<br/>field?}
     E --> G
     F --> G
-    G -->|Yes| H["domain =<br/>email.split('@')[1]"]
+    G -->|Yes| H["domain =<br/>email.split('@') second part"]
     G -->|No| I[Skip domain]
     H --> J["Add processedAt =<br/>ctx.now"]
     I --> J

@@ -37,8 +37,8 @@ Removes duplicate records based on configurable key fields using deterministic h
 
 ```mermaid
 flowchart TD
-    A["Input Array<br/>[record₀, record₁, ..., recordₙ]"] --> B[Initialize seen = new Set]
-    B --> C[Initialize result = []]
+    A["Input Array<br/>record₀, record₁, ..., recordₙ"] --> B["Initialize seen = new Set()"]
+    B --> C["Initialize result = empty array"]
     C --> D{For each record}
     D --> E["Build composite key<br/>keyFields.join('|')"]
     E --> F["hash = hash(compositeKey, seed)"]
