@@ -1,0 +1,4 @@
+Sitemap: https://rpapub.github.io/GuidedMapping/sitemapindex.xml
+
+User-Agent: *
+Host: rpapub.github.io

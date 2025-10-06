@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>pipeline-architecture | GuidedMapping Documentation</title>
+<link href="../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/pipeline-architecture/">
+<!--[if lt IE 9]><script src="../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="pipeline-architecture">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/pipeline-architecture/">
+<meta property="og:description" content="GuidedMapping Pipeline Architecture
+Visual overview of the complete data transformation pipeline and its 11 fundamental operations.
+
+Complete Pipeline Flow
+graph TB
+    Start([Raw Data Input]) --&gt; V
+
+">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../">Home</a></li>
+                        <li><a href=".">Pipeline Architecture</a></li>
+                        <li><a href="../operations/">Operations</a></li>
+                        <li><a href="../visualizations/">Visualizations</a></li>
+                        <li><a href="../styleguide/">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">pipeline-architecture</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="guidedmapping-pipeline-architecture">GuidedMapping Pipeline Architecture</h2>
+<p>Visual overview of the complete data transformation pipeline and its 11 fundamental operations.</p>
+<hr>
+<h3 id="complete-pipeline-flow">Complete Pipeline Flow</h3>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">TB</span>
+<span class="w">    </span><span class="n">Start</span><span class="p">([</span><span class="n">Raw</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Input</span><span class="p">])</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">V</span>
+
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">DQ</span><span class="p">[</span><span class="s2">"📊 Data Quality"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">V</span><span class="p">[</span><span class="mi">01</span><span class="n">_validation</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Schema</span><span class="w"> </span><span class="n">Check</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">N</span><span class="p">[</span><span class="mi">02</span><span class="n">_normalization</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Field</span><span class="w"> </span><span class="n">Standardization</span><span class="p">]</span>
+<span class="w">        </span><span class="n">N</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="mi">03</span><span class="n">_deduplication</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Duplicate</span><span class="w"> </span><span class="n">Removal</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">DE</span><span class="p">[</span><span class="s2">"✨ Data Enrichment"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">T</span><span class="p">[</span><span class="mi">04</span><span class="n">_transformation</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Field</span><span class="w"> </span><span class="n">Derivation</span><span class="p">]</span>
+<span class="w">        </span><span class="n">T</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">J</span><span class="p">[</span><span class="mi">05</span><span class="n">_join_merge</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Dataset</span><span class="w"> </span><span class="n">Combination</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">DF</span><span class="p">[</span><span class="s2">"🔍 Data Filtering"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">J</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="mi">06</span><span class="n">_filter_sort</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Criteria</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Ordering</span><span class="p">]</span>
+<span class="w">        </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="mi">07</span><span class="n">_aggregation_window</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Grouping</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Metrics</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">DS</span><span class="p">[</span><span class="s2">"🔒 Data Security"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">A</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">R</span><span class="p">[</span><span class="mi">08</span><span class="n">_redaction</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">PII</span><span class="w"> </span><span class="n">Masking</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">DD</span><span class="p">[</span><span class="s2">"📦 Data Delivery"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">R</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">RC</span><span class="p">[</span><span class="mi">09</span><span class="n">_response_construct</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">API</span><span class="w"> </span><span class="n">Response</span><span class="w"> </span><span class="n">Assembly</span><span class="p">]</span>
+<span class="w">        </span><span class="n">RC</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">P</span><span class="p">[</span><span class="mi">10</span><span class="n">_persistence</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Storage</span><span class="w"> </span><span class="n">Writer</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">DO</span><span class="p">[</span><span class="s2">"📈 Data Observability"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">P</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">L</span><span class="p">[</span><span class="mi">11</span><span class="n">_lineage_observability</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Provenance</span><span class="w"> </span><span class="n">Tracking</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">L</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">End</span><span class="p">([</span><span class="n">Processed</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Output</span><span class="p">])</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">Start</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">End</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e7f9e7</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#fff4e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#fff4e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#fff4e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e8f4ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">J</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e8f4ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#f0f8ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#f0f8ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#ffe8e8</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">RC</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#f0fff0</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#f0fff0</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#fff0f8</span>
+</pre></div>
+
+<hr>
+<h3 id="data-flow-example">Data Flow Example</h3>
+<p>Sample record transformation through the complete pipeline:</p>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="s2">"🔵 Raw Input&lt;br/&gt;{&lt;br/&gt;  'FirstName': 'JANE',&lt;br/&gt;  'Email': ' JANE@EXAMPLE.COM ',&lt;br/&gt;  'Status': 'active'&lt;br/&gt;}"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span>
+
+<span class="w">    </span><span class="n">B</span><span class="p">[</span><span class="mi">01</span><span class="n">_validation</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="err">✓</span><span class="w"> </span><span class="n">Schema</span><span class="w"> </span><span class="n">valid</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span>
+
+<span class="w">    </span><span class="n">C</span><span class="p">[</span><span class="s2">"02_normalization&lt;br/&gt;✓ email → lowercase, trim&lt;br/&gt;✓ FirstName → firstName"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span>
+
+<span class="w">    </span><span class="n">D</span><span class="p">[</span><span class="s2">"03_deduplication&lt;br/&gt;✓ hash(email) → first occurrence&lt;br/&gt;no duplicates found"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span>
+
+<span class="w">    </span><span class="n">E</span><span class="p">[</span><span class="s2">"04_transformation&lt;br/&gt;+ fullName: 'Jane'&lt;br/&gt;+ domain: 'example.com'&lt;br/&gt;+ _processedAt: timestamp"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span>
+
+<span class="w">    </span><span class="n">F</span><span class="p">[</span><span class="s2">"05_join_merge&lt;br/&gt;(skip - no secondary dataset)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+
+<span class="w">    </span><span class="n">G</span><span class="p">[</span><span class="s2">"06_filter_sort&lt;br/&gt;✓ status === 'active'&lt;br/&gt;sort by: email"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">H</span>
+
+<span class="w">    </span><span class="n">H</span><span class="p">[</span><span class="s2">"07_aggregation_window&lt;br/&gt;group by: status&lt;br/&gt;count: 1"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span>
+
+<span class="w">    </span><span class="n">I</span><span class="p">[</span><span class="s2">"08_redaction&lt;br/&gt;email: 'jane***@***'"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">J</span>
+
+<span class="w">    </span><span class="n">J</span><span class="p">[</span><span class="s2">"09_response_construct&lt;br/&gt;+ metadata: { processedAt, seed }"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">K</span>
+
+<span class="w">    </span><span class="n">K</span><span class="p">[</span><span class="s2">"10_persistence&lt;br/&gt;→ Write to: out/runs/.../final.json"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">L</span>
+
+<span class="w">    </span><span class="n">L</span><span class="p">[</span><span class="s2">"11_lineage_observability&lt;br/&gt;Record lineage chain"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">M</span>
+
+<span class="w">    </span><span class="n">M</span><span class="p">[</span><span class="s2">"🟢 Final Output&lt;br/&gt;{&lt;br/&gt;  'firstName': 'Jane',&lt;br/&gt;  'email': 'jane***@***',&lt;br/&gt;  'fullName': 'Jane',&lt;br/&gt;  'domain': 'example.com',&lt;br/&gt;  'status': 'active',&lt;br/&gt;  'metadata': {...}&lt;br/&gt;}"</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">M</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e7f9e7</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#ffe8e8</span>
+</pre></div>
+
+<hr>
+<h3 id="operation-categories">Operation Categories</h3>
+<h4 id="data-quality-operations-1-3">📊 Data Quality (Operations 1-3)</h4>
+<p><strong>Purpose</strong>: Ensure data integrity and eliminate redundancy</p>
+<div class="code"><pre class="code literal-block"><span class="nf">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Unvalidated</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Inconsistent</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Duplicated</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="mo">01</span><span class="n">_validation</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="mo">02</span><span class="n">_normalization</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="mo">03</span><span class="n">_deduplication</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Clean</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Standardized</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Unique</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">ffe1e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<p><strong>Key Metrics</strong>:
+- Validation: <code>validCount</code>, <code>errorCount</code>
+- Normalization: <code>fieldsNormalized</code>
+- Deduplication: <code>duplicatesRemoved</code></p>
+<hr>
+<h4 id="data-enrichment-operations-4-5">✨ Data Enrichment (Operations 4-5)</h4>
+<p><strong>Purpose</strong>: Add derived data and combine multiple sources</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Basic</span><span class="w"> </span><span class="n">Data</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="mo">04</span><span class="n">_transformation</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Derived</span><span class="w"> </span><span class="n">Fields</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Added</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="mo">05</span><span class="n">_join_merge</span><span class="p">]</span>
+<span class="w">    </span><span class="n">E</span><span class="p">[</span><span class="n">Secondary</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Dataset</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">Enriched</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Combined</span><span class="w"> </span><span class="n">Data</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">fff4e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<p><strong>Examples</strong>:
+- Transformation: <code>fullName</code> from <code>firstName + lastName</code>, <code>domain</code> from <code>email</code>
+- Join/Merge: Add order history to customer records</p>
+<hr>
+<h4 id="data-filtering-operations-6-7">🔍 Data Filtering (Operations 6-7)</h4>
+<p><strong>Purpose</strong>: Apply business logic and calculate metrics</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">All</span><span class="w"> </span><span class="n">Records</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="mo">06</span><span class="n">_filter_sort</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Matching</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Criteria</span><span class="w"> </span><span class="n">Only</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="mo">07</span><span class="n">_aggregation_window</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Grouped</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">With</span><span class="w"> </span><span class="n">Metrics</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<p><strong>Patterns</strong>:
+- Filter: Status = "active", Date &gt; threshold
+- Sort: Alphabetical, by timestamp, by metric
+- Aggregate: COUNT, SUM, GROUP BY status/category</p>
+<hr>
+<h4 id="data-security-operation-8">🔒 Data Security (Operation 8)</h4>
+<p><strong>Purpose</strong>: Protect sensitive information (PII, confidential data)</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="o">[</span><span class="n">"Plain Text&lt;br/&gt;email: 'alice@example.com'&lt;br/&gt;phone: '555-1234'"</span><span class="o">]</span><span class="w"> </span><span class="c1">--&gt; B[08_redaction]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="c1">--&gt; C["Masked&lt;br/&gt;email: 'alic***@***'&lt;br/&gt;phone: '555-****'"]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#ffe1e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#e7f9e7</span>
+</pre></div>
+
+<p><strong>Default Sensitive Fields</strong>: <code>email</code>, <code>Email</code>, <code>phone</code>, <code>ssn</code></p>
+<hr>
+<h4 id="data-delivery-operations-9-10">📦 Data Delivery (Operations 9-10)</h4>
+<p><strong>Purpose</strong>: Package and persist results</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Processed</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Records</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="mi">09</span><span class="n">_response_construct</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">API</span><span class="w"> </span><span class="n">Response</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">With</span><span class="w"> </span><span class="n">Metadata</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="mi">10</span><span class="n">_persistence</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="err">💾</span><span class="w"> </span><span class="n">JSON</span><span class="w"> </span><span class="n">File</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Saved</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Disk</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e7f9e7</span>
+</pre></div>
+
+<p><strong>Output Structure</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"processedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-10-06T10:00:00Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"seed"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GuidedMapping-001"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"domain"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+
+<hr>
+<h4 id="data-observability-operation-11">📈 Data Observability (Operation 11)</h4>
+<p><strong>Purpose</strong>: Track data provenance and execution metrics</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">TB</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">All</span><span class="w"> </span><span class="n">Operations</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Collect</span><span class="w"> </span><span class="n">Metrics</span><span class="o">|</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="mi">11</span><span class="n">_lineage_observability</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Lineage</span><span class="w"> </span><span class="n">Chain</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">Execution</span><span class="w"> </span><span class="n">Report</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Audit</span><span class="w"> </span><span class="n">Trail</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">lineage</span><span class="p">.</span><span class="n">json</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<p><strong>Tracked Information</strong>:
+- Operation sequence and timing
+- Record counts at each stage
+- Transformation rules applied
+- Data source provenance</p>
+<hr>
+<h3 id="pipeline-execution-modes">Pipeline Execution Modes</h3>
+<h4 id="sequential-processing">Sequential Processing</h4>
+<p>Default mode - operations execute in order:</p>
+<div class="code"><pre class="code literal-block"><span class="n">gantt</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="n">Pipeline</span><span class="w"> </span><span class="n">Execution</span><span class="w"> </span><span class="n">Timeline</span>
+<span class="w">    </span><span class="n">dateFormat</span><span class="w"> </span><span class="n">X</span>
+<span class="w">    </span><span class="n">axisFormat</span><span class="w"> </span><span class="o">%</span><span class="n">L</span><span class="w"> </span><span class="n">ms</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Quality</span>
+<span class="w">    </span><span class="mh">01</span><span class="n">_validation</span><span class="w">      </span><span class="o">:</span><span class="n">a1</span><span class="p">,</span><span class="w"> </span><span class="mh">0</span><span class="p">,</span><span class="w"> </span><span class="mh">50</span>
+<span class="w">    </span><span class="mh">02</span><span class="n">_normalization</span><span class="w">   </span><span class="o">:</span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">a1</span><span class="p">,</span><span class="w"> </span><span class="mh">40</span>
+<span class="w">    </span><span class="mh">03</span><span class="n">_deduplication</span><span class="w">   </span><span class="o">:</span><span class="n">a3</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="mh">60</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Enrichment</span>
+<span class="w">    </span><span class="mh">04</span><span class="n">_transformation</span><span class="w">  </span><span class="o">:</span><span class="n">b1</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">a3</span><span class="p">,</span><span class="w"> </span><span class="mh">45</span>
+<span class="w">    </span><span class="mh">05</span><span class="n">_join_merge</span><span class="w">      </span><span class="o">:</span><span class="n">b2</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">b1</span><span class="p">,</span><span class="w"> </span><span class="mh">70</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Filtering</span>
+<span class="w">    </span><span class="mh">06</span><span class="n">_filter_sort</span><span class="w">     </span><span class="o">:</span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">b2</span><span class="p">,</span><span class="w"> </span><span class="mh">55</span>
+<span class="w">    </span><span class="mh">07</span><span class="n">_aggregation</span><span class="w">     </span><span class="o">:</span><span class="n">c2</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="mh">50</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Security</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Delivery</span>
+<span class="w">    </span><span class="mh">08</span><span class="n">_redaction</span><span class="w">       </span><span class="o">:</span><span class="n">d1</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">c2</span><span class="p">,</span><span class="w"> </span><span class="mh">30</span>
+<span class="w">    </span><span class="mh">09</span><span class="n">_response</span><span class="w">        </span><span class="o">:</span><span class="n">d2</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">d1</span><span class="p">,</span><span class="w"> </span><span class="mh">25</span>
+<span class="w">    </span><span class="mh">10</span><span class="n">_persistence</span><span class="w">     </span><span class="o">:</span><span class="n">d3</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">d2</span><span class="p">,</span><span class="w"> </span><span class="mh">40</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Observability</span>
+<span class="w">    </span><span class="mh">11</span><span class="n">_lineage</span><span class="w">         </span><span class="o">:</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">d3</span><span class="p">,</span><span class="w"> </span><span class="mh">35</span>
+</pre></div>
+
+<h4 id="error-handling">Error Handling</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Operation</span><span class="w"> </span><span class="n">N</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">Success</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Continue</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">{</span><span class="n">Critical</span><span class="w"> </span><span class="n">Error</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Pipeline</span><span class="w"> </span><span class="n">STOP</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Report</span><span class="w"> </span><span class="n">Error</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">Log</span><span class="w"> </span><span class="n">Warning</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Continue</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">Empty</span><span class="o">/</span><span class="n">Default</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">ffe1e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<hr>
+<h3 id="data-volume-changes">Data Volume Changes</h3>
+<p>How record counts change through the pipeline:</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="s2">"Input: 1000 records"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span>
+<span class="w">    </span><span class="n">B</span><span class="p">[</span><span class="s2">"01_validation&lt;br/&gt;1000 → 1000&lt;br/&gt;(passthrough)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span>
+<span class="w">    </span><span class="n">C</span><span class="p">[</span><span class="s2">"02_normalization&lt;br/&gt;1000 → 1000&lt;br/&gt;(transform)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span>
+<span class="w">    </span><span class="n">D</span><span class="p">[</span><span class="s2">"03_deduplication&lt;br/&gt;1000 → 850&lt;br/&gt;(-150 duplicates)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span>
+<span class="w">    </span><span class="n">E</span><span class="p">[</span><span class="s2">"04_transformation&lt;br/&gt;850 → 850&lt;br/&gt;(enrich)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span>
+<span class="w">    </span><span class="n">F</span><span class="p">[</span><span class="s2">"05_join_merge&lt;br/&gt;850 → 850&lt;br/&gt;(left join)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+<span class="w">    </span><span class="n">G</span><span class="p">[</span><span class="s2">"06_filter_sort&lt;br/&gt;850 → 600&lt;br/&gt;(-250 filtered)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">H</span>
+<span class="w">    </span><span class="n">H</span><span class="p">[</span><span class="s2">"07_aggregation&lt;br/&gt;600 → 5&lt;br/&gt;(grouped)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span>
+<span class="w">    </span><span class="n">I</span><span class="p">[</span><span class="s2">"08_redaction&lt;br/&gt;5 → 5&lt;br/&gt;(masked)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">J</span>
+<span class="w">    </span><span class="n">J</span><span class="p">[</span><span class="s2">"09_response_construct&lt;br/&gt;5 → 5&lt;br/&gt;(wrapped)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">K</span>
+<span class="w">    </span><span class="n">K</span><span class="p">[</span><span class="s2">"10_persistence&lt;br/&gt;5 → 5&lt;br/&gt;(saved)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">L</span>
+<span class="w">    </span><span class="n">L</span><span class="p">[</span><span class="s2">"11_lineage&lt;br/&gt;5 → 5&lt;br/&gt;(tracked)"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">M</span>
+<span class="w">    </span><span class="n">M</span><span class="p">[</span><span class="s2">"Output: 5 records"</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">M</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#e7f9e7</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#fff4e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#fff4e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="n">fill</span><span class="p">:</span><span class="c1">#ffe8e8</span>
+</pre></div>
+
+<p><strong>Volume Reduction Points</strong>:
+- <strong>Deduplication</strong> (-15%): Remove duplicate entries
+- <strong>Filtering</strong> (-29%): Apply business criteria
+- <strong>Aggregation</strong> (-99%): Group into summary records</p>
+<hr>
+<h3 id="pipeline-variants">Pipeline Variants</h3>
+<h4 id="minimal-pipeline-fast-path">Minimal Pipeline (Fast Path)</h4>
+<p>For already-clean data:</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="o">[</span><span class="n">Input</span><span class="o">]</span><span class="w"> </span><span class="c1">--&gt; T[04_transformation]</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="c1">--&gt; F[06_filter_sort]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="c1">--&gt; P[10_persistence]</span>
+<span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="c1">--&gt; L[11_lineage]</span>
+<span class="w">    </span><span class="n">L</span><span class="w"> </span><span class="c1">--&gt; Z[Output]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">Z</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#e7f9e7</span>
+</pre></div>
+
+<h4 id="full-validation-pipeline">Full Validation Pipeline</h4>
+<p>For untrusted data sources:</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="o">[</span><span class="n">Input</span><span class="o">]</span><span class="w"> </span><span class="c1">--&gt; V[01_validation]</span>
+<span class="w">    </span><span class="n">V</span><span class="w"> </span><span class="c1">--&gt; N[02_normalization]</span>
+<span class="w">    </span><span class="n">N</span><span class="w"> </span><span class="c1">--&gt; D[03_deduplication]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="c1">--&gt; T[04_transformation]</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="c1">--&gt; R[08_redaction]</span>
+<span class="w">    </span><span class="n">R</span><span class="w"> </span><span class="c1">--&gt; P[10_persistence]</span>
+<span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="c1">--&gt; L[11_lineage]</span>
+<span class="w">    </span><span class="n">L</span><span class="w"> </span><span class="c1">--&gt; Z[Output]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">Z</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#e7f9e7</span>
+</pre></div>
+
+<h4 id="analytics-pipeline">Analytics Pipeline</h4>
+<p>For reporting and metrics:</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="o">[</span><span class="n">Input</span><span class="o">]</span><span class="w"> </span><span class="c1">--&gt; N[02_normalization]</span>
+<span class="w">    </span><span class="n">N</span><span class="w"> </span><span class="c1">--&gt; F[06_filter_sort]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="c1">--&gt; AG[07_aggregation]</span>
+<span class="w">    </span><span class="n">AG</span><span class="w"> </span><span class="c1">--&gt; RC[09_response_construct]</span>
+<span class="w">    </span><span class="n">RC</span><span class="w"> </span><span class="c1">--&gt; P[10_persistence]</span>
+<span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="c1">--&gt; Z[Output]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">Z</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#e7f9e7</span>
+</pre></div>
+
+<hr>
+<h3 id="context-flow">Context Flow</h3>
+<p><code>RunContext</code> carries state through the pipeline:</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">TB</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">RunContext</span><span class="w"> </span><span class="n">Creation</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">seed</span><span class="o">:</span><span class="w"> </span><span class="n">string</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">timestamp</span><span class="o">:</span><span class="w"> </span><span class="n">ISO8601</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">outputDir</span><span class="o">:</span><span class="w"> </span><span class="n">path</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">{</span><span class="n">For</span><span class="w"> </span><span class="n">Each</span><span class="w"> </span><span class="n">Operation</span><span class="p">}</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">Pass</span><span class="w"> </span><span class="n">Context</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Operation</span><span class="w"> </span><span class="n">Uses</span><span class="o">:&lt;</span><span class="n">br</span><span class="o">/&gt;-</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">determinism</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;-</span><span class="w"> </span><span class="n">timestamp</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">metadata</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;-</span><span class="w"> </span><span class="n">outputDir</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">files</span><span class="p">]</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">Return</span><span class="w"> </span><span class="n">Result</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="n">Lineage</span><span class="w"> </span><span class="n">Aggregates</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">All</span><span class="w"> </span><span class="n">Reports</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<p><strong>Context Properties</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="kd">interface</span><span class="w"> </span><span class="nx">RunContext</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">seed</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">           </span><span class="c1">// e.g., "GuidedMapping-001"</span>
+<span class="w">  </span><span class="nx">timestamp</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">      </span><span class="c1">// e.g., "2025-10-06T10:00:00Z"</span>
+<span class="w">  </span><span class="nx">outputDir</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">      </span><span class="c1">// e.g., "out/runs/2025-10-06T10-00-00Z"</span>
+<span class="p">}</span>
+</pre></div>
+
+<hr>
+<h3 id="output-directory-structure">Output Directory Structure</h3>
+<p>Pipeline creates organized output hierarchy:</p>
+<div class="code"><pre class="code literal-block">out/
+└── runs/
+    └── 2025-10-06T10-00-00Z/          # timestamp-based run
+        ├── 01_validation/
+        │   ├── data.json               # validated records
+        │   └── report.json             # validation metrics
+        ├── 02_normalization/
+        │   ├── data.json
+        │   └── report.json
+        ├── 03_deduplication/
+        │   ├── data.json
+        │   └── report.json
+        ├── ...                         # (operations 4-10)
+        ├── 11_lineage_observability/
+        │   └── lineage.json            # complete audit trail
+        └── pipeline_summary.json       # overall execution report
+</pre></div>
+
+<hr>
+<h3 id="determinism-guarantee">Determinism Guarantee</h3>
+<p>Same seed produces identical results:</p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">TB</span>
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">Run1</span><span class="p">[</span><span class="s">"Run 1: seed='GuidedMapping-001'"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">A1</span><span class="p">[</span><span class="n">Input</span><span class="w"> </span><span class="n">Data</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">P1</span><span class="p">[</span><span class="n">Pipeline</span><span class="p">]</span>
+<span class="w">        </span><span class="n">P1</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">O1</span><span class="p">[</span><span class="s">"Output: Hash X"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">subgraph</span><span class="w"> </span><span class="n">Run2</span><span class="p">[</span><span class="s">"Run 2: seed='GuidedMapping-001'"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">A2</span><span class="p">[</span><span class="n">Same</span><span class="w"> </span><span class="n">Input</span><span class="w"> </span><span class="n">Data</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">P2</span><span class="p">[</span><span class="n">Pipeline</span><span class="p">]</span>
+<span class="w">        </span><span class="n">P2</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">O2</span><span class="p">[</span><span class="s">"Output: Hash X"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">end</span>
+
+<span class="w">    </span><span class="n">O1</span><span class="w"> </span><span class="o">-</span><span class="p">.</span><span class="o">-&gt;|</span><span class="n">Identical</span><span class="o">|</span><span class="w"> </span><span class="n">O2</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">O1</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">O2</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<p><strong>Ensured By</strong>:
+- Deterministic hash function (uses seed)
+- Stable sort algorithm
+- No randomness or timestamps in transformations
+- Same input + same seed = same output</p>
+<hr>
+<h3 id="performance-characteristics">Performance Characteristics</h3>
+<p><strong>Time Complexity per Operation</strong> (for n records):</p>
+<table>
+<thead><tr>
+<th>Operation</th>
+<th>Complexity</th>
+<th>Notes</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>01_validation</td>
+<td>O(n)</td>
+<td>Schema validation per record</td>
+</tr>
+<tr>
+<td>02_normalization</td>
+<td>O(n)</td>
+<td>Field mapping per record</td>
+</tr>
+<tr>
+<td>03_deduplication</td>
+<td>O(n)</td>
+<td>Hash table lookup</td>
+</tr>
+<tr>
+<td>04_transformation</td>
+<td>O(n)</td>
+<td>Field derivation per record</td>
+</tr>
+<tr>
+<td>05_join_merge</td>
+<td>O(n + m)</td>
+<td>n primary + m secondary</td>
+</tr>
+<tr>
+<td>06_filter_sort</td>
+<td>O(n log n)</td>
+<td>Sorting dominates</td>
+</tr>
+<tr>
+<td>07_aggregation</td>
+<td>O(n)</td>
+<td>Single pass grouping</td>
+</tr>
+<tr>
+<td>08_redaction</td>
+<td>O(n)</td>
+<td>Masking per record</td>
+</tr>
+<tr>
+<td>09_response_construct</td>
+<td>O(n)</td>
+<td>Template mapping</td>
+</tr>
+<tr>
+<td>10_persistence</td>
+<td>O(n)</td>
+<td>File write</td>
+</tr>
+<tr>
+<td>11_lineage</td>
+<td>O(1)</td>
+<td>Metadata aggregation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Overall Pipeline</strong>: O(n log n) dominated by sorting operation</p>
+<hr>
+<h3 id="extension-points">Extension Points</h3>
+<h4 id="adding-custom-operations">Adding Custom Operations</h4>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Define</span><span class="w"> </span><span class="n">Operation</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">Implement</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="n">Function</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Add</span><span class="w"> </span><span class="n">JSDoc</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">Write</span><span class="w"> </span><span class="n">Tests</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Update</span><span class="w"> </span><span class="n">Pipeline</span><span class="p">]</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">Generate</span><span class="w"> </span><span class="n">Docs</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<p>Requirements:
+1. Signature: <code>run(input: DataArray, ctx: RunContext, ...params): OperationResult</code>
+2. Pure function (no side effects except I/O)
+3. Complete JSDoc with all required tags
+4. Unit tests with edge cases
+5. Add to pipeline orchestrator</p>
+<h4 id="custom-pipeline-configuration">Custom Pipeline Configuration</h4>
+<div class="code"><pre class="code literal-block"><span class="kd">const</span><span class="w"> </span><span class="nx">customPipeline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">op</span><span class="o">:</span><span class="w"> </span><span class="s2">"01_validation"</span><span class="p">,</span><span class="w"> </span><span class="nx">params</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">schemaPath</span><span class="o">:</span><span class="w"> </span><span class="s2">"custom.json"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">op</span><span class="o">:</span><span class="w"> </span><span class="s2">"04_transformation"</span><span class="p">,</span><span class="w"> </span><span class="nx">params</span><span class="o">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">op</span><span class="o">:</span><span class="w"> </span><span class="s2">"06_filter_sort"</span><span class="p">,</span><span class="w"> </span><span class="nx">params</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sortKey</span><span class="o">:</span><span class="w"> </span><span class="s2">"name"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">op</span><span class="o">:</span><span class="w"> </span><span class="s2">"10_persistence"</span><span class="p">,</span><span class="w"> </span><span class="nx">params</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">outputName</span><span class="o">:</span><span class="w"> </span><span class="s2">"final"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="p">];</span>
+</pre></div>
+
+<hr>
+<h3 id="related-documentation">Related Documentation</h3>
+<ul>
+<li>
+<strong><a href="../adr/adr-001-documentation-strategy">ADR-001: Documentation Strategy</a></strong> - JSDoc architecture decision</li>
+<li>
+<strong><a href="../styleguide/02-visual-documentation">Visual Documentation Standards</a></strong> - Diagram guidelines</li>
+<li>
+<strong><a href="../styleguide/01-documentation">Documentation Standards</a></strong> - JSDoc tag requirements</li>
+<li>
+<strong><a href="../">Operations Index</a></strong> - Complete operation reference</li>
+</ul>
+<hr>
+<p><em>This architecture enables modular, testable, and maintainable data transformations following the Eleven Fundamental Data Operations pattern.</em></p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../assets/js/all-nocdn.js"></script>
+</body>
+</html>

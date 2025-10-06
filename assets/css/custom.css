@@ -1,0 +1,476 @@
+/* cprima - Solarized Light theme for GuidedMapping Nikola documentation */
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Solarized Light base colors */
+  --sol-base03: #002b36;
+  --sol-base02: #073642;
+  --sol-base01: #586e75;
+  --sol-base00: #657b83;
+  --sol-base0: #839496;
+  --sol-base1: #93a1a1;
+  --sol-base2: #eee8d5;
+  --sol-base3: #fdf6e3;
+
+  /* Solarized accent colors */
+  --sol-yellow: #b58900;
+  --sol-orange: #cb4b16;
+  --sol-red: #dc322f;
+  --sol-magenta: #d33682;
+  --sol-violet: #6c71c4;
+  --sol-blue: #268bd2;
+  --sol-cyan: #2aa198;
+  --sol-green: #859900;
+
+  /* Theme application */
+  --color-bg: var(--sol-base3);
+  --color-text: var(--sol-base00);
+  --color-text-muted: var(--sol-base1);
+  --color-link: var(--sol-blue);
+  --color-link-hover: var(--sol-cyan);
+  --color-border: var(--sol-base2);
+  --color-code-bg: var(--sol-base2);
+  --color-header-bg: var(--sol-orange);
+  --color-header-text: var(--sol-base3);
+  --max-width: 980px;
+  --spacing: 1rem;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing);
+}
+
+/* Skip to content link (accessibility) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+}
+
+/* Header - Prominent Solarized Orange */
+#header {
+  background-color: var(--color-header-bg);
+  border-bottom: 3px solid var(--sol-yellow);
+  padding: 1.5rem 0;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#brand {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+#brand a:link,
+#brand a:visited {
+  color: var(--color-header-text);
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#brand a:hover {
+  color: var(--sol-base2);
+}
+
+#brand a:active {
+  color: var(--sol-base3);
+}
+
+#blog-description {
+  font-size: 0.875rem;
+  color: var(--sol-base2);
+  margin-bottom: 1rem;
+  opacity: 0.95;
+}
+
+/* Navigation */
+#menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+#menu a:link,
+#menu a:visited {
+  color: var(--sol-base2);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  transition: background-color 0.2s;
+}
+
+#menu a:hover {
+  background-color: rgba(253, 246, 227, 0.2);
+  color: var(--sol-base3);
+}
+
+#menu a:active {
+  background-color: rgba(253, 246, 227, 0.3);
+  color: var(--sol-base3);
+}
+
+/* Main content */
+#content {
+  min-height: 60vh;
+  padding-bottom: 2rem;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2rem;
+  border-bottom: 2px solid var(--sol-orange);
+  padding-bottom: 0.3rem;
+  color: var(--sol-base01);
+}
+
+h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--sol-base2);
+  padding-bottom: 0.3rem;
+  color: var(--sol-base01);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+/* Links - all pseudo-classes styled with Solarized colors (LVHA order) */
+a:link {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+a:visited {
+  color: var(--sol-violet);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+a:active {
+  color: var(--sol-cyan);
+  text-decoration: none;
+}
+
+ul, ol {
+  margin-bottom: 1rem;
+  padding-left: 2rem;
+}
+
+li {
+  margin-bottom: 0.25rem;
+}
+
+/* Code blocks */
+code {
+  background-color: var(--color-code-bg);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.875em;
+}
+
+pre {
+  background-color: var(--color-code-bg);
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  display: block;
+}
+
+table th,
+table td {
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+table th {
+  background-color: var(--color-code-bg);
+  font-weight: 600;
+}
+
+table tr:nth-child(even) {
+  background-color: var(--color-code-bg);
+}
+
+/* Blockquotes */
+blockquote {
+  padding: 0 1rem;
+  border-left: 0.25rem solid var(--sol-orange);
+  color: var(--sol-base1);
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+/* Horizontal rules */
+hr {
+  height: 0.25rem;
+  padding: 0;
+  margin: 1.5rem 0;
+  background: linear-gradient(to right, var(--sol-orange), var(--sol-yellow));
+  border: 0;
+}
+
+/* Mermaid diagrams - Solarized Light styling */
+.mermaid {
+  margin: 1.5rem 0;
+  text-align: center;
+  background-color: var(--sol-base3);
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--sol-base2);
+}
+
+/* Mermaid SVG styling */
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Mermaid node styling - override defaults with Solarized */
+.mermaid .node rect,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .node polygon {
+  fill: var(--sol-base2) !important;
+  stroke: var(--sol-orange) !important;
+  stroke-width: 2px !important;
+}
+
+/* Mermaid text in nodes */
+.mermaid .nodeLabel,
+.mermaid .node text {
+  fill: var(--sol-base01) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+  font-size: 14px !important;
+}
+
+/* Mermaid edges/lines */
+.mermaid .edgePath .path {
+  stroke: var(--sol-base1) !important;
+  stroke-width: 2px !important;
+}
+
+/* Mermaid arrow markers */
+.mermaid .arrowheadPath {
+  fill: var(--sol-base1) !important;
+}
+
+/* Mermaid edge labels */
+.mermaid .edgeLabel {
+  background-color: var(--sol-base3) !important;
+  color: var(--sol-base00) !important;
+}
+
+/* Mermaid clusters/subgraphs */
+.mermaid .cluster rect {
+  fill: var(--sol-base3) !important;
+  stroke: var(--sol-yellow) !important;
+  stroke-width: 2px !important;
+  rx: 4px !important;
+}
+
+.mermaid .cluster text {
+  fill: var(--sol-orange) !important;
+  font-weight: 600 !important;
+}
+
+/* Special node types - start/end nodes */
+.mermaid .node.start rect,
+.mermaid .node.end rect {
+  fill: var(--sol-blue) !important;
+  stroke: var(--sol-cyan) !important;
+}
+
+.mermaid .node.start text,
+.mermaid .node.end text {
+  fill: var(--sol-base3) !important;
+  font-weight: 600 !important;
+}
+
+/* Gantt chart specific */
+.mermaid .grid .tick line {
+  stroke: var(--sol-base2) !important;
+}
+
+.mermaid .grid .tick text {
+  fill: var(--sol-base1) !important;
+}
+
+/* Sequence diagram specific */
+.mermaid .actor {
+  fill: var(--sol-base2) !important;
+  stroke: var(--sol-orange) !important;
+}
+
+.mermaid .messageLine0,
+.mermaid .messageLine1 {
+  stroke: var(--sol-base1) !important;
+}
+
+/* Class diagram specific */
+.mermaid .classGroup rect {
+  fill: var(--sol-base2) !important;
+  stroke: var(--sol-orange) !important;
+}
+
+.mermaid .classGroup line {
+  stroke: var(--sol-base1) !important;
+}
+
+/* State diagram specific */
+.mermaid .statediagram-state rect {
+  fill: var(--sol-base2) !important;
+  stroke: var(--sol-orange) !important;
+}
+
+/* ER diagram specific */
+.mermaid .er.entityBox {
+  fill: var(--sol-base2) !important;
+  stroke: var(--sol-orange) !important;
+}
+
+.mermaid .er.relationshipLine {
+  stroke: var(--sol-base1) !important;
+}
+
+/* Footer */
+#footer {
+  background-color: var(--sol-base2);
+  border-top: 3px solid var(--sol-orange);
+  padding: 2rem 0;
+  margin-top: 3rem;
+  font-size: 0.875rem;
+  color: var(--sol-base01);
+  text-align: center;
+}
+
+#footer p {
+  margin-bottom: 0.5rem;
+}
+
+#footer a:link {
+  color: var(--sol-blue);
+  text-decoration: none;
+}
+
+#footer a:visited {
+  color: var(--sol-violet);
+  text-decoration: none;
+}
+
+#footer a:hover {
+  color: var(--sol-cyan);
+  text-decoration: underline;
+}
+
+#footer a:active {
+  color: var(--sol-cyan);
+  text-decoration: none;
+}
+
+.footer-meta .separator {
+  margin: 0 0.5rem;
+  color: var(--sol-base1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  table {
+    font-size: 0.875rem;
+  }
+
+  #menu ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-meta .separator {
+    display: none;
+  }
+
+  #footer a,
+  #footer span {
+    display: block;
+    margin: 0.25rem 0;
+  }
+}

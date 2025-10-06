@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>08_redaction | GuidedMapping Documentation</title>
+<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/operations/08_redaction/">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="08_redaction">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/operations/08_redaction/">
+<meta property="og:description" content="08_redaction
+Category: Data Security
+Description
+Masks sensitive field values to protect personally identifiable information (PII) and other confidential data
+Purpose
+
+Protect sensitive information in">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../../">Home</a></li>
+                        <li><a href="../../pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="../">Operations</a></li>
+                        <li><a href="../../visualizations/">Visualizations</a></li>
+                        <li><a href="../../styleguide/">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">08_redaction</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="08_redaction">08_redaction</h2>
+<p><strong>Category:</strong> Data Security</p>
+<h3 id="description">Description</h3>
+<p>Masks sensitive field values to protect personally identifiable information (PII) and other confidential data</p>
+<h3 id="purpose">Purpose</h3>
+<ul>
+<li>Protect sensitive information in logs, reports, and external outputs</li>
+<li>Comply with data privacy regulations (GDPR, CCPA, HIPAA)</li>
+<li>Prevent accidental exposure of PII in non-production environments</li>
+<li>Support configurable list of sensitive fields for flexible security policies</li>
+</ul>
+<h3 id="input">Input</h3>
+<ul>
+<li>input: DataArray (array of records that may contain sensitive data)</li>
+<li>ctx: RunContext (execution context with seed and timestamp)</li>
+<li>sensitiveFields: string[] (optional, defaults to ["email", "Email"]) - Field names to mask</li>
+</ul>
+<h3 id="output">Output</h3>
+<ul>
+<li>data: Records with sensitive fields masked (replaced with asterisks/partial values)</li>
+<li>report: Redaction summary including list of sensitive fields processed</li>
+</ul>
+<h3 id="transformation-rules">Transformation Rules</h3>
+<ol>
+<li>For each record, check if any sensitiveFields exist</li>
+<li>If field exists and is string type → mask value using maskString() function</li>
+<li>Masking preserves first few characters, replaces rest with asterisks</li>
+<li>Non-string field values are not redacted (left unchanged)</li>
+<li>Missing sensitive fields are ignored (no error)</li>
+<li>Other fields remain unchanged</li>
+</ol>
+<h3 id="examples">Examples</h3>
+<h4 id="example-1">Example 1</h4>
+<div class="code"><pre class="code literal-block"><span class="nx">Input</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"001"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Alice Johnson"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"alice.johnson@example.com"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"phone"</span><span class="o">:</span><span class="w"> </span><span class="s2">"555-123-4567"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
+<span class="nx">SensitiveFields</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"email"</span><span class="p">,</span><span class="w"> </span><span class="s2">"phone"</span><span class="p">]</span>
+
+<span class="nx">Output</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"001"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Alice Johnson"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ali***@***"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"phone"</span><span class="o">:</span><span class="w"> </span><span class="s2">"555-***-****"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nx">report</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">operation</span><span class="o">:</span><span class="w"> </span><span class="s2">"redaction"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">inputCount</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">outputCount</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">sensitiveFields</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"email"</span><span class="p">,</span><span class="w"> </span><span class="s2">"phone"</span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+
+<h4 id="example-2">Example 2</h4>
+<div class="code"><pre class="code literal-block"><span class="c1">// Default sensitive fields (email, Email)</span>
+<span class="nx">Input</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="s2">"Email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"BOB@EXAMPLE.COM"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Bob"</span><span class="w"> </span><span class="p">}]</span>
+<span class="nx">SensitiveFields</span><span class="o">:</span><span class="w"> </span><span class="kt">undefined</span><span class="w"> </span><span class="p">(</span><span class="nx">uses</span><span class="w"> </span><span class="k">default</span><span class="p">)</span>
+
+<span class="nx">Output</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="s2">"Email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"BOB***@***"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Bob"</span><span class="w"> </span><span class="p">}]</span>
+<span class="p">}</span>
+</pre></div>
+
+<h4 id="example-3">Example 3</h4>
+<div class="code"><pre class="code literal-block"><span class="c1">// Non-string values not redacted</span>
+<span class="nx">Input</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="s2">"accountNumber"</span><span class="o">:</span><span class="w"> </span><span class="mf">12345</span><span class="p">,</span><span class="w"> </span><span class="s2">"ssn"</span><span class="o">:</span><span class="w"> </span><span class="s2">"123-45-6789"</span><span class="w"> </span><span class="p">}]</span>
+<span class="nx">SensitiveFields</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"accountNumber"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ssn"</span><span class="p">]</span>
+
+<span class="nx">Output</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">accountNumber</span><span class="o">:</span><span class="w"> </span><span class="kt">12345</span><span class="p">,</span><span class="w">     </span><span class="c1">// number, not redacted</span>
+<span class="w">  </span><span class="nx">ssn</span><span class="o">:</span><span class="w"> </span><span class="s2">"123-***-****"</span><span class="w">       </span><span class="c1">// string, redacted</span>
+<span class="p">}</span>
+</pre></div>
+
+<h3 id="edge-cases">Edge Cases</h3>
+<ul>
+<li>Empty sensitiveFields array: No redaction performed, data unchanged</li>
+<li>Field not present in record: Skipped, no error</li>
+<li>Null/undefined field value: Not redacted (falsy check prevents masking)</li>
+<li>Non-string field value (number, boolean, object): Not redacted</li>
+<li>Empty string value: May be redacted to empty or asterisks depending on maskString() implementation</li>
+<li>Very short strings (1-2 chars): May be fully masked</li>
+</ul>
+<hr>
+<p><em>Generated from: <code>src/ops/08_redaction.ts</code></em></p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../../assets/js/all-nocdn.js"></script>
+</body>
+</html>

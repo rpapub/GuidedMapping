@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>01-documentation | GuidedMapping Documentation</title>
+<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/styleguide/01-documentation/">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="01-documentation">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/styleguide/01-documentation/">
+<meta property="og:description" content="Documentation Standards
+Version: 1.0
+Last Updated: 2025-10-06
+Applies To: All operation modules (src/ops/*.ts)
+
+Table of Contents
+
+Introduction
+When Documentation is Required
+Documentation Structure
+R">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../../">Home</a></li>
+                        <li><a href="../../pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="../../operations/">Operations</a></li>
+                        <li><a href="../../visualizations/">Visualizations</a></li>
+                        <li><a href="../">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">01-documentation</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="documentation-standards">Documentation Standards</h2>
+<p><strong>Version:</strong> 1.0
+<strong>Last Updated:</strong> 2025-10-06
+<strong>Applies To:</strong> All operation modules (<code>src/ops/*.ts</code>)</p>
+<hr>
+<h3 id="table-of-contents">Table of Contents</h3>
+<ol>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#when-documentation-is-required">When Documentation is Required</a></li>
+<li><a href="#documentation-structure">Documentation Structure</a></li>
+<li><a href="#required-tags">Required Tags</a></li>
+<li><a href="#optional-tags">Optional Tags</a></li>
+<li><a href="#writing-guidelines">Writing Guidelines</a></li>
+<li><a href="#code-examples">Code Examples</a></li>
+<li><a href="#quality-checklist">Quality Checklist</a></li>
+<li><a href="#anti-patterns">Anti-Patterns</a></li>
+<li><a href="#tools--automation">Tools &amp; Automation</a></li>
+<li><a href="#references">References</a></li>
+</ol>
+<hr>
+<h3 id="introduction">Introduction</h3>
+<p>Documentation is a <strong>first-class artifact</strong> in GuidedMapping. Every operation must be fully documented using JSDoc-style comments that serve multiple purposes:</p>
+<ul>
+<li>
+<strong>Developer Understanding</strong>: Help developers understand behavior without reading implementation</li>
+<li>
+<strong>IDE Integration</strong>: Enable IntelliSense tooltips and type information</li>
+<li>
+<strong>Generated Documentation</strong>: Automatically extract to markdown files via <code>deno task docs</code>
+</li>
+<li>
+<strong>Code Review</strong>: Provide criteria for assessing completeness and correctness</li>
+<li>
+<strong>Maintenance</strong>: Document edge cases and design decisions for future developers</li>
+</ul>
+<h4 id="documentation-philosophy">Documentation Philosophy</h4>
+<blockquote>
+<p>"Documentation is code for humans. It must be precise, complete, and maintainable."</p>
+</blockquote>
+<p>In GuidedMapping:
+- Documentation lives <strong>with</strong> the code (not in separate wikis)
+- Documentation is <strong>extracted</strong> automatically (single source of truth)
+- Documentation is <strong>tested</strong> (examples match actual behavior)
+- Documentation is <strong>versioned</strong> (changes tracked in git)</p>
+<hr>
+<h3 id="when-documentation-is-required">When Documentation is Required</h3>
+<h4 id="must-document">✅ MUST Document</h4>
+<p>All public operation functions:
+- <code>src/ops/*.ts</code> - All 11 fundamental operations
+- <code>export function run()</code> - Main operation entry points
+- Complex helper functions (&gt;10 lines or non-obvious logic)</p>
+<h4 id="should-document">⚠️ SHOULD Document</h4>
+<ul>
+<li>Utility functions in <code>src/common/util.ts</code>
+</li>
+<li>Pipeline orchestrators</li>
+<li>Type definitions with non-obvious semantics</li>
+</ul>
+<h4 id="optional">🔵 OPTIONAL</h4>
+<ul>
+<li>Trivial getters/setters</li>
+<li>Single-line helper functions</li>
+<li>Private implementation details</li>
+</ul>
+<hr>
+<h3 id="documentation-structure">Documentation Structure</h3>
+<p>Every operation function follows this template:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @operation OPERATION_ID</span>
+<span class="cm"> * @category CATEGORY_NAME</span>
+<span class="cm"> * @description BRIEF_SUMMARY</span>
+<span class="cm"> *</span>
+<span class="cm"> * @purpose</span>
+<span class="cm"> * DETAILED_OBJECTIVES</span>
+<span class="cm"> *</span>
+<span class="cm"> * @input</span>
+<span class="cm"> * INPUT_SCHEMA_DESCRIPTION</span>
+<span class="cm"> *</span>
+<span class="cm"> * @output</span>
+<span class="cm"> * OUTPUT_SCHEMA_DESCRIPTION</span>
+<span class="cm"> *</span>
+<span class="cm"> * @rules</span>
+<span class="cm"> * NUMBERED_TRANSFORMATION_RULES</span>
+<span class="cm"> *</span>
+<span class="cm"> * @example</span>
+<span class="cm"> * CONCRETE_EXAMPLES</span>
+<span class="cm"> *</span>
+<span class="cm"> * @edgecases</span>
+<span class="cm"> * EDGE_CASE_BEHAVIORS</span>
+<span class="cm"> */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="nx">input</span><span class="o">:</span><span class="w"> </span><span class="kt">DataArray</span><span class="p">,</span><span class="w"> </span><span class="nx">ctx</span><span class="o">:</span><span class="w"> </span><span class="kt">RunContext</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">OperationResult</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// implementation</span>
+<span class="p">}</span>
+</pre></div>
+
+<h4 id="tag-ordering">Tag Ordering</h4>
+<p>Tags MUST appear in this order for consistency:
+1. <code>@operation</code>
+2. <code>@category</code>
+3. <code>@description</code>
+4. <code>@purpose</code>
+5. <code>@input</code>
+6. <code>@output</code>
+7. <code>@rules</code> (or <code>@algorithm</code>, <code>@transformations</code>)
+8. <code>@example</code> (can have multiple)
+9. <code>@edgecases</code>
+10. Optional tags (<code>@complexity</code>, <code>@sideeffects</code>, etc.)</p>
+<hr>
+<h3 id="required-tags">Required Tags</h3>
+<h4 id="operation"><code>@operation</code></h4>
+<p><strong>Purpose</strong>: Unique identifier for the operation
+<strong>Format</strong>: <code>XX_operation_name</code> (matches filename without <code>.ts</code>)</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @operation 04_transformation</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Rules</strong>:
+- MUST match the filename (e.g., <code>04_transformation.ts</code> → <code>04_transformation</code>)
+- Use lowercase with underscores
+- Include 2-digit prefix for ordering</p>
+<hr>
+<h4 id="category"><code>@category</code></h4>
+<p><strong>Purpose</strong>: Functional classification for grouping
+<strong>Format</strong>: Title Case, 1-3 words</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @category Data Enrichment</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Standard Categories</strong>:
+- <code>Data Quality</code> - Validation, normalization, deduplication
+- <code>Data Enrichment</code> - Transformation, derived fields
+- <code>Data Integration</code> - Joining, merging
+- <code>Data Filtering</code> - Filtering, sorting, windowing
+- <code>Data Security</code> - Redaction, masking
+- <code>Data Delivery</code> - Response construction, persistence
+- <code>Data Observability</code> - Lineage, logging, metrics</p>
+<hr>
+<h4 id="description"><code>@description</code></h4>
+<p><strong>Purpose</strong>: One-sentence summary of what the operation does
+<strong>Format</strong>: Single sentence, present tense, imperative mood</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @description Derives new fields from existing data and adds processing metadata to enable data lineage tracking</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Guidelines</strong>:
+- Start with a verb (Derives, Validates, Filters, etc.)
+- Be specific: "Derives fullName from FirstName + LastName" &gt; "Transforms data"
+- Mention key outputs or effects
+- Keep under 120 characters when possible
+- No period at the end</p>
+<p><strong>Examples</strong>:
+- ✅ "Validates records against JSON Schema and reports violations"
+- ✅ "Removes duplicate records based on configurable key fields"
+- ❌ "Handles data" (too vague)
+- ❌ "This function normalizes." (unnecessary words)</p>
+<hr>
+<h4 id="purpose"><code>@purpose</code></h4>
+<p><strong>Purpose</strong>: Detailed explanation of why this operation exists and what problems it solves
+<strong>Format</strong>: Bullet list of 3-5 objectives</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @purpose</span>
+<span class="cm"> * - Compute derived/calculated fields from multiple source fields (e.g., fullName from FirstName + LastName)</span>
+<span class="cm"> * - Extract components from composite fields (e.g., domain from email address)</span>
+<span class="cm"> * - Add processing lineage metadata for observability (processedAt timestamp, processSeed)</span>
+<span class="cm"> * - Enrich records with contextual information without modifying original fields</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Guidelines</strong>:
+- Each bullet is a complete sentence or phrase
+- Start with action verbs
+- Include concrete examples in parentheses
+- Explain business/technical value
+- Order from most to least important</p>
+<hr>
+<h4 id="input"><code>@input</code></h4>
+<p><strong>Purpose</strong>: Describe input parameters and their constraints
+<strong>Format</strong>: Bullet list with types and constraints</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @input</span>
+<span class="cm"> * - DataArray: Array of records with arbitrary schema (no validation required)</span>
+<span class="cm"> * - RunContext: Execution context containing timestamp (ctx.now) and seed (ctx.seed)</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Guidelines</strong>:
+- List each parameter with its type
+- Explain structure for complex types
+- Note optional vs required
+- Document valid ranges, formats, or constraints
+- Mention default values if applicable</p>
+<p><strong>Example with constraints</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @input</span>
+<span class="cm"> * - input: DataArray (non-empty array of records)</span>
+<span class="cm"> * - ctx: RunContext (must have valid seed string)</span>
+<span class="cm"> * - keyFields: string[] (optional, defaults to ["id"])</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="output"><code>@output</code></h4>
+<p><strong>Purpose</strong>: Describe return value structure and semantics
+<strong>Format</strong>: Bullet list describing output structure</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @output</span>
+<span class="cm"> * - data: Input records enriched with derived fields and metadata</span>
+<span class="cm"> * - report: Transformation summary including operation name, seed, counts, and list of derived fields</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Guidelines</strong>:
+- Describe both <code>data</code> and <code>report</code> fields
+- Explain what changed from input
+- Note any guarantees (ordering, uniqueness, etc.)
+- Document error conditions</p>
+<hr>
+<h4 id="rules"><code>@rules</code></h4>
+<p><strong>Purpose</strong>: Numbered list of transformation rules or algorithm steps
+<strong>Format</strong>: Numbered list with → arrows showing transformations</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @rules</span>
+<span class="cm"> * 1. If both FirstName and LastName fields exist → create fullName as "FirstName LastName"</span>
+<span class="cm"> * 2. If only name field exists (no FirstName/LastName) → copy to fullName</span>
+<span class="cm"> * 3. If email field exists and is string → extract domain (text after @)</span>
+<span class="cm"> * 4. Always add processedAt field with ISO timestamp from ctx.now</span>
+<span class="cm"> * 5. Always add processSeed field with seed from ctx.seed</span>
+<span class="cm"> * 6. All transformations are non-destructive (original fields preserved)</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Guidelines</strong>:
+- Use numbered list for sequential rules
+- Use → arrow to show input → output transformations
+- Be explicit about conditions (if/when/unless)
+- Document order of operations if relevant
+- Include non-obvious behaviors (e.g., "original fields preserved")</p>
+<p><strong>Alternative Names</strong>:
+- <code>@algorithm</code> - For complex algorithms
+- <code>@transformations</code> - For data transformations
+- <code>@validations</code> - For validation rules</p>
+<hr>
+<h4 id="example"><code>@example</code></h4>
+<p><strong>Purpose</strong>: Show concrete usage with real input/output
+<strong>Format</strong>: Before/after code blocks with actual data</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @example</span>
+<span class="cm"> * Input record:</span>
+<span class="cm"> *   {</span>
+<span class="cm"> *     "FirstName": "Jane",</span>
+<span class="cm"> *     "LastName": "Doe",</span>
+<span class="cm"> *     "email": "jane.doe@acme.com",</span>
+<span class="cm"> *     "id": "001"</span>
+<span class="cm"> *   }</span>
+<span class="cm"> *</span>
+<span class="cm"> * Output record:</span>
+<span class="cm"> *   {</span>
+<span class="cm"> *     "FirstName": "Jane",</span>
+<span class="cm"> *     "LastName": "Doe",</span>
+<span class="cm"> *     "email": "jane.doe@acme.com",</span>
+<span class="cm"> *     "id": "001",</span>
+<span class="cm"> *     "fullName": "Jane Doe",</span>
+<span class="cm"> *     "domain": "acme.com",</span>
+<span class="cm"> *     "processedAt": "2025-10-05T21:54:09.203Z",</span>
+<span class="cm"> *     "processSeed": "GuidedMapping-default"</span>
+<span class="cm"> *   }</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Guidelines</strong>:
+- Use <strong>real data</strong>, not placeholders like <code>&lt;value&gt;</code> or <code>xxx</code>
+- Show complete input → output transformation
+- Use proper JSON formatting
+- Highlight what changed (added fields)
+- Include multiple examples for different scenarios</p>
+<p><strong>Multiple Examples</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @example</span>
+<span class="cm"> * // Scenario 1: Contact with both first and last name</span>
+<span class="cm"> * Input: { FirstName: "Jane", LastName: "Doe" }</span>
+<span class="cm"> * Output: { FirstName: "Jane", LastName: "Doe", fullName: "Jane Doe", ... }</span>
+<span class="cm"> *</span>
+<span class="cm"> * @example</span>
+<span class="cm"> * // Scenario 2: Account with only name field</span>
+<span class="cm"> * Input: { name: "Acme Corp" }</span>
+<span class="cm"> * Output: { name: "Acme Corp", fullName: "Acme Corp", ... }</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="edgecases"><code>@edgecases</code></h4>
+<p><strong>Purpose</strong>: Document non-happy-path behaviors
+<strong>Format</strong>: Bullet list of edge cases and their handling</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @edgecases</span>
+<span class="cm"> * - Missing FirstName or LastName: fullName field not created</span>
+<span class="cm"> * - Missing both FirstName/LastName but has name field: fullName = name</span>
+<span class="cm"> * - Email without @ character: domain field not created</span>
+<span class="cm"> * - Nested email (e.g., from.address): not processed (only top-level email field)</span>
+<span class="cm"> * - Email as non-string type: domain field not created</span>
+<span class="cm"> * - Empty/null email: domain field not created</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Guidelines</strong>:
+- Document null/undefined handling
+- Document empty arrays/objects
+- Document type mismatches
+- Document missing required fields
+- Document boundary conditions (negative numbers, overflow, etc.)
+- Use format: "Condition: Behavior"</p>
+<hr>
+<h3 id="optional-tags">Optional Tags</h3>
+<h4 id="complexity"><code>@complexity</code></h4>
+<p>Document time/space complexity for performance-critical operations:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @complexity</span>
+<span class="cm"> * - Time: O(n) average, O(n²) worst case (all hash collisions)</span>
+<span class="cm"> * - Space: O(n) for hash set storage</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="sideeffects"><code>@sideeffects</code></h4>
+<p>Confirm purity or document side effects:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @sideeffects</span>
+<span class="cm"> * None. Pure function - no mutations, no I/O, no global state.</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p>Or for impure functions:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @sideeffects</span>
+<span class="cm"> * Writes files to out/ directory. Creates directories if they don't exist.</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="since"><code>@since</code></h4>
+<p>Document when the operation was added:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @since v0.1.0</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="see"><code>@see</code></h4>
+<p>Link to related operations or resources:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @see 02_normalization - For field standardization before transformation</span>
+<span class="cm"> * @see https://schema.org/Person - Standard person schema</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="deprecated"><code>@deprecated</code></h4>
+<p>Mark deprecated operations:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @deprecated Use 04_transformation_v2 instead. Will be removed in v2.0.0.</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="security"><code>@security</code></h4>
+<p>Document security considerations:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @security</span>
+<span class="cm"> * Hash function is NOT cryptographically secure. Do not use for password hashing.</span>
+<span class="cm"> * PII fields (email, name) are not redacted. Use 08_redaction for sensitive data.</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h3 id="writing-guidelines">Writing Guidelines</h3>
+<h4 id="language-style">Language &amp; Style</h4>
+<p><strong>DO:</strong>
+- ✅ Use <strong>present tense</strong>: "Derives fields" not "Will derive fields"
+- ✅ Use <strong>active voice</strong>: "Function extracts domain" not "Domain is extracted"
+- ✅ Use <strong>imperative mood</strong> in descriptions: "Derive", "Validate", "Filter"
+- ✅ Be <strong>specific</strong>: "Converts to lowercase" &gt; "Normalizes"
+- ✅ Use <strong>consistent terminology</strong>: Same terms as codebase (RunContext, DataArray, etc.)
+- ✅ Include <strong>units</strong>: "timeout in milliseconds", "size in bytes"
+- ✅ Explain <strong>non-obvious choices</strong>: "Uses MD5 for speed, not security"</p>
+<p><strong>DON'T:</strong>
+- ❌ <strong>Repeat the function name</strong>: <code>transform() - Transforms data</code> (useless)
+- ❌ <strong>Describe implementation</strong>: "Uses a for loop to iterate" (implementation detail)
+- ❌ <strong>Use vague terms</strong>: "Handles data", "Processes input" (what does it DO?)
+- ❌ <strong>Write novels</strong>: Be concise but complete
+- ❌ <strong>Use jargon</strong> without context: Define domain-specific terms</p>
+<hr>
+<h4 id="specificity">Specificity</h4>
+<p><strong>Vague (Bad)</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @description Normalizes data</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Specific (Good)</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @description Standardizes field names to lowercase and trims whitespace from string values</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="completeness">Completeness</h4>
+<p>A complete docstring answers these questions:</p>
+<ol>
+<li>
+<strong>What</strong> does this do? (one sentence)</li>
+<li>
+<strong>Why</strong> does this exist? (purpose/motivation)</li>
+<li>
+<strong>When</strong> should I use this? (use cases)</li>
+<li>
+<strong>How</strong> do I use this? (example code)</li>
+<li>
+<strong>What</strong> goes in? (input schema/constraints)</li>
+<li>
+<strong>What</strong> comes out? (output schema)</li>
+<li>
+<strong>What</strong> can go wrong? (edge cases, errors)</li>
+<li>
+<strong>What</strong> are the limits? (performance, security)</li>
+</ol>
+<hr>
+<h3 id="code-examples">Code Examples</h3>
+<h4 id="good-example-complete">✅ GOOD Example (Complete)</h4>
+<p>From <code>src/ops/04_transformation.ts</code>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @operation 04_transformation</span>
+<span class="cm"> * @category Data Enrichment</span>
+<span class="cm"> * @description Derives new fields from existing data and adds processing metadata to enable data lineage tracking</span>
+<span class="cm"> *</span>
+<span class="cm"> * @purpose</span>
+<span class="cm"> * - Compute derived/calculated fields from multiple source fields (e.g., fullName from FirstName + LastName)</span>
+<span class="cm"> * - Extract components from composite fields (e.g., domain from email address)</span>
+<span class="cm"> * - Add processing lineage metadata for observability (processedAt timestamp, processSeed)</span>
+<span class="cm"> * - Enrich records with contextual information without modifying original fields</span>
+<span class="cm"> *</span>
+<span class="cm"> * @input</span>
+<span class="cm"> * - DataArray: Array of records with arbitrary schema (no validation required)</span>
+<span class="cm"> * - RunContext: Execution context containing timestamp (ctx.now) and seed (ctx.seed)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @output</span>
+<span class="cm"> * - data: Input records enriched with derived fields and metadata</span>
+<span class="cm"> * - report: Transformation summary including operation name, seed, counts, and list of derived fields</span>
+<span class="cm"> *</span>
+<span class="cm"> * @rules</span>
+<span class="cm"> * 1. If both FirstName and LastName fields exist → create fullName as "FirstName LastName"</span>
+<span class="cm"> * 2. If only name field exists (no FirstName/LastName) → copy to fullName</span>
+<span class="cm"> * 3. If email field exists and is string → extract domain (text after @)</span>
+<span class="cm"> * 4. Always add processedAt field with ISO timestamp from ctx.now</span>
+<span class="cm"> * 5. Always add processSeed field with seed from ctx.seed</span>
+<span class="cm"> * 6. All transformations are non-destructive (original fields preserved)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @example</span>
+<span class="cm"> * Input record:</span>
+<span class="cm"> *   {</span>
+<span class="cm"> *     "FirstName": "Jane",</span>
+<span class="cm"> *     "LastName": "Doe",</span>
+<span class="cm"> *     "email": "jane.doe@acme.com",</span>
+<span class="cm"> *     "id": "001"</span>
+<span class="cm"> *   }</span>
+<span class="cm"> *</span>
+<span class="cm"> * Output record:</span>
+<span class="cm"> *   {</span>
+<span class="cm"> *     "FirstName": "Jane",</span>
+<span class="cm"> *     "LastName": "Doe",</span>
+<span class="cm"> *     "email": "jane.doe@acme.com",</span>
+<span class="cm"> *     "id": "001",</span>
+<span class="cm"> *     "fullName": "Jane Doe",</span>
+<span class="cm"> *     "domain": "acme.com",</span>
+<span class="cm"> *     "processedAt": "2025-10-05T21:54:09.203Z",</span>
+<span class="cm"> *     "processSeed": "GuidedMapping-default"</span>
+<span class="cm"> *   }</span>
+<span class="cm"> *</span>
+<span class="cm"> * @edgecases</span>
+<span class="cm"> * - Missing FirstName or LastName: fullName field not created</span>
+<span class="cm"> * - Missing both FirstName/LastName but has name field: fullName = name</span>
+<span class="cm"> * - Email without @ character: domain field not created</span>
+<span class="cm"> * - Nested email (e.g., from.address): not processed (only top-level email field)</span>
+<span class="cm"> * - Email as non-string type: domain field not created</span>
+<span class="cm"> * - Empty/null email: domain field not created</span>
+<span class="cm"> */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="nx">input</span><span class="o">:</span><span class="w"> </span><span class="kt">DataArray</span><span class="p">,</span><span class="w"> </span><span class="nx">ctx</span><span class="o">:</span><span class="w"> </span><span class="kt">RunContext</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">OperationResult</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// implementation</span>
+<span class="p">}</span>
+</pre></div>
+
+<p><strong>Why this is good</strong>:
+- ✅ All required tags present and ordered correctly
+- ✅ Specific description with concrete details
+- ✅ Clear purpose bullets with examples in parentheses
+- ✅ Explicit transformation rules with → arrows
+- ✅ Real before/after example with actual data
+- ✅ Comprehensive edge cases (6 scenarios)
+- ✅ No vague language or redundancy</p>
+<hr>
+<h4 id="bad-example-incomplete">❌ BAD Example (Incomplete)</h4>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * Transforms data</span>
+<span class="cm"> */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="nx">input</span><span class="o">:</span><span class="w"> </span><span class="kt">DataArray</span><span class="p">,</span><span class="w"> </span><span class="nx">ctx</span><span class="o">:</span><span class="w"> </span><span class="kt">RunContext</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">OperationResult</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// implementation</span>
+<span class="p">}</span>
+</pre></div>
+
+<p><strong>Why this is bad</strong>:
+- ❌ No @operation tag
+- ❌ No category classification
+- ❌ Vague description ("transforms data" - how?)
+- ❌ No purpose, input, output documentation
+- ❌ No transformation rules
+- ❌ No examples
+- ❌ No edge cases</p>
+<hr>
+<h4 id="bad-example-vague">❌ BAD Example (Vague)</h4>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @operation 04_transformation</span>
+<span class="cm"> * @description Handles transformation logic</span>
+<span class="cm"> *</span>
+<span class="cm"> * @purpose</span>
+<span class="cm"> * - Transform data</span>
+<span class="cm"> * - Process records</span>
+<span class="cm"> *</span>
+<span class="cm"> * @input</span>
+<span class="cm"> * - Data to transform</span>
+<span class="cm"> *</span>
+<span class="cm"> * @output</span>
+<span class="cm"> * - Transformed data</span>
+<span class="cm"> */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="nx">input</span><span class="o">:</span><span class="w"> </span><span class="kt">DataArray</span><span class="p">,</span><span class="w"> </span><span class="nx">ctx</span><span class="o">:</span><span class="w"> </span><span class="kt">RunContext</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">OperationResult</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// implementation</span>
+<span class="p">}</span>
+</pre></div>
+
+<p><strong>Why this is bad</strong>:
+- ❌ "Handles transformation logic" - what logic? what transformation?
+- ❌ "Transform data" - circular definition, not helpful
+- ❌ "Data to transform" - doesn't specify structure or constraints
+- ❌ No concrete examples
+- ❌ No edge cases
+- ❌ No transformation rules</p>
+<hr>
+<h3 id="quality-checklist">Quality Checklist</h3>
+<p>Use this checklist when writing or reviewing documentation:</p>
+<h4 id="required-elements">Required Elements</h4>
+<ul>
+<li>[ ] <code>@operation</code> tag matches filename</li>
+<li>[ ] <code>@category</code> is one of the standard categories</li>
+<li>[ ] <code>@description</code> is specific and starts with a verb</li>
+<li>[ ] <code>@purpose</code> has 3-5 bullets explaining why this exists</li>
+<li>[ ] <code>@input</code> documents all parameters with types and constraints</li>
+<li>[ ] <code>@output</code> describes return value structure</li>
+<li>[ ] <code>@rules</code> or <code>@algorithm</code> lists transformation steps</li>
+<li>[ ] <code>@example</code> shows real before/after data (not placeholders)</li>
+<li>[ ] <code>@edgecases</code> covers null/empty/missing/invalid inputs</li>
+</ul>
+<h4 id="content-quality">Content Quality</h4>
+<ul>
+<li>[ ] No vague language ("handles", "processes", "deals with")</li>
+<li>[ ] Specific examples with real data (not "foo", "bar", "xxx")</li>
+<li>[ ] Edge cases explain behavior, not just conditions</li>
+<li>[ ] Present tense, active voice throughout</li>
+<li>[ ] Consistent terminology with codebase</li>
+<li>[ ] No redundancy with function name or implementation</li>
+</ul>
+<h4 id="maintainability">Maintainability</h4>
+<ul>
+<li>[ ] Examples match actual function behavior</li>
+<li>[ ] Version tags added if applicable (<code>@since</code>)</li>
+<li>[ ] Links to related functions (<code>@see</code>)</li>
+<li>[ ] Deprecation warnings if applicable</li>
+</ul>
+<hr>
+<h3 id="anti-patterns">Anti-Patterns</h3>
+<h4 id="repeating-the-obvious">🚫 Repeating the Obvious</h4>
+<p><strong>Bad</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @description Gets the name</span>
+<span class="cm"> */</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">getName</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+
+<p><strong>Good</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @description Returns the normalized full name in "FirstName LastName" format</span>
+<span class="cm"> *</span>
+<span class="cm"> * @returns Trimmed, title-cased full name or empty string if name fields are missing</span>
+<span class="cm"> */</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">getName</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// implementation</span>
+<span class="p">}</span>
+</pre></div>
+
+<hr>
+<h4 id="implementation-details">🚫 Implementation Details</h4>
+<p><strong>Bad</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @description Uses a for loop to iterate over records and push them to a new array</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Good</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @description Filters records where isActive is true, preserving insertion order</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="placeholder-examples">🚫 Placeholder Examples</h4>
+<p><strong>Bad</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @example</span>
+<span class="cm"> * Input: { field1: "value1", field2: "value2" }</span>
+<span class="cm"> * Output: { field1: "value1", field2: "value2", field3: "value3" }</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Good</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @example</span>
+<span class="cm"> * Input: { FirstName: "Jane", LastName: "Doe" }</span>
+<span class="cm"> * Output: { FirstName: "Jane", LastName: "Doe", fullName: "Jane Doe" }</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h4 id="missing-edge-cases">🚫 Missing Edge Cases</h4>
+<p><strong>Bad</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @edgecases</span>
+<span class="cm"> * - Handles edge cases appropriately</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<p><strong>Good</strong>:</p>
+<div class="code"><pre class="code literal-block"><span class="cm">/**</span>
+<span class="cm"> * @edgecases</span>
+<span class="cm"> * - Empty array: Returns empty array with inputCount=0 in report</span>
+<span class="cm"> * - Null records: Skipped with warning in report</span>
+<span class="cm"> * - Missing key field: Uses empty string as key value</span>
+<span class="cm"> */</span>
+</pre></div>
+
+<hr>
+<h3 id="tools-automation">Tools &amp; Automation</h3>
+<h4 id="generate-documentation">Generate Documentation</h4>
+<p>Extract docstrings to markdown files:</p>
+<div class="code"><pre class="code literal-block">deno<span class="w"> </span>task<span class="w"> </span>docs
+</pre></div>
+
+<p>This:
+1. Parses all <code>src/ops/*.ts</code> files
+2. Extracts JSDoc comments
+3. Generates <code>docs/operations/*.md</code> files
+4. Creates <code>docs/index.md</code> catalog</p>
+<h4 id="check-documentation">Check Documentation</h4>
+<p>Validate documentation without writing files:</p>
+<div class="code"><pre class="code literal-block">deno<span class="w"> </span>task<span class="w"> </span>docs:check
+</pre></div>
+
+<p>This:
+1. Parses all operation files
+2. Reports which files have JSDoc
+3. Reports which files are missing JSDoc
+4. Exits with status code 0 if all documented</p>
+<h4 id="ide-integration">IDE Integration</h4>
+<p>Modern IDEs parse JSDoc comments for:
+- <strong>Hover tooltips</strong>: Show documentation on mouse hover
+- <strong>IntelliSense</strong>: Auto-complete with descriptions
+- <strong>Type checking</strong>: Validate parameter types
+- <strong>Quick info</strong>: F12 to jump to definition with docs</p>
+<h4 id="pre-commit-hooks">Pre-Commit Hooks</h4>
+<p>Add to <code>.git/hooks/pre-commit</code>:</p>
+<div class="code"><pre class="code literal-block"><span class="ch">#!/bin/bash</span>
+deno<span class="w"> </span>task<span class="w"> </span>docs:check
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$?</span><span class="w"> </span>-ne<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"❌ Some operations are missing JSDoc documentation"</span>
+<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+</pre></div>
+
+<hr>
+<h3 id="references">References</h3>
+<h4 id="internal">Internal</h4>
+<ul>
+<li><a href="../../adr/adr-001-documentation-strategy">ADR-001: Documentation Strategy</a></li>
+<li><a href="../../">Generated Operations Documentation</a></li>
+<li><a href="../../src/ops/04_transformation.ts">Example: 04_transformation.ts</a></li>
+</ul>
+<h4 id="external-standards">External Standards</h4>
+<ul>
+<li><a href="https://jsdoc.app/">JSDoc Official</a></li>
+<li><a href="https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html">TypeScript JSDoc Reference</a></li>
+<li><a href="https://tsdoc.org/">TSDoc Standard</a></li>
+<li><a href="https://google.github.io/styleguide/jsguide.html#jsdoc">Google JavaScript Style Guide - Comments</a></li>
+</ul>
+<h4 id="related-styleguide-topics">Related Styleguide Topics</h4>
+<ul>
+<li>Code Style (coming soon)</li>
+<li>Testing Standards (coming soon)</li>
+<li>Type Safety (coming soon)</li>
+</ul>
+<hr>
+<p><strong>Last Updated:</strong> 2025-10-06
+<strong>Maintainer:</strong> Christian Prior-Mamulyan
+<strong>Version:</strong> 1.0</p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../../assets/js/all-nocdn.js"></script>
+</body>
+</html>

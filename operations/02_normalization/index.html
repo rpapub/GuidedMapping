@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>02_normalization | GuidedMapping Documentation</title>
+<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/operations/02_normalization/">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="02_normalization">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/operations/02_normalization/">
+<meta property="og:description" content="02_normalization
+Category: Data Quality
+Description
+Standardizes field names and formats to ensure consistent data representation across different source systems
+Purpose
+
+Unify field naming convention">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../../">Home</a></li>
+                        <li><a href="../../pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="../">Operations</a></li>
+                        <li><a href="../../visualizations/">Visualizations</a></li>
+                        <li><a href="../../styleguide/">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">02_normalization</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="02_normalization">02_normalization</h2>
+<p><strong>Category:</strong> Data Quality</p>
+<h3 id="description">Description</h3>
+<p>Standardizes field names and formats to ensure consistent data representation across different source systems</p>
+<h3 id="purpose">Purpose</h3>
+<ul>
+<li>Unify field naming conventions (e.g., "Id" vs "id", "Name" vs "name")</li>
+<li>Clean string values by trimming whitespace</li>
+<li>Standardize email addresses to lowercase for case-insensitive matching</li>
+<li>Prepare data for downstream operations that expect consistent field names</li>
+</ul>
+<h3 id="input">Input</h3>
+<ul>
+<li>input: DataArray (array of records with potentially inconsistent field names)</li>
+<li>ctx: RunContext (execution context with seed and timestamp)</li>
+</ul>
+<h3 id="output">Output</h3>
+<ul>
+<li>data: Normalized records with standardized field names (id, name, email)</li>
+<li>report: Normalization summary including fieldsNormalized list</li>
+</ul>
+<h3 id="transformation-rules">Transformation Rules</h3>
+<ol>
+<li>If "Id" or "id" exists → normalize to lowercase "id"</li>
+<li>If "Name" or "name" exists → normalize to lowercase "name" and trim whitespace</li>
+<li>If "Email" or "email" exists → normalize to lowercase "email", convert value to lowercase, trim whitespace</li>
+<li>Other fields are preserved unchanged</li>
+<li>Normalized fields are added/updated in-place (original field names may remain)</li>
+</ol>
+<h3 id="example">Example</h3>
+<div class="code"><pre class="code literal-block"><span class="nx">Input</span><span class="w"> </span><span class="nx">record</span><span class="o">:</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SF-001"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"  Acme Corporation  "</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"  CONTACT@ACME.COM  "</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="nx">Output</span><span class="w"> </span><span class="nx">record</span><span class="o">:</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SF-001"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"  Acme Corporation  "</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"  CONTACT@ACME.COM  "</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SF-001"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Acme Corporation"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"contact@acme.com"</span>
+<span class="w">  </span><span class="p">}</span>
+</pre></div>
+
+<h3 id="edge-cases">Edge Cases</h3>
+<ul>
+<li>Missing id/name/email fields: Normalized fields not created</li>
+<li>Null or undefined values: Converted to empty string before processing</li>
+<li>Non-string values: Coerced to string via String() before normalization</li>
+<li>Already normalized fields: Normalized again (idempotent operation)</li>
+<li>Empty strings after trimming: Preserved as empty strings</li>
+</ul>
+<hr>
+<p><em>Generated from: <code>src/ops/02_normalization.ts</code></em></p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../../assets/js/all-nocdn.js"></script>
+</body>
+</html>

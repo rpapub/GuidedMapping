@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>ADR-001-documentation-strategy | GuidedMapping Documentation</title>
+<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/adr/adr-001-documentation-strategy/">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="ADR-001-documentation-strategy">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/adr/adr-001-documentation-strategy/">
+<meta property="og:description" content="ADR-001: JSDoc-Style Documentation with Automated Extraction
+Date: 2025-10-06
+Status: Accepted
+Authors: Christian Prior-Mamulyan
+Context
+The GuidedMapping repository implements 11 fundamental data tra">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../../">Home</a></li>
+                        <li><a href="../../pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="../../operations/">Operations</a></li>
+                        <li><a href="../../visualizations/">Visualizations</a></li>
+                        <li><a href="../../styleguide/">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">ADR-001-documentation-strategy</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="adr-001-jsdoc-style-documentation-with-automated-extraction">ADR-001: JSDoc-Style Documentation with Automated Extraction</h2>
+<p><strong>Date:</strong> 2025-10-06
+<strong>Status:</strong> Accepted
+<strong>Authors:</strong> Christian Prior-Mamulyan</p>
+<h3 id="context">Context</h3>
+<p>The GuidedMapping repository implements 11 fundamental data transformation operations (<code>src/ops/01_*.ts</code> through <code>src/ops/11_*.ts</code>). Each operation is a pure function with specific transformation logic, input/output contracts, and edge case behaviors.</p>
+<h4 id="problem">Problem</h4>
+<ul>
+<li>Operation implementations lack structured documentation</li>
+<li>Transformation rules are implicit in code only</li>
+<li>No published documentation for users/developers</li>
+<li>Risk of code-documentation drift over time</li>
+<li>Need documentation suitable for publication and developer use</li>
+</ul>
+<h4 id="requirements">Requirements</h4>
+<ol>
+<li>Document each operation's purpose, rules, inputs/outputs, examples, edge cases</li>
+<li>Keep documentation synchronized with code changes</li>
+<li>Generate publishable documentation (markdown → HTML/PDF)</li>
+<li>Maintain single source of truth (avoid duplicate content)</li>
+<li>Developer-friendly (visible in IDE, greppable)</li>
+</ol>
+<h3 id="decision">Decision</h3>
+<p>We will use <strong>JSDoc-style structured comments</strong> embedded in operation source files, with <strong>automated extraction to Markdown documentation</strong>.</p>
+<h4 id="implementation-approach">Implementation Approach</h4>
+<ol>
+<li>
+<p><strong>JSDoc Comment Structure</strong> - Add standardized documentation blocks to each <code>src/ops/*.ts</code> file:
+   ```typescript
+   /**</p>
+<ul>
+<li>@operation 04_transformation</li>
+<li>@category Data Enrichment</li>
+<li>@description Brief summary</li>
+<li>@purpose Bullet list of objectives</li>
+<li>@input Schema/type descriptions</li>
+<li>@output Result structure</li>
+<li>@rules Numbered transformation rules</li>
+<li>@example Before/after with real data</li>
+<li>@edgecases Behavior notes
+*/
+   ```</li>
+</ul>
+</li>
+<li>
+<p><strong>Documentation Extraction Tool</strong> (<code>docs/extract.ts</code>):</p>
+</li>
+<li>Parses JSDoc comments from all operation files</li>
+<li>Generates individual markdown files: <code>docs/operations/XX_*.md</code>
+</li>
+<li>Creates catalog index: <code>docs/index.md</code>
+</li>
+<li>
+<p>Run via: <code>deno task docs</code></p>
+</li>
+<li>
+<p><strong>Generated Documentation Structure:</strong>
+   <code>docs/
+     adr/
+       ADR-001-documentation-strategy.md
+     operations/
+       01_validation.md
+       02_normalization.md
+       ...
+       11_lineage_observability.md
+     index.md
+     extract.ts</code></p>
+</li>
+<li>
+<p><strong>Synchronization Strategy:</strong></p>
+</li>
+<li>
+<strong>Primary:</strong> Manual task <code>deno task docs</code> before commits</li>
+<li>
+<strong>Optional:</strong> Git pre-commit hook validation</li>
+<li>
+<strong>Optional:</strong> CI/CD check for documentation freshness</li>
+</ol>
+<h3 id="consequences">Consequences</h3>
+<h4 id="positive">Positive</h4>
+<ul>
+<li>✅ Single source of truth (documentation lives with code)</li>
+<li>✅ IDE integration (JSDoc visible in hover tooltips)</li>
+<li>✅ Searchable via code grep</li>
+<li>✅ Publisher-ready markdown output</li>
+<li>✅ Testable examples (can validate against actual output)</li>
+<li>✅ Standard format familiar to TypeScript/Deno developers</li>
+</ul>
+<h4 id="negative">Negative</h4>
+<ul>
+<li>⚠️ Requires discipline to update JSDoc when code changes</li>
+<li>⚠️ Additional tooling (extraction script) to maintain</li>
+<li>⚠️ Documentation embedded in code increases file length</li>
+</ul>
+<h4 id="neutral">Neutral</h4>
+<ul>
+<li>Manual extraction step required (not automatic)</li>
+<li>Markdown format requires separate tooling for PDF/HTML (pandoc, etc.)</li>
+</ul>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
+<ol>
+<li>
+<strong>Separate Markdown files</strong> - Rejected: High risk of drift, duplicate maintenance</li>
+<li>
+<strong>TSDoc</strong> - Considered: More TypeScript-native, but requires heavier tooling</li>
+<li>
+<strong>README-only</strong> - Rejected: Insufficient detail, poor discoverability</li>
+<li>
+<strong>Wiki/External docs</strong> - Rejected: Not version-controlled with code</li>
+</ol>
+<h3 id="implementation-plan">Implementation Plan</h3>
+<ol>
+<li>✅ Create this ADR (ADR-001)</li>
+<li>Add JSDoc template to one operation (04_transformation.ts)</li>
+<li>Build <code>docs/extract.ts</code> tool</li>
+<li>Verify extraction and markdown output</li>
+<li>Apply JSDoc to all 11 operations</li>
+<li>Add <code>deno task docs</code> to deno.jsonc</li>
+<li>Update README.md with link to docs/</li>
+</ol>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://adr.github.io/">Architecture Decision Records (ADR)</a></li>
+<li><a href="https://jsdoc.app/">JSDoc</a></li>
+<li><a href="https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html">TypeScript JSDoc Reference</a></li>
+</ul>
+</div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../../assets/js/all-nocdn.js"></script>
+</body>
+</html>

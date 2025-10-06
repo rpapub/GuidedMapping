@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>03_deduplication | GuidedMapping Documentation</title>
+<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/operations/03_deduplication/">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="03_deduplication">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/operations/03_deduplication/">
+<meta property="og:description" content="03_deduplication
+Category: Data Quality
+Description
+Removes duplicate records based on configurable key fields using deterministic hash-based matching
+Purpose
+
+Eliminate redundant records from dataset">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../../">Home</a></li>
+                        <li><a href="../../pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="../">Operations</a></li>
+                        <li><a href="../../visualizations/">Visualizations</a></li>
+                        <li><a href="../../styleguide/">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">03_deduplication</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="03_deduplication">03_deduplication</h2>
+<p><strong>Category:</strong> Data Quality</p>
+<h3 id="description">Description</h3>
+<p>Removes duplicate records based on configurable key fields using deterministic hash-based matching</p>
+<h3 id="purpose">Purpose</h3>
+<ul>
+<li>Eliminate redundant records from datasets before processing</li>
+<li>Reduce data volume for improved performance in downstream operations</li>
+<li>Prevent double-counting in aggregations and analytics</li>
+<li>Support flexible deduplication keys (single field or composite keys)</li>
+</ul>
+<h3 id="input">Input</h3>
+<ul>
+<li>input: DataArray (array of records that may contain duplicates)</li>
+<li>ctx: RunContext (execution context with seed and timestamp)</li>
+<li>keyFields: string[] (optional, defaults to ["id"]) - Fields to use for uniqueness check</li>
+</ul>
+<h3 id="output">Output</h3>
+<ul>
+<li>data: Deduplicated array containing only first occurrence of each unique record</li>
+<li>report: Deduplication summary including duplicatesRemoved count and keyFields used</li>
+</ul>
+<h3 id="transformation-rules">Transformation Rules</h3>
+<ol>
+<li>Generate composite key by joining values of all keyFields with "|" separator</li>
+<li>Hash the composite key using deterministic hash function</li>
+<li>Keep first occurrence of each unique hash value</li>
+<li>Discard subsequent occurrences (duplicates)</li>
+<li>Preserve insertion order of first occurrences</li>
+<li>Missing key field values treated as empty string</li>
+</ol>
+<h3 id="operation-flow">Operation Flow</h3>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="s">"Input Array&lt;br/&gt;record₀, record₁, ..., recordₙ"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="s">"Initialize seen = new Set()"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="s">"Initialize result = empty array"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">{</span><span class="n">For</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="kd">record}</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="s">"Build composite key&lt;br/&gt;keyFields.join('</span><span class="o">|</span><span class="s">')"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="s">"hash = hash(compositeKey, seed)"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span><span class="p">{</span><span class="nf">hash</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="n">seen</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">H</span><span class="p">[</span><span class="s">"Skip record&lt;br/&gt;(duplicate)"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="s">"Add hash to seen"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">I</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">J</span><span class="p">[</span><span class="s">"Add record to result"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">K</span><span class="p">{</span><span class="n">More</span><span class="w"> </span><span class="kd">records</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">J</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">K</span>
+<span class="w">    </span><span class="n">K</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">D</span>
+<span class="w">    </span><span class="n">K</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">L</span><span class="p">[</span><span class="s">"Return deduplicated array"</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">ffe1e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">J</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<h4 id="hash-based-matching-visualization">Hash-Based Matching Visualization</h4>
+<div class="code"><pre class="code literal-block">┌────────────────────────────────────────────────┐
+│ Input: 4 records                               │
+│ ┌──────────────────────────────────────────┐   │
+│ │ 0: { "id": "001", "name": "Alice" }      │   │
+│ │ 1: { "id": "002", "name": "Bob" }        │   │
+│ │ 2: { "id": "001", "name": "Alice Upd." } │   │  ← duplicate!
+│ │ 3: { "id": "003", "name": "Charlie" }    │   │
+│ └──────────────────────────────────────────┘   │
+└──────────────┬─────────────────────────────────┘
+               │ keyFields = ["id"]
+               ▼
+┌────────────────────────────────────────────────┐
+│ Build Composite Keys &amp; Hash                    │
+│                                                 │
+│ Record 0: key="001" → hash("001",seed) → h₁    │
+│ Record 1: key="002" → hash("002",seed) → h₂    │
+│ Record 2: key="001" → hash("001",seed) → h₁    │  ← same hash!
+│ Record 3: key="003" → hash("003",seed) → h₃    │
+└──────────────┬─────────────────────────────────┘
+               │
+               ▼
+┌────────────────────────────────────────────────┐
+│ Hash Table (seen)                              │
+│ ┌───────────┬─────────┬──────────────────────┐ │
+│ │ Iteration │ Hash    │ Action               │ │
+│ ├───────────┼─────────┼──────────────────────┤ │
+│ │ 0         │ h₁      │ ✓ New → Keep         │ │
+│ │ 1         │ h₂      │ ✓ New → Keep         │ │
+│ │ 2         │ h₁      │ ✗ Duplicate → Skip   │ │
+│ │ 3         │ h₃      │ ✓ New → Keep         │ │
+│ └───────────┴─────────┴──────────────────────┘ │
+│ seen = {h₁, h₂, h₃}                            │
+└──────────────┬─────────────────────────────────┘
+               │ Keep only first occurrences
+               ▼
+┌────────────────────────────────────────────────┐
+│ Output: 3 records                              │
+│ ┌──────────────────────────────────────────┐   │
+│ │ 0: { "id": "001", "name": "Alice" }      │   │  ← first kept
+│ │ 1: { "id": "002", "name": "Bob" }        │   │
+│ │ 2: { "id": "003", "name": "Charlie" }    │   │
+│ └──────────────────────────────────────────┘   │
+│ duplicatesRemoved: 1                           │
+└────────────────────────────────────────────────┘
+</pre></div>
+
+<h3 id="examples">Examples</h3>
+<h4 id="example-1">Example 1</h4>
+<div class="code"><pre class="code literal-block"><span class="nx">Input</span><span class="o">:</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"001"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Alice"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"002"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Bob"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"001"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Alice Updated"</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1">// duplicate id</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"003"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Charlie"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="nx">KeyFields</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
+
+<span class="nx">Output</span><span class="o">:</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"001"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Alice"</span><span class="w"> </span><span class="p">},</span><span class="w">        </span><span class="c1">// first occurrence kept</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"002"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Bob"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"003"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Charlie"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nx">report</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">operation</span><span class="o">:</span><span class="w"> </span><span class="s2">"deduplication"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">inputCount</span><span class="o">:</span><span class="w"> </span><span class="kt">4</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">outputCount</span><span class="o">:</span><span class="w"> </span><span class="kt">3</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">duplicatesRemoved</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">keyFields</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+</pre></div>
+
+<h4 id="example-2">Example 2</h4>
+<div class="code"><pre class="code literal-block"><span class="c1">// Composite key deduplication</span>
+<span class="nx">Input</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"alice@example.com"</span><span class="p">,</span><span class="w"> </span><span class="s2">"phone"</span><span class="o">:</span><span class="w"> </span><span class="s2">"555-0001"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"alice@example.com"</span><span class="p">,</span><span class="w"> </span><span class="s2">"phone"</span><span class="o">:</span><span class="w"> </span><span class="s2">"555-0002"</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1">// different phone</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"alice@example.com"</span><span class="p">,</span><span class="w"> </span><span class="s2">"phone"</span><span class="o">:</span><span class="w"> </span><span class="s2">"555-0001"</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// exact duplicate</span>
+<span class="p">]</span>
+<span class="nx">KeyFields</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"email"</span><span class="p">,</span><span class="w"> </span><span class="s2">"phone"</span><span class="p">]</span>
+
+<span class="nx">Output</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"alice@example.com"</span><span class="p">,</span><span class="w"> </span><span class="s2">"phone"</span><span class="o">:</span><span class="w"> </span><span class="s2">"555-0001"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"alice@example.com"</span><span class="p">,</span><span class="w"> </span><span class="s2">"phone"</span><span class="o">:</span><span class="w"> </span><span class="s2">"555-0002"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nx">duplicatesRemoved</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span>
+<span class="p">}</span>
+</pre></div>
+
+<h3 id="edge-cases">Edge Cases</h3>
+<ul>
+<li>Empty input array: Returns empty array, duplicatesRemoved = 0</li>
+<li>No duplicates: Returns all records unchanged, duplicatesRemoved = 0</li>
+<li>All duplicates: Returns single record (first occurrence), duplicatesRemoved = n-1</li>
+<li>Missing key field: Treated as empty string in composite key</li>
+<li>Null/undefined key values: Coerced to empty string</li>
+<li>Hash collisions: Extremely rare with deterministic hash function, would incorrectly mark as duplicate</li>
+</ul>
+<hr>
+<p><em>Generated from: <code>src/ops/03_deduplication.ts</code></em></p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../../assets/js/all-nocdn.js"></script>
+</body>
+</html>

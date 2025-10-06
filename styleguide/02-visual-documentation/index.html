@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>02-visual-documentation | GuidedMapping Documentation</title>
+<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/styleguide/02-visual-documentation/">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="02-visual-documentation">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/styleguide/02-visual-documentation/">
+<meta property="og:description" content="Visual Documentation Standards
+Comprehensive guidelines for creating educational diagrams and visualizations in GuidedMapping operation documentation.
+
+Purpose
+Visual diagrams enhance understanding of">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../../">Home</a></li>
+                        <li><a href="../../pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="../../operations/">Operations</a></li>
+                        <li><a href="../../visualizations/">Visualizations</a></li>
+                        <li><a href="../">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">02-visual-documentation</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="visual-documentation-standards">Visual Documentation Standards</h2>
+<p>Comprehensive guidelines for creating educational diagrams and visualizations in GuidedMapping operation documentation.</p>
+<hr>
+<h3 id="purpose">Purpose</h3>
+<p>Visual diagrams enhance understanding of data transformations by:
+- Showing data flow through operations step-by-step
+- Illustrating before/after states clearly
+- Making complex logic easier to grasp
+- Supporting different learning styles (visual learners)
+- Following industry standards from textbooks and research</p>
+<hr>
+<h3 id="diagram-selection-matrix">Diagram Selection Matrix</h3>
+<p>Choose diagram types based on operation characteristics:</p>
+<table>
+<thead><tr>
+<th>Operation Type</th>
+<th>Primary Diagram</th>
+<th>Secondary Diagram</th>
+<th>Example Operations</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Decision Logic</td>
+<td>Mermaid Flowchart</td>
+<td>ASCII Decision Tree</td>
+<td>01_validation</td>
+</tr>
+<tr>
+<td>Data Transformation</td>
+<td>Before/After Table</td>
+<td>Field Derivation Diagram</td>
+<td>02_normalization, 04_transformation</td>
+</tr>
+<tr>
+<td>Filtering/Selection</td>
+<td>Marble Timeline</td>
+<td>Predicate Flowchart</td>
+<td>06_filter_sort</td>
+</tr>
+<tr>
+<td>Matching/Deduplication</td>
+<td>Hash Table Diagram</td>
+<td>Box Flow Diagram</td>
+<td>03_deduplication</td>
+</tr>
+<tr>
+<td>Combining Datasets</td>
+<td>Venn/Relational Diagram</td>
+<td>Mermaid Graph</td>
+<td>05_join_merge</td>
+</tr>
+<tr>
+<td>Grouping/Aggregation</td>
+<td>Grouping Visualization</td>
+<td>Summary Table</td>
+<td>07_aggregation_window</td>
+</tr>
+<tr>
+<td>Security/Masking</td>
+<td>Before/After Comparison</td>
+<td>Redaction Pattern</td>
+<td>08_redaction</td>
+</tr>
+<tr>
+<td>State Transition</td>
+<td>State Diagram</td>
+<td>Timeline</td>
+<td>10_persistence</td>
+</tr>
+<tr>
+<td>Data Lineage</td>
+<td>DAG (Directed Graph)</td>
+<td>Provenance Tree</td>
+<td>11_lineage_observability</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="mermaid-diagrams">Mermaid Diagrams</h3>
+<h4 id="when-to-use">When to Use</h4>
+<ul>
+<li>✅ High-level pipeline overviews</li>
+<li>✅ Control flow and decision logic</li>
+<li>✅ State transitions</li>
+<li>✅ Entity relationships</li>
+<li>✅ Graph-based data structures</li>
+</ul>
+<h4 id="advantages">Advantages</h4>
+<ul>
+<li>GitHub/GitLab render natively (no external tools)</li>
+<li>Clean, professional appearance</li>
+<li>Version control friendly (text-based)</li>
+<li>Interactive in some viewers</li>
+</ul>
+<h4 id="flowchart-example">Flowchart Example</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="s">"Input: [1,2,3,4,5]"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">Filter</span><span class="o">:</span><span class="w"> </span><span class="n">odd</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="s">"Keep: [1,3,5]"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="s">"Discard: [2,4]"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="nf">Map</span><span class="o">:</span><span class="w"> </span><span class="n">multiply</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="s">"Output: [2,6,10]"</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">ffe1e1</span>
+</pre></div>
+
+<p><strong>Code:</strong></p>
+<div class="code"><pre class="code literal-block"><span class="sb">```mermaid</span>
+<span class="s">flowchart TD</span>
+<span class="s">    A["Input: [1,2,3,4,5]"] --&gt; B{Filter: odd?}</span>
+<span class="s">    B --&gt;|Yes| C["Keep: [1,3,5]"]</span>
+<span class="s">    B --&gt;|No| D["Discard: [2,4]"]</span>
+<span class="s">    C --&gt; E[Map: multiply by 2]</span>
+<span class="s">    E --&gt; F["Output: [2,6,10]"]</span>
+
+<span class="s">    style A fill:#e1f5ff</span>
+<span class="s">    style F fill:#e7f9e7</span>
+<span class="s">    style D fill:#ffe1e1</span>
+<span class="sb">```</span>
+</pre></div>
+
+<h4 id="state-diagram-example">State Diagram Example</h4>
+<div class="code"><pre class="code literal-block"><span class="n">stateDiagram</span><span class="o">-</span><span class="n">v2</span>
+<span class="w">    </span><span class="p">[</span><span class="o">*</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Raw</span>
+<span class="w">    </span><span class="n">Raw</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Validated</span><span class="o">:</span><span class="w"> </span><span class="n">Schema</span><span class="w"> </span><span class="n">Check</span><span class="w"> </span><span class="p">(</span><span class="n">pass</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Raw</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Invalid</span><span class="o">:</span><span class="w"> </span><span class="n">Schema</span><span class="w"> </span><span class="n">Check</span><span class="w"> </span><span class="p">(</span><span class="kr">fail</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Validated</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Normalized</span><span class="o">:</span><span class="w"> </span><span class="n">Field</span><span class="w"> </span><span class="n">Mapping</span>
+<span class="w">    </span><span class="n">Normalized</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Deduplicated</span><span class="o">:</span><span class="w"> </span><span class="nf">Hash</span><span class="w"> </span><span class="n">Match</span>
+<span class="w">    </span><span class="n">Deduplicated</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">*</span><span class="p">]</span>
+<span class="w">    </span><span class="n">Invalid</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">*</span><span class="p">]</span>
+</pre></div>
+
+<h4 id="graph-example-joinmerge">Graph Example (Join/Merge)</h4>
+<div class="code"><pre class="code literal-block"><span class="nf">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[(</span><span class="n">Primary</span><span class="w"> </span><span class="nf">Dataset</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="mi">3</span><span class="w"> </span><span class="kd">records</span><span class="p">)]</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">joinKey</span><span class="o">:</span><span class="w"> </span><span class="n">id</span><span class="o">|</span><span class="w"> </span><span class="n">M</span><span class="p">{</span><span class="kr">Left</span><span class="w"> </span><span class="nf">Join</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="p">[(</span><span class="n">Secondary</span><span class="w"> </span><span class="nf">Dataset</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="mi">2</span><span class="w"> </span><span class="kd">records</span><span class="p">)]</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">secondaryKey</span><span class="o">:</span><span class="w"> </span><span class="n">customerId</span><span class="o">|</span><span class="w"> </span><span class="n">M</span>
+<span class="w">    </span><span class="n">M</span><span class="w"> </span><span class="o">--&gt;|</span><span class="nf">matched</span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[(</span><span class="kr">Output</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="mi">3</span><span class="w"> </span><span class="kd">records</span><span class="p">)]</span>
+<span class="w">    </span><span class="n">M</span><span class="w"> </span><span class="o">-</span><span class="p">.</span><span class="o">-&gt;|</span><span class="n">unmatched</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">_joined</span><span class="o">:</span><span class="w"> </span><span class="kr">false</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">fff4e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<hr>
+<h3 id="asciiunicode-diagrams">ASCII/Unicode Diagrams</h3>
+<h4 id="when-to-use_1">When to Use</h4>
+<ul>
+<li>✅ Step-by-step transformations</li>
+<li>✅ Data structure layouts</li>
+<li>✅ Timeline representations</li>
+<li>✅ Terminal/plain text contexts</li>
+<li>✅ Detailed box-and-arrow flows</li>
+</ul>
+<h4 id="advantages_1">Advantages</h4>
+<ul>
+<li>Works everywhere (terminal, email, plain text)</li>
+<li>No rendering dependencies</li>
+<li>Fine-grained control over layout</li>
+<li>Excellent for showing data structures</li>
+</ul>
+<h4 id="box-flow-diagram-template">Box Flow Diagram Template</h4>
+<div class="code"><pre class="code literal-block"><span class="err">┌──────────────────────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">Input</span><span class="o">:</span><span class="w"> </span><span class="n">Description</span><span class="w">       </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="p">[</span><span class="n">data</span><span class="w"> </span><span class="n">sample</span><span class="p">]</span><span class="w">            </span><span class="err">│</span>
+<span class="err">└────────┬─────────────────┘</span>
+<span class="w">         </span><span class="err">│</span><span class="w"> </span><span class="n">Operation</span><span class="o">/</span><span class="n">Rule</span>
+<span class="w">         </span><span class="err">▼</span>
+<span class="err">┌──────────────────────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">Intermediate</span><span class="w"> </span><span class="n">State</span><span class="w">       </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="p">[</span><span class="n">transformed</span><span class="w"> </span><span class="n">data</span><span class="p">]</span><span class="w">       </span><span class="err">│</span>
+<span class="err">└────────┬─────────────────┘</span>
+<span class="w">         </span><span class="err">│</span><span class="w"> </span><span class="n">Next</span><span class="w"> </span><span class="n">Step</span>
+<span class="w">         </span><span class="err">▼</span>
+<span class="err">┌──────────────────────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">Output</span><span class="o">:</span><span class="w"> </span><span class="n">Result</span><span class="w">           </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="p">[</span><span class="n">final</span><span class="w"> </span><span class="n">data</span><span class="p">]</span><span class="w">             </span><span class="err">│</span>
+<span class="err">└──────────────────────────┘</span>
+</pre></div>
+
+<p><strong>Box Drawing Characters:</strong></p>
+<div class="code"><pre class="code literal-block">┌─┬┐  Top corners and horizontal
+│ ││  Vertical and spaces
+├─┼┤  Middle connectors
+└─┴┘  Bottom corners
+─ │   Lines
+▲▼◄►  Arrows
+</pre></div>
+
+<h4 id="hash-table-diagram-deduplication">Hash Table Diagram (Deduplication)</h4>
+<div class="code"><pre class="code literal-block">┌──────────────────────────────────┐
+│ Input: 4 records                 │
+│ [001:Alice, 002:Bob,             │
+│  001:Alice*, 003:Charlie]        │
+└──────────┬───────────────────────┘
+           │ Generate hash for keyField="id"
+           ▼
+┌──────────────────────────────────┐
+│ Hash Table (seen)                │
+│ ┌─────────┬──────────┬─────────┐ │
+│ │ Key     │ Index    │ Status  │ │
+│ ├─────────┼──────────┼─────────┤ │
+│ │ "001"   │ 0        │ ✓ KEEP  │ │
+│ │ "002"   │ 1        │ ✓ KEEP  │ │
+│ │ "001"   │ 2        │ ✗ DUP   │ │
+│ │ "003"   │ 3        │ ✓ KEEP  │ │
+│ └─────────┴──────────┴─────────┘ │
+└──────────┬───────────────────────┘
+           │ Keep first occurrences only
+           ▼
+┌──────────────────────────────────┐
+│ Output: 3 records                │
+│ [001:Alice, 002:Bob, 003:Charlie]│
+│ duplicatesRemoved: 1             │
+└──────────────────────────────────┘
+</pre></div>
+
+<hr>
+<h3 id="marble-diagrams">Marble Diagrams</h3>
+<h4 id="when-to-use_2">When to Use</h4>
+<ul>
+<li>✅ Filter/map/reduce operations</li>
+<li>✅ Stream processing</li>
+<li>✅ Temporal data flow</li>
+<li>✅ Showing which elements pass/fail</li>
+</ul>
+<h4 id="inspiration">Inspiration</h4>
+<p>Based on reactive programming standards (RxJS, Reactor). See <a href="https://rxmarbles.com/">RxMarbles.com</a>.</p>
+<h4 id="filter-example">Filter Example</h4>
+<div class="code"><pre class="code literal-block">Input:    ──1──2──3──4──5──&gt;
+             │  │  │  │  │
+Predicate:   ✓  ✗  ✓  ✗  ✓   (n % 2 === 1)
+             │     │     │
+Output:   ──1────3────5──&gt;
+</pre></div>
+
+<h4 id="map-example">Map Example</h4>
+<div class="code"><pre class="code literal-block">Input:    ──1────2────3──&gt;
+             │    │    │
+Transform:   ×2   ×2   ×2
+             │    │    │
+             ▼    ▼    ▼
+Output:   ──2────4────6──&gt;
+</pre></div>
+
+<h4 id="filter-sort-example">Filter + Sort Example</h4>
+<div class="code"><pre class="code literal-block">Input:       ──C(I)──A(A)──B(A)──D(I)──&gt;
+                │      │      │      │
+Filter:         ✗      ✓      ✓      ✗    (status === "active")
+                       │      │
+Sort by name:          │      │
+                       ▼      ▼
+Output:      ─────────A─────B────&gt;
+</pre></div>
+
+<p><strong>Legend:</strong>
+- <code>──&gt;</code> = Timeline/data flow
+- <code>✓</code> = Passes filter/condition
+- <code>✗</code> = Fails filter/discarded
+- <code>(A)</code> = Attribute annotation (e.g., status: active)</p>
+<hr>
+<h3 id="beforeafter-comparison-tables">Before/After Comparison Tables</h3>
+<h4 id="when-to-use_3">When to Use</h4>
+<ul>
+<li>✅ Field transformations</li>
+<li>✅ Normalization operations</li>
+<li>✅ Redaction/masking</li>
+<li>✅ Data enrichment</li>
+</ul>
+<h4 id="template">Template</h4>
+<div class="code"><pre class="code literal-block"><span class="n">Input</span><span class="w"> </span><span class="n">Record</span><span class="o">:</span>
+<span class="err">┌────────────┬─────────────────┬──────────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">Field</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="n">Value</span><span class="w">           </span><span class="err">│</span><span class="w"> </span><span class="n">Type</span><span class="w">         </span><span class="err">│</span>
+<span class="err">├────────────┼─────────────────┼──────────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="n">firstName</span><span class="w">  </span><span class="err">│</span><span class="w"> </span><span class="s">"Jane"</span><span class="w">          </span><span class="err">│</span><span class="w"> </span><span class="n">string</span><span class="w">       </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">lastName</span><span class="w">   </span><span class="err">│</span><span class="w"> </span><span class="s">"Doe"</span><span class="w">           </span><span class="err">│</span><span class="w"> </span><span class="n">string</span><span class="w">       </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">email</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="s">"jane@ex.com"</span><span class="w">   </span><span class="err">│</span><span class="w"> </span><span class="n">string</span><span class="w">       </span><span class="err">│</span>
+<span class="err">└────────────┴─────────────────┴──────────────┘</span>
+<span class="w">                      </span><span class="err">│</span>
+<span class="w">                      </span><span class="err">▼</span><span class="w"> </span><span class="n">Transformation</span><span class="w"> </span><span class="n">Rules</span><span class="w"> </span><span class="n">Applied</span>
+<span class="w">                      </span><span class="err">│</span>
+<span class="n">Output</span><span class="w"> </span><span class="n">Record</span><span class="o">:</span>
+<span class="err">┌────────────┬─────────────────┬──────────────────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">Field</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="n">Value</span><span class="w">           </span><span class="err">│</span><span class="w"> </span><span class="n">Derived</span><span class="w"> </span><span class="n">From</span><span class="w">         </span><span class="err">│</span>
+<span class="err">├────────────┼─────────────────┼──────────────────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="n">firstName</span><span class="w">  </span><span class="err">│</span><span class="w"> </span><span class="s">"Jane"</span><span class="w">          </span><span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="w">           </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">lastName</span><span class="w">   </span><span class="err">│</span><span class="w"> </span><span class="s">"Doe"</span><span class="w">           </span><span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="w">           </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">email</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="s">"jane@ex.com"</span><span class="w">   </span><span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="w">           </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">fullName</span><span class="w">   </span><span class="err">│</span><span class="w"> </span><span class="s">"Jane Doe"</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="n">firstName</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lastName</span><span class="w"> </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">domain</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="s">"ex.com"</span><span class="w">        </span><span class="err">│</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="s">"@"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="w">  </span><span class="err">│</span>
+<span class="err">└────────────┴─────────────────┴──────────────────────┘</span>
+</pre></div>
+
+<hr>
+<h3 id="best-practices">Best Practices</h3>
+<h4 id="1-progressive-disclosure">1. Progressive Disclosure</h4>
+<p>Start simple, add complexity gradually:</p>
+<p><strong>Level 1 - Overview:</strong></p>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="o">[</span><span class="n">Input</span><span class="o">]</span><span class="w"> </span><span class="c1">--&gt; B[Process] --&gt; C[Output]</span>
+</pre></div>
+
+<p><strong>Level 2 - Detail:</strong></p>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="o">[</span><span class="n">Input: Array</span><span class="o">]</span><span class="w"> </span><span class="c1">--&gt; B{For each record}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="c1">--&gt; C[Validate]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="c1">--&gt;|Valid| D[Keep]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="c1">--&gt;|Invalid| E[Discard]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="c1">--&gt; F[Output: Filtered Array]</span>
+</pre></div>
+
+<h4 id="2-annotate-with-real-data">2. Annotate with Real Data</h4>
+<p>Always use concrete examples from operation JSDoc:</p>
+<p>❌ <strong>Bad:</strong></p>
+<div class="code"><pre class="code literal-block"><span class="nl">Input</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">items</span><span class="p">]</span>
+<span class="nl">Output</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">filtered</span><span class="w"> </span><span class="n">items</span><span class="p">]</span>
+</pre></div>
+
+<p>✅ <strong>Good:</strong></p>
+<div class="code"><pre class="code literal-block">Input:  [1, 2, 3, 4, 5]
+Filter: n % 2 === 1 (keep odd)
+Output: [1, 3, 5]
+</pre></div>
+
+<h4 id="3-show-edge-cases-visually">3. Show Edge Cases Visually</h4>
+<div class="code"><pre class="code literal-block">Normal Case:
+Input:  ──1──2──3──&gt;
+Output: ──1──2──3──&gt;
+
+Edge Case (Empty):
+Input:  ──&gt;
+Output: ──&gt;  (empty, no error)
+
+Edge Case (All Filtered):
+Input:  ──2──4──6──&gt;  (all even)
+Filter: (n % 2 === 1)
+Output: ──&gt;  (empty)
+</pre></div>
+
+<h4 id="4-use-consistent-symbols">4. Use Consistent Symbols</h4>
+<p>Establish a visual vocabulary:</p>
+<table>
+<thead><tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>─&gt;</code></td>
+<td>Data flow direction</td>
+</tr>
+<tr>
+<td><code>✓</code></td>
+<td>Passes check/included</td>
+</tr>
+<tr>
+<td><code>✗</code></td>
+<td>Fails check/excluded</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Conditional/decision point</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Modified/transformed</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Added/enriched</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>Redacted/masked</td>
+</tr>
+<tr>
+<td><code>⚠</code></td>
+<td>Warning/edge case</td>
+</tr>
+</tbody>
+</table>
+<h4 id="5-color-coding-mermaid">5. Color Coding (Mermaid)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">graph</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="o">[</span><span class="n">Input</span><span class="o">]</span><span class="w"> </span><span class="c1">--&gt; B[Process]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="c1">--&gt; C[Success]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="c1">--&gt; D[Error]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#e7f9e7</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="nl">fill</span><span class="p">:</span><span class="n">#ffe1e1</span>
+</pre></div>
+
+<p>Standard palette:
+- <strong>Blue (<code>#e1f5ff</code>)</strong>: Input/source
+- <strong>Green (<code>#e7f9e7</code>)</strong>: Success/output
+- <strong>Red (<code>#ffe1e1</code>)</strong>: Error/discarded
+- <strong>Yellow (<code>#fff4e1</code>)</strong>: Warning/intermediate</p>
+<hr>
+<h3 id="diagram-placement">Diagram Placement</h3>
+<h4 id="in-operation-documentation">In Operation Documentation</h4>
+<ol>
+<li>
+<strong>After Description section</strong>: High-level Mermaid flowchart</li>
+<li>
+<strong>In Examples section</strong>: Detailed ASCII diagrams for each example</li>
+<li>
+<strong>Before Edge Cases</strong>: Visual representation of edge case behavior</li>
+</ol>
+<h4 id="example-structure">Example Structure</h4>
+<div class="code"><pre class="code literal-block"><span class="gu">## Description</span>
+
+[Text description]
+
+<span class="gu">## Operation Flow</span>
+
+```mermaid
+[High-level flowchart]
+</pre></div>
+
+<h3 id="examples">Examples</h3>
+<h4 id="example-1">Example 1</h4>
+<div class="code"><pre class="code literal-block"><span class="p">[</span><span class="nx">Code</span><span class="w"> </span><span class="nx">example</span><span class="p">]</span>
+</pre></div>
+
+<p><strong>Visualization:</strong></p>
+<div class="code"><pre class="code literal-block">[ASCII diagram showing transformation]
+</pre></div>
+
+<div class="code"><pre class="code literal-block">---
+
+<span class="gu">##</span> Tools &amp; Resources
+
+<span class="gu">##</span># Diagram Creation
+
+<span class="k">-</span> **Mermaid Live Editor**: https://mermaid.live/ - Test diagrams before committing
+<span class="k">-</span> **Unicode Table**: https://unicode-table.com/en/blocks/box-drawing/ - Box drawing characters
+<span class="k">-</span> **RxMarbles**: https://rxmarbles.com/ - Marble diagram examples
+
+<span class="gu">##</span># Learning Resources
+
+<span class="k">-</span> **MIT 6.005**: Map/Filter/Reduce teaching materials
+<span class="k">-</span> **Reactor Documentation**: Marble diagram guide
+<span class="k">-</span> **PlantUML Examples**: Activity diagrams for data flow
+
+<span class="gu">##</span># ASCII Art Tips
+</pre></div>
+
+<h2 id="generate-box-with-content">Generate box with content</h2>
+<p>┌─────────────────┐
+│ Content here    │
+└─────────────────┘</p>
+<h2 id="arrow-styles">Arrow styles</h2>
+<p>─&gt;  →  ▶  ▸  ➜  ⟶
+&lt;─  ←  ◀  ▸  ➜  ⟵</p>
+<h2 id="decision-diamonds">Decision diamonds</h2>
+<div class="code"><pre class="code literal-block">┌─┐
+</pre></div>
+
+<p>╱   ╲
+  ╱     ╲
+ ╱   ?   ╲
+╱         ╲
+╲         ╱
+ ╲       ╱
+  ╲     ╱
+   ╲   ╱
+    ╰─╯
+```</p>
+<hr>
+<h3 id="anti-patterns">Anti-Patterns</h3>
+<h4 id="avoid">❌ Avoid</h4>
+<ol>
+<li><strong>Overly complex diagrams</strong></li>
+<li>
+<p>If it needs more than 15 nodes, break into multiple diagrams</p>
+</li>
+<li>
+<p><strong>Ambiguous notation</strong></p>
+</li>
+<li>
+<p>Always include a legend if using custom symbols</p>
+</li>
+<li>
+<p><strong>Inconsistent styles</strong></p>
+</li>
+<li>
+<p>Use same diagram type for similar operations</p>
+</li>
+<li>
+<p><strong>Missing data samples</strong></p>
+</li>
+<li>
+<p>Never show abstract <code>[items]</code> - always use concrete data</p>
+</li>
+<li>
+<p><strong>No progression</strong></p>
+</li>
+<li>Don't jump straight to complex diagram without simple version first</li>
+</ol>
+<h4 id="do">✅ Do</h4>
+<ol>
+<li>
+<strong>Keep diagrams focused</strong> - One concept per diagram</li>
+<li>
+<strong>Use real data</strong> - From JSDoc examples</li>
+<li>
+<strong>Add legends</strong> - Explain symbols</li>
+<li>
+<strong>Test rendering</strong> - Verify in GitHub markdown preview</li>
+<li>
+<strong>Maintain consistency</strong> - Same style across all operations</li>
+</ol>
+<hr>
+<h3 id="checklist">Checklist</h3>
+<p>Before committing visual documentation:</p>
+<ul>
+<li>[ ] Diagram type appropriate for operation</li>
+<li>[ ] Uses concrete data from JSDoc examples</li>
+<li>[ ] Renders correctly in GitHub markdown preview</li>
+<li>[ ] Includes legend if using custom symbols</li>
+<li>[ ] Color coding follows standard palette (if Mermaid)</li>
+<li>[ ] ASCII art uses Unicode box drawing characters</li>
+<li>[ ] Progressive disclosure (simple → complex)</li>
+<li>[ ] Edge cases visualized</li>
+<li>[ ] Consistent with other operation diagrams</li>
+<li>[ ] Accessible (can be understood without color)</li>
+</ul>
+<hr>
+<h3 id="examples-by-operation-category">Examples by Operation Category</h3>
+<h4 id="data-quality-operations">Data Quality Operations</h4>
+<p><strong>Validation</strong> - Mermaid flowchart with decision nodes
+<strong>Normalization</strong> - Before/after comparison table
+<strong>Deduplication</strong> - Hash table diagram with box flow</p>
+<h4 id="data-enrichment-operations">Data Enrichment Operations</h4>
+<p><strong>Transformation</strong> - Field derivation tree, before/after table
+<strong>Join/Merge</strong> - Venn diagram, relational graph</p>
+<h4 id="data-filtering-operations">Data Filtering Operations</h4>
+<p><strong>Filter/Sort</strong> - Marble timeline, predicate flowchart
+<strong>Aggregation</strong> - Grouping visualization with sample data</p>
+<h4 id="data-security-operations">Data Security Operations</h4>
+<p><strong>Redaction</strong> - Before/after masking comparison</p>
+<h4 id="data-delivery-operations">Data Delivery Operations</h4>
+<p><strong>Response Construction</strong> - Template mapping diagram
+<strong>Persistence</strong> - State transition diagram</p>
+<h4 id="observability-operations">Observability Operations</h4>
+<p><strong>Lineage</strong> - DAG (directed acyclic graph), provenance tree</p>
+<hr>
+<p><em>This guide follows industry standards from reactive programming (marble diagrams), MIT coursework (functional programming), and data engineering best practices (pipeline visualization).</em></p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../../assets/js/all-nocdn.js"></script>
+</body>
+</html>

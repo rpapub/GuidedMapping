@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>README | GuidedMapping Documentation</title>
+<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/styleguide/readme/">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="README">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/styleguide/readme/">
+<meta property="og:description" content="GuidedMapping Code Styleguide
+Version: 1.0
+Purpose: Establish consistent coding standards across the GuidedMapping repository
+Audience: All contributors and maintainers
+
+Overview
+This styleguide defin">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../../">Home</a></li>
+                        <li><a href="../../pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="../../operations/">Operations</a></li>
+                        <li><a href="../../visualizations/">Visualizations</a></li>
+                        <li><a href="../">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">README</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="guidedmapping-code-styleguide">GuidedMapping Code Styleguide</h2>
+<p><strong>Version:</strong> 1.0
+<strong>Purpose:</strong> Establish consistent coding standards across the GuidedMapping repository
+<strong>Audience:</strong> All contributors and maintainers</p>
+<hr>
+<h3 id="overview">Overview</h3>
+<p>This styleguide defines the coding standards, best practices, and conventions for the GuidedMapping project. Following these guidelines ensures:</p>
+<ul>
+<li>
+<strong>Consistency</strong>: Code looks and feels uniform across the entire codebase</li>
+<li>
+<strong>Quality</strong>: High standards for documentation, testing, and type safety</li>
+<li>
+<strong>Maintainability</strong>: Future developers can understand and modify code easily</li>
+<li>
+<strong>Collaboration</strong>: Clear expectations for code reviews and contributions</li>
+</ul>
+<hr>
+<h3 id="styleguide-sections">Styleguide Sections</h3>
+<h4 id="01-documentationmd"><a href="../01-documentation">01-documentation.md</a></h4>
+<p><strong>Documentation Standards</strong></p>
+<p>Comprehensive guide to writing high-quality JSDoc documentation for operations, functions, and modules.</p>
+<p><strong>Topics covered:</strong>
+- Required and optional JSDoc tags
+- Documentation structure and formatting
+- Writing guidelines (language, style, specificity)
+- Code examples (good vs bad)
+- Quality checklist
+- Anti-patterns to avoid
+- Automation tools (<code>deno task docs</code>)</p>
+<p><strong>When to read this:</strong>
+- Before documenting any operation function
+- During code review to assess documentation quality
+- When adding new operations to ensure consistency</p>
+<hr>
+<h4 id="02-visual-documentationmd"><a href="../02-visual-documentation">02-visual-documentation.md</a></h4>
+<p><strong>Visual Documentation Standards</strong></p>
+<p>Guidelines for creating educational diagrams and visualizations to enhance operation documentation.</p>
+<p><strong>Topics covered:</strong>
+- Diagram selection matrix (when to use which type)
+- Mermaid diagram syntax and examples
+- ASCII/Unicode box diagrams and templates
+- Marble diagrams for filter/map/reduce operations
+- Before/after comparison tables
+- Best practices and anti-patterns
+- Color coding standards
+- Tool recommendations</p>
+<p><strong>When to read this:</strong>
+- Before adding visual diagrams to operation documentation
+- When designing educational materials
+- To choose appropriate visualization for complex transformations
+- When reviewing documentation that includes diagrams</p>
+<hr>
+<h4 id="code-style-coming-soon">Code Style (Coming Soon)</h4>
+<p>Standards for TypeScript code formatting, naming conventions, and code organization.</p>
+<hr>
+<h4 id="testing-standards-coming-soon">Testing Standards (Coming Soon)</h4>
+<p>Guidelines for writing unit tests, integration tests, and test fixtures.</p>
+<hr>
+<h4 id="type-safety-coming-soon">Type Safety (Coming Soon)</h4>
+<p>Best practices for TypeScript type definitions, generics, and type inference.</p>
+<hr>
+<h3 id="how-to-use-this-styleguide">How to Use This Styleguide</h3>
+<h4 id="for-new-contributors">For New Contributors</h4>
+<ol>
+<li>Read the <a href="../01-documentation">Documentation Standards</a> before writing any code</li>
+<li>Review <a href="../02-visual-documentation">Visual Documentation Standards</a> when adding diagrams</li>
+<li>Use the quality checklists to self-review your work</li>
+<li>Reference examples when unsure about conventions</li>
+<li>Ask maintainers if guidelines are unclear</li>
+</ol>
+<h4 id="for-code-reviewers">For Code Reviewers</h4>
+<ol>
+<li>Check that code follows the relevant styleguide sections</li>
+<li>Use the anti-patterns list to identify issues</li>
+<li>Point to specific styleguide sections in review comments</li>
+<li>Suggest improvements aligned with styleguide principles</li>
+</ol>
+<h4 id="for-maintainers">For Maintainers</h4>
+<ol>
+<li>Keep styleguide up-to-date with evolving best practices</li>
+<li>Add new sections as the project grows</li>
+<li>Update examples when patterns change</li>
+<li>Ensure CI/CD checks enforce styleguide rules</li>
+</ol>
+<hr>
+<h3 id="enforcement">Enforcement</h3>
+<h4 id="automated-checks">Automated Checks</h4>
+<p>Some styleguide rules are enforced automatically:</p>
+<div class="code"><pre class="code literal-block"><span class="c1"># Check documentation completeness</span>
+deno<span class="w"> </span>task<span class="w"> </span>docs:check
+
+<span class="c1"># Format code</span>
+deno<span class="w"> </span>fmt
+
+<span class="c1"># Lint code</span>
+deno<span class="w"> </span>lint
+
+<span class="c1"># Run all tests</span>
+deno<span class="w"> </span>task<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+
+<h4 id="manual-review">Manual Review</h4>
+<p>Other guidelines require human judgment during code review:
+- Documentation quality and completeness
+- Example accuracy and clarity
+- Edge case coverage
+- Naming clarity</p>
+<hr>
+<h3 id="contributing-to-the-styleguide">Contributing to the Styleguide</h3>
+<p>The styleguide evolves with the project. To propose changes:</p>
+<ol>
+<li>Create an <a href="../../adr/">Architecture Decision Record (ADR)</a> for significant changes</li>
+<li>Open a pull request with the proposed update</li>
+<li>Discuss with maintainers in PR comments</li>
+<li>Update related documentation and examples</li>
+</ol>
+<hr>
+<h3 id="relationship-to-other-documentation">Relationship to Other Documentation</h3>
+<ul>
+<li>
+<strong><a href="../../README.md">README.md</a></strong>: Project overview and quick start</li>
+<li>
+<strong><a href="../../">docs/index.md</a></strong>: Generated operation documentation</li>
+<li>
+<strong><a href="../../adr/">docs/adr/</a></strong>: Architecture decision records</li>
+<li>
+<strong><a href="../../operations/">docs/operations/</a></strong>: Auto-generated from JSDoc</li>
+</ul>
+<p>The styleguide defines <strong>how to write</strong> documentation and code.
+The other docs show <strong>what has been written</strong>.</p>
+<hr>
+<h3 id="version-history">Version History</h3>
+<table>
+<thead><tr>
+<th>Version</th>
+<th>Date</th>
+<th>Changes</th>
+</tr></thead>
+<tbody><tr>
+<td>1.0</td>
+<td>2025-10-06</td>
+<td>Initial styleguide with documentation standards</td>
+</tr></tbody>
+</table>
+<hr>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://jsdoc.app/">JSDoc Official</a></li>
+<li><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></li>
+<li><a href="https://deno.land/manual/references/contributing/style_guide">Deno Style Guide</a></li>
+<li><a href="https://google.github.io/styleguide/jsguide.html">Google JavaScript Style Guide</a></li>
+</ul>
+<hr>
+<p><strong>Maintainer:</strong> Christian Prior-Mamulyan
+<strong>Last Updated:</strong> 2025-10-06</p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../../assets/js/all-nocdn.js"></script>
+</body>
+</html>

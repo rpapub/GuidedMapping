@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>04_transformation | GuidedMapping Documentation</title>
+<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/operations/04_transformation/">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="04_transformation">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/operations/04_transformation/">
+<meta property="og:description" content="04_transformation
+Category: Data Enrichment
+Description
+Derives new fields from existing data and adds processing metadata to enable data lineage tracking
+Purpose
+
+Compute derived/calculated fields fr">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../../">Home</a></li>
+                        <li><a href="../../pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="../">Operations</a></li>
+                        <li><a href="../../visualizations/">Visualizations</a></li>
+                        <li><a href="../../styleguide/">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">04_transformation</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="04_transformation">04_transformation</h2>
+<p><strong>Category:</strong> Data Enrichment</p>
+<h3 id="description">Description</h3>
+<p>Derives new fields from existing data and adds processing metadata to enable data lineage tracking</p>
+<h3 id="purpose">Purpose</h3>
+<ul>
+<li>Compute derived/calculated fields from multiple source fields (e.g., fullName from FirstName + LastName)</li>
+<li>Extract components from composite fields (e.g., domain from email address)</li>
+<li>Add processing lineage metadata for observability (processedAt timestamp, processSeed)</li>
+<li>Enrich records with contextual information without modifying original fields</li>
+</ul>
+<h3 id="input">Input</h3>
+<ul>
+<li>DataArray: Array of records with arbitrary schema (no validation required)</li>
+<li>RunContext: Execution context containing timestamp (ctx.now) and seed (ctx.seed)</li>
+</ul>
+<h3 id="output">Output</h3>
+<ul>
+<li>data: Input records enriched with derived fields and metadata</li>
+<li>report: Transformation summary including operation name, seed, counts, and list of derived fields</li>
+</ul>
+<h3 id="transformation-rules">Transformation Rules</h3>
+<ol>
+<li>If both FirstName and LastName fields exist → create fullName as "FirstName LastName"</li>
+<li>If only name field exists (no FirstName/LastName) → copy to fullName</li>
+<li>If email field exists and is string → extract domain (text after @)</li>
+<li>Always add processedAt field with ISO timestamp from ctx.now</li>
+<li>Always add processSeed field with seed from ctx.seed</li>
+<li>All transformations are non-destructive (original fields preserved)</li>
+</ol>
+<h3 id="operation-flow">Operation Flow</h3>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="s">"Input Record"</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">Has</span><span class="w"> </span><span class="n">FirstName</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;&amp;</span><span class="w"> </span><span class="n">LastName</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="s">"fullName =&lt;br/&gt;FirstName + ' ' + LastName"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">{</span><span class="n">Has</span><span class="w"> </span><span class="n">name</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">field</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="s">"fullName = name"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">Skip</span><span class="w"> </span><span class="n">fullName</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span><span class="p">{</span><span class="n">Has</span><span class="w"> </span><span class="n">email</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">field</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">H</span><span class="p">[</span><span class="s">"domain =&lt;br/&gt;email.split('@') second part"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="n">Skip</span><span class="w"> </span><span class="n">domain</span><span class="p">]</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">J</span><span class="p">[</span><span class="s">"Add processedAt =&lt;br/&gt;ctx.now"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">I</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">J</span>
+<span class="w">    </span><span class="n">J</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">K</span><span class="p">[</span><span class="s">"Add processSeed =&lt;br/&gt;ctx.seed"</span><span class="p">]</span>
+<span class="w">    </span><span class="n">K</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">L</span><span class="p">[</span><span class="s">"Enriched Record"</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<h4 id="field-derivation-tree">Field Derivation Tree</h4>
+<p>Shows how new fields are computed from existing fields:</p>
+<div class="code"><pre class="code literal-block"><span class="n">Original</span><span class="w"> </span><span class="n">Record</span><span class="w"> </span><span class="n">Fields</span>
+<span class="err">┌────────────┬─────────────┬──────────────────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">FirstName</span><span class="w">  </span><span class="err">│</span><span class="w"> </span><span class="n">LastName</span><span class="w">    </span><span class="err">│</span><span class="w"> </span><span class="n">email</span><span class="w">                </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="s">"Jane"</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="s">"Doe"</span><span class="w">       </span><span class="err">│</span><span class="w"> </span><span class="s">"jane.doe@acme.com"</span><span class="w">  </span><span class="err">│</span>
+<span class="err">└─────┬──────┴──────┬──────┴─────────┬────────────┘</span>
+<span class="w">      </span><span class="err">│</span><span class="w">             </span><span class="err">│</span><span class="w">                </span><span class="err">│</span>
+<span class="w">      </span><span class="err">▼</span><span class="w">             </span><span class="err">▼</span><span class="w">                </span><span class="err">▼</span>
+<span class="w">   </span><span class="err">┌──────────────────┐</span><span class="w">         </span><span class="err">┌──────────┐</span>
+<span class="w">   </span><span class="err">│</span><span class="w"> </span><span class="n">Concatenate</span><span class="w">      </span><span class="err">│</span><span class="w">         </span><span class="err">│</span><span class="w"> </span><span class="n">Split</span><span class="w">    </span><span class="err">│</span>
+<span class="w">   </span><span class="err">│</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="s">" "</span><span class="w">         </span><span class="err">│</span><span class="w">         </span><span class="err">│</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="s">"@"</span><span class="w">   </span><span class="err">│</span>
+<span class="w">   </span><span class="err">└────────┬─────────┘</span><span class="w">         </span><span class="err">└────┬─────┘</span>
+<span class="w">            </span><span class="err">│</span><span class="w">                        </span><span class="err">│</span>
+<span class="w">            </span><span class="err">▼</span><span class="w">                        </span><span class="err">▼</span>
+<span class="w">      </span><span class="err">┌──────────┐</span><span class="w">            </span><span class="err">┌──────────┐</span>
+<span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="n">fullName</span><span class="w"> </span><span class="err">│</span><span class="w">            </span><span class="err">│</span><span class="w">  </span><span class="n">domain</span><span class="w">  </span><span class="err">│</span>
+<span class="w">      </span><span class="err">│</span><span class="s">"Jane Doe"</span><span class="err">│</span><span class="w">            </span><span class="err">│</span><span class="s">"acme.com"</span><span class="err">│</span>
+<span class="w">      </span><span class="err">└──────────┘</span><span class="w">            </span><span class="err">└──────────┘</span>
+
+<span class="n">Context</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="p">(</span><span class="n">RunContext</span><span class="p">)</span>
+<span class="err">┌────────────────────┬─────────────────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">now</span><span class="w">            </span><span class="err">│</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">seed</span><span class="w">            </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="s">"2025-10-06T..."</span><span class="w">   </span><span class="err">│</span><span class="w"> </span><span class="s">"GuidedMapping-001"</span><span class="w"> </span><span class="err">│</span>
+<span class="err">└──────────┬─────────┴──────────┬──────────┘</span>
+<span class="w">           </span><span class="err">│</span><span class="w">                    </span><span class="err">│</span>
+<span class="w">           </span><span class="err">▼</span><span class="w">                    </span><span class="err">▼</span>
+<span class="w">     </span><span class="err">┌─────────────┐</span><span class="w">      </span><span class="err">┌──────────────┐</span>
+<span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="n">processedAt</span><span class="w"> </span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="n">processSeed</span><span class="w">  </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="n">timestamp</span><span class="p">)</span><span class="w"> </span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="n">tracking</span><span class="p">)</span><span class="w">   </span><span class="err">│</span>
+<span class="w">     </span><span class="err">└─────────────┘</span><span class="w">      </span><span class="err">└──────────────┘</span>
+
+<span class="n">All</span><span class="w"> </span><span class="n">fields</span><span class="w"> </span><span class="n">combined</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">Enriched</span><span class="w"> </span><span class="n">Record</span>
+</pre></div>
+
+<h4 id="beforeafter-comparison">Before/After Comparison</h4>
+<div class="code"><pre class="code literal-block"><span class="n">Input</span><span class="w"> </span><span class="n">Record</span><span class="o">:</span>
+<span class="err">┌──────────────┬─────────────────────┬─────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">Field</span><span class="w">        </span><span class="err">│</span><span class="w"> </span><span class="n">Value</span><span class="w">               </span><span class="err">│</span><span class="w"> </span><span class="n">Type</span><span class="w">    </span><span class="err">│</span>
+<span class="err">├──────────────┼─────────────────────┼─────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="n">FirstName</span><span class="w">    </span><span class="err">│</span><span class="w"> </span><span class="s">"Jane"</span><span class="w">              </span><span class="err">│</span><span class="w"> </span><span class="n">string</span><span class="w">  </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">LastName</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="s">"Doe"</span><span class="w">               </span><span class="err">│</span><span class="w"> </span><span class="n">string</span><span class="w">  </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">email</span><span class="w">        </span><span class="err">│</span><span class="w"> </span><span class="s">"jane.doe@acme.com"</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="n">string</span><span class="w">  </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="kt">id</span><span class="w">           </span><span class="err">│</span><span class="w"> </span><span class="s">"001"</span><span class="w">               </span><span class="err">│</span><span class="w"> </span><span class="n">string</span><span class="w">  </span><span class="err">│</span>
+<span class="err">└──────────────┴─────────────────────┴─────────┘</span>
+<span class="w">                       </span><span class="err">│</span>
+<span class="w">                       </span><span class="err">▼</span><span class="w"> </span><span class="n">Transformation</span><span class="w"> </span><span class="n">Applied</span>
+<span class="w">                       </span><span class="err">│</span>
+<span class="n">Output</span><span class="w"> </span><span class="n">Record</span><span class="w"> </span><span class="p">(</span><span class="n">Enriched</span><span class="p">)</span><span class="o">:</span>
+<span class="err">┌──────────────┬─────────────────────────┬──────────────────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">Field</span><span class="w">        </span><span class="err">│</span><span class="w"> </span><span class="n">Value</span><span class="w">                   </span><span class="err">│</span><span class="w"> </span><span class="n">Source</span><span class="o">/</span><span class="n">Derivation</span><span class="w">    </span><span class="err">│</span>
+<span class="err">├──────────────┼─────────────────────────┼──────────────────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="n">FirstName</span><span class="w">    </span><span class="err">│</span><span class="w"> </span><span class="s">"Jane"</span><span class="w">                  </span><span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="w">           </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">LastName</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="s">"Doe"</span><span class="w">                   </span><span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="w">           </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">email</span><span class="w">        </span><span class="err">│</span><span class="w"> </span><span class="s">"jane.doe@acme.com"</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="w">           </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="kt">id</span><span class="w">           </span><span class="err">│</span><span class="w"> </span><span class="s">"001"</span><span class="w">                   </span><span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="w">           </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">fullName</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="s">"Jane Doe"</span><span class="w">              </span><span class="err">│</span><span class="w"> </span><span class="n">FirstName</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LastName</span><span class="w"> </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">domain</span><span class="w">       </span><span class="err">│</span><span class="w"> </span><span class="s">"acme.com"</span><span class="w">              </span><span class="err">│</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="s">"@"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="w">  </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">processedAt</span><span class="w">  </span><span class="err">│</span><span class="w"> </span><span class="s">"2025-10-06T10:00:00Z"</span><span class="w">  </span><span class="err">│</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">now</span><span class="w">              </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">processSeed</span><span class="w">  </span><span class="err">│</span><span class="w"> </span><span class="s">"GuidedMapping-001"</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">seed</span><span class="w">             </span><span class="err">│</span>
+<span class="err">└──────────────┴─────────────────────────┴──────────────────────┘</span>
+
+<span class="nl">Summary</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="n">fields</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="n">derived</span><span class="w"> </span><span class="n">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="n">fields</span>
+</pre></div>
+
+<h3 id="example">Example</h3>
+<div class="code"><pre class="code literal-block"><span class="nx">Input</span><span class="w"> </span><span class="nx">record</span><span class="o">:</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"FirstName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Jane"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"LastName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"jane.doe@acme.com"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"001"</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="nx">Output</span><span class="w"> </span><span class="nx">record</span><span class="o">:</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"FirstName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Jane"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"LastName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="s2">"jane.doe@acme.com"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"001"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"fullName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Jane Doe"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"domain"</span><span class="o">:</span><span class="w"> </span><span class="s2">"acme.com"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"processedAt"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2025-10-05T21:54:09.203Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"processSeed"</span><span class="o">:</span><span class="w"> </span><span class="s2">"GuidedMapping-default"</span>
+<span class="w">  </span><span class="p">}</span>
+</pre></div>
+
+<h3 id="edge-cases">Edge Cases</h3>
+<ul>
+<li>Missing FirstName or LastName: fullName field not created</li>
+<li>Missing both FirstName/LastName but has name field: fullName = name</li>
+<li>Email without @ character: domain field not created</li>
+<li>Nested email (e.g., from.address): not processed (only top-level email field)</li>
+<li>Email as non-string type: domain field not created</li>
+<li>Empty/null email: domain field not created</li>
+</ul>
+<hr>
+<p><em>Generated from: <code>src/ops/04_transformation.ts</code></em></p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../../assets/js/all-nocdn.js"></script>
+</body>
+</html>

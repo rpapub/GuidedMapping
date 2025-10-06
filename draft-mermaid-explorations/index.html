@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>DRAFT-mermaid-explorations | GuidedMapping Documentation</title>
+<link href="../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/draft-mermaid-explorations/">
+<!--[if lt IE 9]><script src="../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="../assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="DRAFT-mermaid-explorations">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/draft-mermaid-explorations/">
+<meta property="og:description" content="Mermaid Diagram Explorations (DRAFT - Uncommitted)
+Experimental visualizations for the 11 GuidedMapping operations using various Mermaid diagram types.
+Purpose: Explore different visualization approac">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="../" title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href="../">Home</a></li>
+                        <li><a href="../pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="../operations/">Operations</a></li>
+                        <li><a href="../visualizations/">Visualizations</a></li>
+                        <li><a href="../styleguide/">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">DRAFT-mermaid-explorations</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="mermaid-diagram-explorations-draft-uncommitted">Mermaid Diagram Explorations (DRAFT - Uncommitted)</h2>
+<p>Experimental visualizations for the 11 GuidedMapping operations using various Mermaid diagram types.</p>
+<p><strong>Purpose:</strong> Explore different visualization approaches to find the most effective diagram type for each operation.</p>
+<hr>
+<h3 id="01_validation-data-quality">01_validation (Data Quality)</h3>
+<p><strong>Description:</strong> Validates input records against a JSON Schema and reports validation errors</p>
+<h4 id="approach-1-state-diagram-state-transitions">Approach 1: State Diagram (State Transitions)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">stateDiagram</span><span class="o">-</span><span class="n">v2</span>
+<span class="w">    </span><span class="p">[</span><span class="o">*</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Unvalidated</span>
+<span class="w">    </span><span class="n">Unvalidated</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">SchemaCheck</span><span class="o">:</span><span class="w"> </span><span class="kr">Validate</span><span class="w"> </span><span class="n">against</span><span class="w"> </span><span class="n">schema</span>
+<span class="w">    </span><span class="n">SchemaCheck</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Valid</span><span class="o">:</span><span class="w"> </span><span class="kr">All</span><span class="w"> </span><span class="n">fields</span><span class="w"> </span><span class="n">conform</span>
+<span class="w">    </span><span class="n">SchemaCheck</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Invalid</span><span class="o">:</span><span class="w"> </span><span class="n">Schema</span><span class="w"> </span><span class="n">violations</span><span class="w"> </span><span class="n">found</span>
+<span class="w">    </span><span class="n">Valid</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">*</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="n">Pass</span><span class="w"> </span><span class="n">through</span><span class="w"> </span><span class="kt">data</span>
+<span class="w">    </span><span class="n">Invalid</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">*</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="n">Pass</span><span class="w"> </span><span class="n">through</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">errors</span>
+
+<span class="w">    </span><span class="n">note</span><span class="w"> </span><span class="kr">right</span><span class="w"> </span><span class="kr">of</span><span class="w"> </span><span class="n">Valid</span>
+<span class="w">        </span><span class="n">validCount</span><span class="o">++</span>
+<span class="w">        </span><span class="n">errors</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="kd">end </span><span class="n">note</span>
+
+<span class="w">    </span><span class="n">note</span><span class="w"> </span><span class="kr">right</span><span class="w"> </span><span class="kr">of</span><span class="w"> </span><span class="n">Invalid</span>
+<span class="w">        </span><span class="n">errorCount</span><span class="o">++</span>
+<span class="w">        </span><span class="n">errors</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="n">field</span><span class="w"> </span><span class="n">errors</span><span class="p">...]</span>
+<span class="w">    </span><span class="kd">end </span><span class="n">note</span>
+</pre></div>
+
+<h4 id="approach-2-flowchart-decision-tree">Approach 2: Flowchart (Decision Tree)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Input</span><span class="w"> </span><span class="n">Records</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">Schema</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Provided</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Skip</span><span class="w"> </span><span class="n">Validation</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Mark</span><span class="w"> </span><span class="n">All</span><span class="w"> </span><span class="n">Valid</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">Load</span><span class="w"> </span><span class="n">JSON</span><span class="w"> </span><span class="n">Schema</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">For</span><span class="w"> </span><span class="n">Each</span><span class="w"> </span><span class="n">Record</span><span class="p">]</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">{</span><span class="n">Conforms</span><span class="w"> </span><span class="n">to</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Schema</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="n">validCount</span><span class="o">++</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">H</span><span class="p">[</span><span class="n">errorCount</span><span class="o">++&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Collect</span><span class="w"> </span><span class="n">Errors</span><span class="p">]</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span><span class="p">{</span><span class="n">More</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Records</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span>
+<span class="w">    </span><span class="n">I</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">E</span>
+<span class="w">    </span><span class="n">I</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">J</span><span class="p">[</span><span class="n">Return</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="o">+&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Validation</span><span class="w"> </span><span class="n">Report</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">J</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">J</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">ffe1e1</span>
+</pre></div>
+
+<h4 id="approach-3-pie-chart-validation-metrics">Approach 3: Pie Chart (Validation Metrics)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base'}}%%</span>
+<span class="nb">pie</span><span class="w"> </span><span class="nb">title</span><span class="w"> </span><span class="n">Validation</span><span class="w"> </span><span class="n">Results</span><span class="w"> </span><span class="p">(</span><span class="n">Example</span><span class="p">)</span>
+<span class="w">    </span><span class="s">"Valid Records"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">850</span>
+<span class="w">    </span><span class="s">"Invalid Records"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">150</span>
+</pre></div>
+
+<hr>
+<h3 id="02_normalization-data-quality">02_normalization (Data Quality)</h3>
+<p><strong>Description:</strong> Standardizes field names and formats to ensure consistent data representation</p>
+<h4 id="approach-1-sankey-diagram-field-mapping-flow">Approach 1: Sankey Diagram (Field Mapping Flow)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base', 'themeVariables': {'fontSize':'14px'}}}%%</span>
+<span class="n">sankey</span><span class="o">-</span><span class="nb">beta</span>
+
+<span class="n">Raw</span><span class="w"> </span><span class="s">Fields,email</span><span class="w"> </span><span class="s">(trim),100</span>
+<span class="n">Raw</span><span class="w"> </span><span class="s">Fields,Email</span><span class="w"> </span><span class="s">(lowercase),100</span>
+<span class="n">Raw</span><span class="w"> </span><span class="s">Fields,FirstName</span><span class="w"> </span><span class="s">(standardize),100</span>
+<span class="n">email</span><span class="w"> </span><span class="p">(</span><span class="n">trim</span><span class="p">),</span><span class="n">Normalized</span><span class="w"> </span><span class="n">email</span><span class="p">,</span><span class="mi">100</span>
+<span class="n">Email</span><span class="w"> </span><span class="p">(</span><span class="n">lowercase</span><span class="p">),</span><span class="n">Normalized</span><span class="w"> </span><span class="n">email</span><span class="p">,</span><span class="mi">100</span>
+<span class="n">FirstName</span><span class="w"> </span><span class="p">(</span><span class="n">standardize</span><span class="p">),</span><span class="n">Normalized</span><span class="w"> </span><span class="n">firstName</span><span class="p">,</span><span class="mi">100</span>
+<span class="n">Normalized</span><span class="w"> </span><span class="s">email,Clean</span><span class="w"> </span><span class="s">Dataset,100</span>
+<span class="n">Normalized</span><span class="w"> </span><span class="s">firstName,Clean</span><span class="w"> </span><span class="s">Dataset,100</span>
+</pre></div>
+
+<h4 id="approach-2-block-diagram-transformation-pipeline">Approach 2: Block Diagram (Transformation Pipeline)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">block</span><span class="o">-</span><span class="n">beta</span>
+<span class="w">    </span><span class="n">columns</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">    </span><span class="n">Input</span><span class="p">[</span><span class="s">"Raw Input&lt;br/&gt;Mixed Format"</span><span class="p">]</span><span class="o">:</span><span class="mi">3</span>
+<span class="w">    </span><span class="n">space</span>
+<span class="w">    </span><span class="n">block</span><span class="o">:</span><span class="n">group1</span><span class="o">:</span><span class="mi">2</span>
+<span class="w">        </span><span class="n">columns</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">        </span><span class="kr">Trim</span><span class="p">[</span><span class="s">"Trim&lt;br/&gt;Whitespace"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">Lower</span><span class="p">[</span><span class="s">"Lowercase&lt;br/&gt;Fields"</span><span class="p">]</span>
+<span class="w">    </span><span class="kd">end</span>
+<span class="w">    </span><span class="n">space</span>
+<span class="w">    </span><span class="n">block</span><span class="o">:</span><span class="n">group2</span><span class="o">:</span><span class="mi">2</span>
+<span class="w">        </span><span class="n">columns</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">        </span><span class="n">Standard</span><span class="p">[</span><span class="s">"Standardize&lt;br/&gt;Names"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">Format</span><span class="p">[</span><span class="s">"Format&lt;br/&gt;Values"</span><span class="p">]</span>
+<span class="w">    </span><span class="kd">end</span>
+<span class="w">    </span><span class="n">space</span>
+<span class="w">    </span><span class="kr">Output</span><span class="p">[</span><span class="s">"Normalized Output&lt;br/&gt;Consistent Format"</span><span class="p">]</span><span class="o">:</span><span class="mi">3</span>
+
+<span class="w">    </span><span class="n">Input</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">group1</span>
+<span class="w">    </span><span class="n">group1</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">group2</span>
+<span class="w">    </span><span class="n">group2</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="kr">Output</span>
+</pre></div>
+
+<h4 id="approach-3-flowchart-normalization-rules">Approach 3: Flowchart (Normalization Rules)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Raw</span><span class="w"> </span><span class="n">Field</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">Field</span><span class="w"> </span><span class="n">Type</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Email</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Trim</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Lowercase</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Name</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">Standardize</span><span class="w"> </span><span class="n">Casing</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Phone</span><span class="o">|</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Format</span><span class="w"> </span><span class="n">Pattern</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Other</span><span class="o">|</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">Pass</span><span class="w"> </span><span class="n">Through</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="n">Normalized</span><span class="w"> </span><span class="n">Field</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<hr>
+<h3 id="03_deduplication-data-quality">03_deduplication (Data Quality)</h3>
+<p><strong>Description:</strong> Removes duplicate records based on configurable key fields</p>
+<h4 id="approach-1-sankey-diagram-volume-reduction">Approach 1: Sankey Diagram (Volume Reduction)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base'}}%%</span>
+<span class="n">sankey</span><span class="o">-</span><span class="nb">beta</span>
+
+<span class="n">Input</span><span class="w"> </span><span class="s">Records,Hash</span><span class="w"> </span><span class="s">Unique,850</span>
+<span class="n">Input</span><span class="w"> </span><span class="s">Records,Hash</span><span class="w"> </span><span class="s">Duplicate,150</span>
+<span class="n">Hash</span><span class="w"> </span><span class="s">Unique,Output</span><span class="w"> </span><span class="s">Kept,850</span>
+<span class="n">Hash</span><span class="w"> </span><span class="s">Duplicate,Output</span><span class="w"> </span><span class="s">Discarded,150</span>
+</pre></div>
+
+<h4 id="approach-2-pie-chart-duplicate-distribution">Approach 2: Pie Chart (Duplicate Distribution)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base'}}%%</span>
+<span class="nb">pie</span><span class="w"> </span><span class="nb">title</span><span class="w"> </span><span class="n">Deduplication</span><span class="w"> </span><span class="n">Results</span>
+<span class="w">    </span><span class="s">"Unique Records (Kept)"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">850</span>
+<span class="w">    </span><span class="s">"Duplicate Records (Removed)"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">150</span>
+</pre></div>
+
+<h4 id="approach-3-flowchart-hash-based-decision">Approach 3: Flowchart (Hash-Based Decision)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Input</span><span class="o">:</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="kd">records</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">Initialize</span><span class="w"> </span><span class="nf">Hash</span><span class="w"> </span><span class="nf">Set</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">{</span><span class="n">For</span><span class="w"> </span><span class="n">Each</span><span class="w"> </span><span class="kd">Record}</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">Generate</span><span class="w"> </span><span class="nf">Hash</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="n">Fields</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">{</span><span class="nf">Hash</span><span class="w"> </span><span class="n">Already</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="kr">in</span><span class="w"> </span><span class="nf">Set</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">Add</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="nf">Set</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="kr">Keep</span><span class="w"> </span><span class="kd">Record]</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="kr">Skip</span><span class="w"> </span><span class="kd">Record&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Duplicate</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">H</span><span class="p">{</span><span class="n">More</span><span class="w"> </span><span class="kd">Records</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">H</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">C</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="kr">Output</span><span class="o">:</span><span class="w"> </span><span class="mi">850</span><span class="w"> </span><span class="kd">records</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="mi">150</span><span class="w"> </span><span class="n">duplicates</span><span class="w"> </span><span class="n">removed</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">ffe1e1</span>
+</pre></div>
+
+<hr>
+<h3 id="04_transformation-data-enrichment">04_transformation (Data Enrichment)</h3>
+<p><strong>Description:</strong> Derives new fields from existing data and adds processing metadata</p>
+<h4 id="approach-1-mindmap-field-derivation-hierarchy">Approach 1: Mindmap (Field Derivation Hierarchy)</h4>
+<div class="code"><pre class="code literal-block">mindmap
+  root((Input Record))
+    Original Fields
+      FirstName
+      LastName
+      email
+      id
+    Derived Fields
+      fullName
+        FirstName + LastName
+      domain
+        email split
+      Metadata
+        processedAt
+          ctx.now
+        processSeed
+          ctx.seed
+</pre></div>
+
+<h4 id="approach-2-block-diagram-data-flow">Approach 2: Block Diagram (Data Flow)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">block</span><span class="o">-</span><span class="n">beta</span>
+<span class="w">    </span><span class="n">columns</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">    </span><span class="n">Input</span><span class="p">[</span><span class="s">"Input Record&lt;br/&gt;4 fields"</span><span class="p">]</span><span class="o">:</span><span class="mi">2</span>
+<span class="w">    </span><span class="n">space</span><span class="o">:</span><span class="mi">2</span>
+<span class="w">    </span><span class="kr">Output</span><span class="p">[</span><span class="s">"Enriched Record&lt;br/&gt;8 fields"</span><span class="p">]</span><span class="o">:</span><span class="mi">1</span>
+
+<span class="w">    </span><span class="n">space</span><span class="o">:</span><span class="mi">5</span>
+
+<span class="w">    </span><span class="n">block</span><span class="o">:</span><span class="n">orig</span><span class="o">:</span><span class="mi">2</span>
+<span class="w">        </span><span class="n">columns</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="n">F1</span><span class="p">[</span><span class="s">"FirstName"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">F2</span><span class="p">[</span><span class="s">"LastName"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">F3</span><span class="p">[</span><span class="s">"email"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">F4</span><span class="p">[</span><span class="s">"id"</span><span class="p">]</span>
+<span class="w">    </span><span class="kd">end</span>
+
+<span class="w">    </span><span class="n">Arrow1</span><span class="p">[</span><span class="s">"→"</span><span class="p">]</span><span class="o">:</span><span class="mi">1</span>
+
+<span class="w">    </span><span class="n">block</span><span class="o">:</span><span class="n">derived</span><span class="o">:</span><span class="mi">2</span>
+<span class="w">        </span><span class="n">columns</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="n">D1</span><span class="p">[</span><span class="s">"+ fullName"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">D2</span><span class="p">[</span><span class="s">"+ domain"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">D3</span><span class="p">[</span><span class="s">"+ processedAt"</span><span class="p">]</span>
+<span class="w">        </span><span class="n">D4</span><span class="p">[</span><span class="s">"+ processSeed"</span><span class="p">]</span>
+<span class="w">    </span><span class="kd">end</span>
+
+<span class="w">    </span><span class="n">Input</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">orig</span>
+<span class="w">    </span><span class="n">orig</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Arrow1</span>
+<span class="w">    </span><span class="n">Arrow1</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">derived</span>
+<span class="w">    </span><span class="n">derived</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="kr">Output</span>
+</pre></div>
+
+<h4 id="approach-3-sankey-diagram-field-sources-derivations">Approach 3: Sankey Diagram (Field Sources → Derivations)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base'}}%%</span>
+<span class="n">sankey</span><span class="o">-</span><span class="nb">beta</span>
+
+<span class="n">FirstName</span><span class="p">,</span><span class="n">fullName</span><span class="p">,</span><span class="mi">1</span>
+<span class="n">LastName</span><span class="p">,</span><span class="n">fullName</span><span class="p">,</span><span class="mi">1</span>
+<span class="n">email</span><span class="p">,</span><span class="n">domain</span><span class="p">,</span><span class="mi">1</span>
+<span class="n">ctx</span><span class="p">.</span><span class="n">now</span><span class="p">,</span><span class="n">processedAt</span><span class="p">,</span><span class="mi">1</span>
+<span class="n">ctx</span><span class="p">.</span><span class="n">seed</span><span class="p">,</span><span class="n">processSeed</span><span class="p">,</span><span class="mi">1</span>
+<span class="n">fullName</span><span class="p">,</span><span class="n">Enriched</span><span class="w"> </span><span class="n">Record</span><span class="p">,</span><span class="mi">1</span>
+<span class="n">domain</span><span class="p">,</span><span class="n">Enriched</span><span class="w"> </span><span class="n">Record</span><span class="p">,</span><span class="mi">1</span>
+<span class="n">processedAt</span><span class="p">,</span><span class="n">Enriched</span><span class="w"> </span><span class="n">Record</span><span class="p">,</span><span class="mi">1</span>
+<span class="n">processSeed</span><span class="p">,</span><span class="n">Enriched</span><span class="w"> </span><span class="n">Record</span><span class="p">,</span><span class="mi">1</span>
+</pre></div>
+
+<hr>
+<h3 id="05_join_merge-data-integration">05_join_merge (Data Integration)</h3>
+<p><strong>Description:</strong> Combines records from two datasets using a left join strategy</p>
+<h4 id="approach-1-entity-relationship-diagram">Approach 1: Entity-Relationship Diagram</h4>
+<div class="code"><pre class="code literal-block">erDiagram
+    PRIMARY ||--o{ MERGED : "left join"
+    SECONDARY ||--o{ MERGED : "matches"
+
+    PRIMARY {
+        string id PK
+        string name
+        string status
+    }
+
+    SECONDARY {
+        string customerId FK
+        int orderCount
+        string lastOrder
+    }
+
+    MERGED {
+        string id PK
+        string name
+        string status
+        int orderCount
+        string lastOrder
+        boolean _joined
+    }
+</pre></div>
+
+<h4 id="approach-2-sankey-diagram-dataset-merge-flow">Approach 2: Sankey Diagram (Dataset Merge Flow)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base'}}%%</span>
+<span class="n">sankey</span><span class="o">-</span><span class="nb">beta</span>
+
+<span class="n">Primary</span><span class="w"> </span><span class="s">Dataset</span><span class="w"> </span><span class="s">(3),Matched</span><span class="w"> </span><span class="s">Records</span><span class="w"> </span><span class="s">(2),2</span>
+<span class="n">Primary</span><span class="w"> </span><span class="s">Dataset</span><span class="w"> </span><span class="s">(3),Unmatched</span><span class="w"> </span><span class="s">Records</span><span class="w"> </span><span class="s">(1),1</span>
+<span class="n">Secondary</span><span class="w"> </span><span class="s">Dataset</span><span class="w"> </span><span class="s">(2),Matched</span><span class="w"> </span><span class="s">Records</span><span class="w"> </span><span class="s">(2),2</span>
+<span class="n">Matched</span><span class="w"> </span><span class="s">Records</span><span class="w"> </span><span class="s">(2),Merged</span><span class="w"> </span><span class="s">Output</span><span class="w"> </span><span class="s">(3),2</span>
+<span class="n">Unmatched</span><span class="w"> </span><span class="s">Records</span><span class="w"> </span><span class="s">(1),Merged</span><span class="w"> </span><span class="s">Output</span><span class="w"> </span><span class="s">(3),1</span>
+</pre></div>
+
+<h4 id="approach-3-flowchart-left-join-logic">Approach 3: Flowchart (Left Join Logic)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Primary</span><span class="w"> </span><span class="nf">Dataset</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="mi">3</span><span class="w"> </span><span class="kd">records</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="kr">Build</span><span class="w"> </span><span class="n">Secondary</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="kr">Lookup</span><span class="w"> </span><span class="nf">Map</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="p">[</span><span class="n">Secondary</span><span class="w"> </span><span class="nf">Dataset</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="mi">2</span><span class="w"> </span><span class="kd">records</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">{</span><span class="n">For</span><span class="w"> </span><span class="n">Each</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Primary</span><span class="w"> </span><span class="kd">Record}</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Get</span><span class="w"> </span><span class="n">joinKey</span><span class="w"> </span><span class="n">Value</span><span class="p">]</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">{</span><span class="n">Key</span><span class="w"> </span><span class="nf">Exists</span><span class="w"> </span><span class="kr">in</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Secondary</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="nf">Merge</span><span class="w"> </span><span class="n">Fields</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">_joined</span><span class="o">:</span><span class="w"> </span><span class="kr">true</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">H</span><span class="p">[</span><span class="kr">Keep</span><span class="w"> </span><span class="n">Original</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">_joined</span><span class="o">:</span><span class="w"> </span><span class="kr">false</span><span class="p">]</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="n">Add</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="kr">Output</span><span class="p">]</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span>
+<span class="w">    </span><span class="n">I</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">J</span><span class="p">{</span><span class="n">More</span><span class="w"> </span><span class="n">Primary</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="kd">Records</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">J</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">D</span>
+<span class="w">    </span><span class="n">J</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">K</span><span class="p">[</span><span class="kr">Output</span><span class="o">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="kd">records</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="mi">2</span><span class="w"> </span><span class="nf">matched</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">unmatched</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">fff4e1</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<hr>
+<h3 id="06_filter_sort-data-filtering">06_filter_sort (Data Filtering)</h3>
+<p><strong>Description:</strong> Filters records based on custom criteria and sorts results</p>
+<h4 id="approach-1-sankey-diagram-filtering-funnel">Approach 1: Sankey Diagram (Filtering Funnel)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base'}}%%</span>
+<span class="n">sankey</span><span class="o">-</span><span class="nb">beta</span>
+
+<span class="n">Input</span><span class="w"> </span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span><span class="n">Filter</span><span class="w"> </span><span class="n">Passed</span><span class="w"> </span><span class="p">(</span><span class="mi">600</span><span class="p">),</span><span class="mi">600</span>
+<span class="n">Input</span><span class="w"> </span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span><span class="n">Filter</span><span class="w"> </span><span class="n">Failed</span><span class="w"> </span><span class="p">(</span><span class="mi">400</span><span class="p">),</span><span class="mi">400</span>
+<span class="n">Filter</span><span class="w"> </span><span class="s">Passed</span><span class="w"> </span><span class="s">(600),Sort</span><span class="w"> </span><span class="s">Applied,600</span>
+<span class="n">Sort</span><span class="w"> </span><span class="s">Applied,Output</span><span class="w"> </span><span class="s">(600),600</span>
+</pre></div>
+
+<h4 id="approach-2-flowchart-filter-sort-pipeline">Approach 2: Flowchart (Filter → Sort Pipeline)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Input</span><span class="o">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">filterFn</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Provided</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Apply</span><span class="w"> </span><span class="n">Filter</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Predicate</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">Skip</span><span class="w"> </span><span class="n">Filter</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="mi">600</span><span class="w"> </span><span class="n">records</span><span class="w"> </span><span class="n">pass</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">{</span><span class="n">sortKey</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Provided</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="n">Sort</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">Field</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Stable</span><span class="w"> </span><span class="n">Algorithm</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">H</span><span class="p">[</span><span class="n">Skip</span><span class="w"> </span><span class="n">Sort</span><span class="p">]</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="n">Output</span><span class="o">:</span><span class="w"> </span><span class="mi">600</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Sorted</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Filtered</span><span class="p">]</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<h4 id="approach-3-quadrant-chart-filter-criteria-visualization">Approach 3: Quadrant Chart (Filter Criteria Visualization)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">quadrantChart</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="n">Filter</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="nf">Sort</span><span class="w"> </span><span class="n">Decision</span><span class="w"> </span><span class="n">Matrix</span>
+<span class="w">    </span><span class="n">x</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">Low</span><span class="w"> </span><span class="kr">Priority</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">High</span><span class="w"> </span><span class="kr">Priority</span>
+<span class="w">    </span><span class="n">y</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">Inactive</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Active</span>
+<span class="w">    </span><span class="n">quadrant</span><span class="o">-</span><span class="mi">1</span><span class="w"> </span><span class="nf">Sort</span><span class="w"> </span><span class="kr">First</span><span class="w"> </span><span class="p">(</span><span class="n">High</span><span class="w"> </span><span class="kr">Priority</span><span class="w"> </span><span class="n">Active</span><span class="p">)</span>
+<span class="w">    </span><span class="n">quadrant</span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="n">Filter</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="nf">Sort</span><span class="w"> </span><span class="p">(</span><span class="n">High</span><span class="w"> </span><span class="kr">Priority</span><span class="w"> </span><span class="n">Inactive</span><span class="p">)</span>
+<span class="w">    </span><span class="n">quadrant</span><span class="o">-</span><span class="mi">3</span><span class="w"> </span><span class="kr">Skip</span><span class="w"> </span><span class="n">Both</span><span class="w"> </span><span class="p">(</span><span class="n">Low</span><span class="w"> </span><span class="kr">Priority</span><span class="w"> </span><span class="n">Inactive</span><span class="p">)</span>
+<span class="w">    </span><span class="n">quadrant</span><span class="o">-</span><span class="mi">4</span><span class="w"> </span><span class="n">Filter</span><span class="w"> </span><span class="kr">First</span><span class="w"> </span><span class="p">(</span><span class="n">Low</span><span class="w"> </span><span class="kr">Priority</span><span class="w"> </span><span class="n">Active</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">Record </span><span class="nf">Set</span><span class="w"> </span><span class="n">A</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">]</span>
+<span class="w">    </span><span class="kd">Record </span><span class="nf">Set</span><span class="w"> </span><span class="n">B</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.7</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">]</span>
+<span class="w">    </span><span class="kd">Record </span><span class="nf">Set</span><span class="w"> </span><span class="n">C</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.9</span><span class="p">]</span>
+<span class="w">    </span><span class="kd">Record </span><span class="nf">Set</span><span class="w"> </span><span class="n">D</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">]</span>
+</pre></div>
+
+<hr>
+<h3 id="07_aggregation_window-data-filtering">07_aggregation_window (Data Filtering)</h3>
+<p><strong>Description:</strong> Groups records by a field value and calculates aggregate metrics</p>
+<h4 id="approach-1-pie-chart-group-distribution">Approach 1: Pie Chart (Group Distribution)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base'}}%%</span>
+<span class="nb">pie</span><span class="w"> </span><span class="nb">title</span><span class="w"> </span><span class="n">Group</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="n">Distribution</span>
+<span class="w">    </span><span class="s">"Group A (active)"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">300</span>
+<span class="w">    </span><span class="s">"Group B (inactive)"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">150</span>
+<span class="w">    </span><span class="s">"Group C (pending)"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">    </span><span class="s">"Group D (other)"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">50</span>
+</pre></div>
+
+<h4 id="approach-2-block-diagram-grouping-logic">Approach 2: Block Diagram (Grouping Logic)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">block</span><span class="o">-</span><span class="n">beta</span>
+<span class="w">    </span><span class="n">columns</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">    </span><span class="n">Input</span><span class="p">[</span><span class="s">"Input: 600 records"</span><span class="p">]</span><span class="o">:</span><span class="mi">3</span>
+
+<span class="w">    </span><span class="n">space</span><span class="o">:</span><span class="mi">3</span>
+
+<span class="w">    </span><span class="n">GroupA</span><span class="p">[</span><span class="s">"Group A&lt;br/&gt;status: active&lt;br/&gt;count: 300"</span><span class="p">]</span><span class="o">:</span><span class="mi">1</span>
+<span class="w">    </span><span class="n">GroupB</span><span class="p">[</span><span class="s">"Group B&lt;br/&gt;status: inactive&lt;br/&gt;count: 150"</span><span class="p">]</span><span class="o">:</span><span class="mi">1</span>
+<span class="w">    </span><span class="n">GroupC</span><span class="p">[</span><span class="s">"Group C&lt;br/&gt;status: pending&lt;br/&gt;count: 100"</span><span class="p">]</span><span class="o">:</span><span class="mi">1</span>
+
+<span class="w">    </span><span class="n">space</span><span class="o">:</span><span class="mi">3</span>
+
+<span class="w">    </span><span class="kr">Output</span><span class="p">[</span><span class="s">"Output: 4 groups&lt;br/&gt;with metrics"</span><span class="p">]</span><span class="o">:</span><span class="mi">3</span>
+
+<span class="w">    </span><span class="n">Input</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">GroupA</span>
+<span class="w">    </span><span class="n">Input</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">GroupB</span>
+<span class="w">    </span><span class="n">Input</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">GroupC</span>
+<span class="w">    </span><span class="n">GroupA</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="kr">Output</span>
+<span class="w">    </span><span class="n">GroupB</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="kr">Output</span>
+<span class="w">    </span><span class="n">GroupC</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="kr">Output</span>
+</pre></div>
+
+<h4 id="approach-3-flowchart-aggregation-process">Approach 3: Flowchart (Aggregation Process)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Input</span><span class="w"> </span><span class="n">Records</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">groupBy</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Field</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Provided</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Extract</span><span class="w"> </span><span class="n">Group</span><span class="w"> </span><span class="n">Key</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">from</span><span class="w"> </span><span class="n">Each</span><span class="w"> </span><span class="n">Record</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="w"> </span><span class="n">groupBy</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">Single</span><span class="w"> </span><span class="n">Group</span><span class="o">:</span><span class="w"> </span><span class="n">_all</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Build</span><span class="w"> </span><span class="n">Groups</span><span class="w"> </span><span class="n">Map</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">For</span><span class="w"> </span><span class="n">Each</span><span class="w"> </span><span class="n">Group</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="n">Calculate</span><span class="w"> </span><span class="n">Count</span><span class="p">]</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">H</span><span class="p">[</span><span class="n">Collect</span><span class="w"> </span><span class="n">Sample</span><span class="w"> </span><span class="n">Records</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">up</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="mi">5</span><span class="p">]</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="n">Create</span><span class="w"> </span><span class="n">Group</span><span class="w"> </span><span class="n">Summary</span><span class="p">]</span>
+<span class="w">    </span><span class="n">I</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">J</span><span class="p">{</span><span class="n">More</span><span class="w"> </span><span class="n">Groups</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">J</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">F</span>
+<span class="w">    </span><span class="n">J</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">K</span><span class="p">[</span><span class="n">Output</span><span class="o">:</span><span class="w"> </span><span class="n">Array</span><span class="w"> </span><span class="n">of</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Group</span><span class="w"> </span><span class="n">Summaries</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<hr>
+<h3 id="08_redaction-data-security">08_redaction (Data Security)</h3>
+<p><strong>Description:</strong> Masks sensitive field values to protect PII and confidential data</p>
+<h4 id="approach-1-state-diagram-plain-masked-transition">Approach 1: State Diagram (Plain → Masked Transition)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">stateDiagram</span><span class="o">-</span><span class="n">v2</span>
+<span class="w">    </span><span class="o">[</span><span class="n">*</span><span class="o">]</span><span class="w"> </span><span class="c1">--&gt; PlainText</span>
+<span class="w">    </span><span class="n">PlainText</span><span class="w"> </span><span class="c1">--&gt; CheckSensitive: Scan fields</span>
+<span class="w">    </span><span class="n">CheckSensitive</span><span class="w"> </span><span class="c1">--&gt; Sensitive: Field in sensitiveFields list</span>
+<span class="w">    </span><span class="n">CheckSensitive</span><span class="w"> </span><span class="c1">--&gt; NonSensitive: Field not sensitive</span>
+<span class="w">    </span><span class="k">Sensitive</span><span class="w"> </span><span class="c1">--&gt; Masked: Apply masking</span>
+<span class="w">    </span><span class="n">NonSensitive</span><span class="w"> </span><span class="c1">--&gt; PassThrough: Keep original</span>
+<span class="w">    </span><span class="n">Masked</span><span class="w"> </span><span class="c1">--&gt; [*]</span>
+<span class="w">    </span><span class="n">PassThrough</span><span class="w"> </span><span class="c1">--&gt; [*]</span>
+
+<span class="w">    </span><span class="n">note</span><span class="w"> </span><span class="nf">right</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">Masked</span>
+<span class="w">        </span><span class="ss">"alice@example.com"</span>
+<span class="w">        </span><span class="err">→</span><span class="w"> </span><span class="ss">"alic***@***"</span>
+<span class="w">    </span><span class="k">end</span><span class="w"> </span><span class="n">note</span>
+</pre></div>
+
+<h4 id="approach-2-block-diagram-field-level-masking">Approach 2: Block Diagram (Field-Level Masking)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">block</span><span class="o">-</span><span class="n">beta</span>
+<span class="w">    </span><span class="n">columns</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">    </span><span class="k">Input</span><span class="o">[</span><span class="n">"Input Record"</span><span class="o">]</span><span class="err">:</span><span class="mi">4</span>
+
+<span class="w">    </span><span class="nf">space</span><span class="err">:</span><span class="mi">4</span>
+
+<span class="w">    </span><span class="nl">block</span><span class="p">:</span><span class="nl">plain</span><span class="p">:</span><span class="mi">2</span>
+<span class="w">        </span><span class="n">Email</span><span class="o">[</span><span class="n">"email:&lt;br/&gt;alice@example.com"</span><span class="o">]</span>
+<span class="w">        </span><span class="n">Phone</span><span class="o">[</span><span class="n">"phone:&lt;br/&gt;555-1234"</span><span class="o">]</span>
+<span class="w">    </span><span class="k">end</span>
+
+<span class="w">    </span><span class="n">Arrow</span><span class="o">[</span><span class="n">"→ Redact →"</span><span class="o">]</span><span class="err">:</span><span class="mi">2</span>
+
+<span class="w">    </span><span class="nf">space</span><span class="err">:</span><span class="mi">4</span>
+
+<span class="w">    </span><span class="nl">block</span><span class="p">:</span><span class="nl">masked</span><span class="p">:</span><span class="mi">2</span>
+<span class="w">        </span><span class="n">EmailM</span><span class="o">[</span><span class="n">"email:&lt;br/&gt;alic***@***"</span><span class="o">]</span>
+<span class="w">        </span><span class="n">PhoneM</span><span class="o">[</span><span class="n">"phone:&lt;br/&gt;555-****"</span><span class="o">]</span>
+<span class="w">    </span><span class="k">end</span>
+
+<span class="w">    </span><span class="nf">space</span><span class="err">:</span><span class="mi">4</span>
+
+<span class="w">    </span><span class="k">Output</span><span class="o">[</span><span class="n">"Redacted Record"</span><span class="o">]</span><span class="err">:</span><span class="mi">4</span>
+
+<span class="w">    </span><span class="k">Input</span><span class="w"> </span><span class="c1">--&gt; plain</span>
+<span class="w">    </span><span class="n">plain</span><span class="w"> </span><span class="c1">--&gt; Arrow</span>
+<span class="w">    </span><span class="n">Arrow</span><span class="w"> </span><span class="c1">--&gt; masked</span>
+<span class="w">    </span><span class="n">masked</span><span class="w"> </span><span class="c1">--&gt; Output</span>
+</pre></div>
+
+<h4 id="approach-3-flowchart-masking-rules">Approach 3: Flowchart (Masking Rules)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Record</span><span class="w"> </span><span class="n">Field</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">Field</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="k">in</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">sensitiveFields</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Keep</span><span class="w"> </span><span class="n">Original</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Value</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">{</span><span class="n">Value</span><span class="w"> </span><span class="n">Type</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">String</span><span class="o">|</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Apply</span><span class="w"> </span><span class="n">Mask</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Pattern</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Other</span><span class="o">|</span><span class="w"> </span><span class="n">C</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">Masked</span><span class="w"> </span><span class="n">Value</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="n">Output</span><span class="w"> </span><span class="n">Field</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">ffe8e8</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<hr>
+<h3 id="09_response_construct-data-delivery">09_response_construct (Data Delivery)</h3>
+<p><strong>Description:</strong> Constructs API-ready response objects with metadata</p>
+<h4 id="approach-1-block-diagram-response-assembly">Approach 1: Block Diagram (Response Assembly)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">block</span><span class="o">-</span><span class="n">beta</span>
+<span class="w">    </span><span class="n">columns</span><span class="w"> </span><span class="mi">5</span>
+
+<span class="w">    </span><span class="n">Data</span><span class="p">[</span><span class="s">"Processed&lt;br/&gt;Data Array"</span><span class="p">]</span><span class="o">:</span><span class="mi">2</span>
+<span class="w">    </span><span class="n">space</span><span class="o">:</span><span class="mi">1</span>
+<span class="w">    </span><span class="n">Meta</span><span class="p">[</span><span class="s">"Context&lt;br/&gt;Metadata"</span><span class="p">]</span><span class="o">:</span><span class="mi">2</span>
+
+<span class="w">    </span><span class="n">space</span><span class="o">:</span><span class="mi">5</span>
+
+<span class="w">    </span><span class="n">Template</span><span class="p">[</span><span class="s">"Response&lt;br/&gt;Template"</span><span class="p">]</span><span class="o">:</span><span class="mi">2</span>
+<span class="w">    </span><span class="n">Arrow</span><span class="p">[</span><span class="s">"→"</span><span class="p">]</span><span class="o">:</span><span class="mi">1</span>
+<span class="w">    </span><span class="n">Assembly</span><span class="p">[</span><span class="s">"Assemble&lt;br/&gt;Response"</span><span class="p">]</span><span class="o">:</span><span class="mi">2</span>
+
+<span class="w">    </span><span class="n">space</span><span class="o">:</span><span class="mi">5</span>
+
+<span class="w">    </span><span class="kr">Output</span><span class="p">[</span><span class="s">"API Response&lt;br/&gt;{data, metadata}"</span><span class="p">]</span><span class="o">:</span><span class="mi">5</span>
+
+<span class="w">    </span><span class="kt">Data</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Assembly</span>
+<span class="w">    </span><span class="n">Meta</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Assembly</span>
+<span class="w">    </span><span class="n">Template</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Assembly</span>
+<span class="w">    </span><span class="n">Assembly</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="kr">Output</span>
+</pre></div>
+
+<h4 id="approach-2-sequence-diagram-assembly-steps">Approach 2: Sequence Diagram (Assembly Steps)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">sequenceDiagram</span>
+<span class="w">    </span><span class="n">participant</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="n">Input</span><span class="w"> </span><span class="kt">Data</span>
+<span class="w">    </span><span class="n">participant</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="n">Template</span>
+<span class="w">    </span><span class="n">participant</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="n">Constructor</span>
+<span class="w">    </span><span class="n">participant</span><span class="w"> </span><span class="n">O</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kr">Output</span>
+
+<span class="w">    </span><span class="n">I</span><span class="o">-&gt;&gt;</span><span class="n">C</span><span class="o">:</span><span class="w"> </span><span class="n">Provide</span><span class="w"> </span><span class="kt">data</span><span class="w"> </span><span class="n">array</span>
+<span class="w">    </span><span class="n">C</span><span class="o">-&gt;&gt;</span><span class="n">C</span><span class="o">:</span><span class="w"> </span><span class="n">Check</span><span class="w"> </span><span class="n">template</span><span class="w"> </span><span class="n">provided</span><span class="o">?</span>
+<span class="w">    </span><span class="n">alt</span><span class="w"> </span><span class="n">Template</span><span class="w"> </span><span class="nf">exists</span>
+<span class="w">        </span><span class="n">T</span><span class="o">-&gt;&gt;</span><span class="n">C</span><span class="o">:</span><span class="w"> </span><span class="n">Field</span><span class="w"> </span><span class="n">mapping</span><span class="w"> </span><span class="n">rules</span>
+<span class="w">        </span><span class="n">C</span><span class="o">-&gt;&gt;</span><span class="n">C</span><span class="o">:</span><span class="w"> </span><span class="kr">Apply</span><span class="w"> </span><span class="n">template</span><span class="w"> </span><span class="n">mapping</span>
+<span class="w">        </span><span class="n">C</span><span class="o">-&gt;&gt;</span><span class="n">C</span><span class="o">:</span><span class="w"> </span><span class="n">Add</span><span class="w"> </span><span class="n">_metadata</span>
+<span class="w">    </span><span class="n">else</span><span class="w"> </span><span class="n">No</span><span class="w"> </span><span class="n">template</span>
+<span class="w">        </span><span class="n">C</span><span class="o">-&gt;&gt;</span><span class="n">C</span><span class="o">:</span><span class="w"> </span><span class="n">Wrap</span><span class="w"> </span><span class="kt">data</span><span class="w"> </span><span class="kr">as</span><span class="o">-</span><span class="n">is</span>
+<span class="w">        </span><span class="n">C</span><span class="o">-&gt;&gt;</span><span class="n">C</span><span class="o">:</span><span class="w"> </span><span class="n">Add</span><span class="w"> </span><span class="n">metadata</span>
+<span class="w">    </span><span class="kd">end</span>
+<span class="w">    </span><span class="n">C</span><span class="o">-&gt;&gt;</span><span class="n">O</span><span class="o">:</span><span class="w"> </span><span class="kr">Return</span><span class="w"> </span><span class="n">API</span><span class="w"> </span><span class="n">response</span>
+
+<span class="w">    </span><span class="n">Note</span><span class="w"> </span><span class="n">over</span><span class="w"> </span><span class="n">O</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="n">data</span><span class="o">:</span><span class="w"> </span><span class="p">[...],</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">metadata</span><span class="o">:</span><span class="w"> </span><span class="p">{...}}</span>
+</pre></div>
+
+<h4 id="approach-3-flowchart-template-mapping">Approach 3: Flowchart (Template Mapping)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Input</span><span class="w"> </span><span class="n">Records</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">Template</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Provided</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">Wrap</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">metadata</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Default</span><span class="w"> </span><span class="n">Format</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">For</span><span class="w"> </span><span class="n">Each</span><span class="w"> </span><span class="n">Record</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Apply</span><span class="w"> </span><span class="n">Field</span><span class="w"> </span><span class="n">Mapping</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">Source</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">Target</span><span class="p">]</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">Add</span><span class="w"> </span><span class="n">_metadata</span><span class="p">]</span>
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">G</span><span class="p">{</span><span class="n">More</span><span class="w"> </span><span class="n">Records</span><span class="o">?</span><span class="p">}</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">Yes</span><span class="o">|</span><span class="w"> </span><span class="n">D</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;|</span><span class="n">No</span><span class="o">|</span><span class="w"> </span><span class="n">H</span><span class="p">[</span><span class="n">Wrap</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">Response</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="n">Output</span><span class="w"> </span><span class="n">Response</span><span class="p">]</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<hr>
+<h3 id="10_persistence-data-delivery">10_persistence (Data Delivery)</h3>
+<p><strong>Description:</strong> Writes processed data to JSON files for durable storage</p>
+<h4 id="approach-1-state-diagram-memory-disk-transition">Approach 1: State Diagram (Memory → Disk Transition)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">stateDiagram</span><span class="o">-</span><span class="n">v2</span>
+<span class="w">    </span><span class="p">[</span><span class="o">*</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">InMemory</span><span class="o">:</span><span class="w"> </span><span class="kt">Data</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="n">RAM</span>
+<span class="w">    </span><span class="n">InMemory</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Serializing</span><span class="o">:</span><span class="w"> </span><span class="n">JSON</span><span class="p">.</span><span class="n">stringify</span><span class="p">()</span>
+<span class="w">    </span><span class="n">Serializing</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Writing</span><span class="o">:</span><span class="w"> </span><span class="n">fs</span><span class="p">.</span><span class="n">writeFile</span><span class="p">()</span>
+<span class="w">    </span><span class="n">Writing</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">OnDisk</span><span class="o">:</span><span class="w"> </span><span class="n">Persisted</span>
+<span class="w">    </span><span class="n">OnDisk</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">*</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">note</span><span class="w"> </span><span class="kr">right</span><span class="w"> </span><span class="kr">of</span><span class="w"> </span><span class="n">InMemory</span>
+<span class="w">        </span><span class="n">JavaScript</span><span class="w"> </span><span class="n">objects</span>
+<span class="w">        </span><span class="kr">in</span><span class="w"> </span><span class="n">memory</span>
+<span class="w">    </span><span class="kd">end </span><span class="n">note</span>
+
+<span class="w">    </span><span class="n">note</span><span class="w"> </span><span class="kr">right</span><span class="w"> </span><span class="kr">of</span><span class="w"> </span><span class="n">OnDisk</span>
+<span class="w">        </span><span class="p">.</span><span class="n">json</span><span class="w"> </span><span class="n">file</span>
+<span class="w">        </span><span class="n">on</span><span class="w"> </span><span class="n">disk</span>
+<span class="w">    </span><span class="kd">end </span><span class="n">note</span>
+</pre></div>
+
+<h4 id="approach-2-flowchart-persistence-process">Approach 2: Flowchart (Persistence Process)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">flowchart</span><span class="w"> </span><span class="n">LR</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="kr">In</span><span class="o">-</span><span class="n">Memory</span><span class="w"> </span><span class="n">Data</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">Create</span><span class="w"> </span><span class="kr">Output</span><span class="w"> </span><span class="n">Dir</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="nf">If</span><span class="w"> </span><span class="kr">Not</span><span class="w"> </span><span class="nf">Exists</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="kr">Build</span><span class="w"> </span><span class="n">File</span><span class="w"> </span><span class="n">Path</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="n">outputName</span><span class="p">.</span><span class="n">json</span><span class="p">]</span>
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="n">Serialize</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">JSON</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="mi">2</span><span class="o">-</span><span class="n">space</span><span class="w"> </span><span class="n">indent</span><span class="p">]</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="n">Write</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">File</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="kr">Overwrite</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="nf">exists</span><span class="p">]</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">[</span><span class="n">File</span><span class="w"> </span><span class="n">Saved</span><span class="o">&lt;</span><span class="n">br</span><span class="o">/&gt;</span><span class="kr">Return</span><span class="w"> </span><span class="n">Path</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e1f5ff</span>
+<span class="w">    </span><span class="n">style</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">fill</span><span class="o">:</span><span class="err">#</span><span class="n">e7f9e7</span>
+</pre></div>
+
+<h4 id="approach-3-git-graph-style-versioning-concept">Approach 3: Git Graph Style (Versioning Concept)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base', 'gitGraph': {'showCommitLabel': false}}}%%</span>
+<span class="n">gitGraph</span>
+<span class="w">    </span><span class="s">commit</span><span class="w"> </span><span class="s">id:</span><span class="w"> </span><span class="s">"Run</span><span class="w"> </span><span class="s">1:</span><span class="w"> </span><span class="s">v1.json"</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s">"Run 2: v2.json"</span>
+<span class="w">    </span><span class="n">branch</span><span class="w"> </span><span class="n">run3</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s">"Run 3: v3.json"</span>
+<span class="w">    </span><span class="n">checkout</span><span class="w"> </span><span class="n">main</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s">"Run 4: v4.json"</span>
+<span class="w">    </span><span class="n">merge</span><span class="w"> </span><span class="n">run3</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s">"Latest: final.json"</span>
+</pre></div>
+
+<hr>
+<h3 id="11_lineage_observability-data-observability">11_lineage_observability (Data Observability)</h3>
+<p><strong>Description:</strong> Tracks data lineage and operation metadata across pipeline execution</p>
+<h4 id="approach-1-git-graph-provenance-dag">Approach 1: Git Graph (Provenance DAG)</h4>
+<div class="code"><pre class="code literal-block"><span class="o">%%</span><span class="p">{</span><span class="n">init</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s1">'theme'</span><span class="p">:</span><span class="s1">'base'</span><span class="p">}}</span><span class="o">%%</span>
+<span class="n">gitGraph</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"01_validation"</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"02_normalization"</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"03_deduplication"</span>
+<span class="w">    </span><span class="n">branch</span><span class="w"> </span><span class="n">enrichment</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"04_transformation"</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"05_join_merge"</span>
+<span class="w">    </span><span class="n">checkout</span><span class="w"> </span><span class="n">main</span>
+<span class="w">    </span><span class="n">merge</span><span class="w"> </span><span class="n">enrichment</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"06_filter_sort"</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"07_aggregation"</span>
+<span class="w">    </span><span class="n">branch</span><span class="w"> </span><span class="n">security</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"08_redaction"</span>
+<span class="w">    </span><span class="n">checkout</span><span class="w"> </span><span class="n">main</span>
+<span class="w">    </span><span class="n">merge</span><span class="w"> </span><span class="n">security</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"09_response_construct"</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"10_persistence"</span>
+<span class="w">    </span><span class="n">commit</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="s2">"11_lineage (current)"</span>
+</pre></div>
+
+<h4 id="approach-2-gantt-chart-operation-timeline">Approach 2: Gantt Chart (Operation Timeline)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">gantt</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="n">Pipeline</span><span class="w"> </span><span class="n">Execution</span><span class="w"> </span><span class="n">Timeline</span>
+<span class="w">    </span><span class="n">dateFormat</span><span class="w"> </span><span class="n">X</span>
+<span class="w">    </span><span class="n">axisFormat</span><span class="w"> </span><span class="o">%</span><span class="n">L</span><span class="w"> </span><span class="n">ms</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Quality</span>
+<span class="w">    </span><span class="mh">01</span><span class="n">_validation</span><span class="w">      </span><span class="o">:</span><span class="n">a1</span><span class="p">,</span><span class="w"> </span><span class="mh">0</span><span class="p">,</span><span class="w"> </span><span class="mh">50</span>
+<span class="w">    </span><span class="mh">02</span><span class="n">_normalization</span><span class="w">   </span><span class="o">:</span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">a1</span><span class="p">,</span><span class="w"> </span><span class="mh">40</span>
+<span class="w">    </span><span class="mh">03</span><span class="n">_deduplication</span><span class="w">   </span><span class="o">:</span><span class="n">a3</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="mh">60</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Enrichment</span>
+<span class="w">    </span><span class="mh">04</span><span class="n">_transformation</span><span class="w">  </span><span class="o">:</span><span class="n">b1</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">a3</span><span class="p">,</span><span class="w"> </span><span class="mh">45</span>
+<span class="w">    </span><span class="mh">05</span><span class="n">_join_merge</span><span class="w">      </span><span class="o">:</span><span class="n">b2</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">b1</span><span class="p">,</span><span class="w"> </span><span class="mh">70</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Filtering</span>
+<span class="w">    </span><span class="mh">06</span><span class="n">_filter_sort</span><span class="w">     </span><span class="o">:</span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">b2</span><span class="p">,</span><span class="w"> </span><span class="mh">55</span>
+<span class="w">    </span><span class="mh">07</span><span class="n">_aggregation</span><span class="w">     </span><span class="o">:</span><span class="n">c2</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="mh">50</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Security</span>
+<span class="w">    </span><span class="mh">08</span><span class="n">_redaction</span><span class="w">       </span><span class="o">:</span><span class="n">d1</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">c2</span><span class="p">,</span><span class="w"> </span><span class="mh">30</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Delivery</span>
+<span class="w">    </span><span class="mh">09</span><span class="n">_response</span><span class="w">        </span><span class="o">:</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">d1</span><span class="p">,</span><span class="w"> </span><span class="mh">25</span>
+<span class="w">    </span><span class="mh">10</span><span class="n">_persistence</span><span class="w">     </span><span class="o">:</span><span class="n">e2</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="mh">40</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Tracking</span>
+<span class="w">    </span><span class="mh">11</span><span class="n">_lineage</span><span class="w">         </span><span class="o">:</span><span class="n">f1</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">e2</span><span class="p">,</span><span class="w"> </span><span class="mh">35</span>
+</pre></div>
+
+<h4 id="approach-3-mindmap-metadata-hierarchy">Approach 3: Mindmap (Metadata Hierarchy)</h4>
+<div class="code"><pre class="code literal-block">mindmap
+  root((Lineage Data))
+    Execution Context
+      Seed
+      Timestamp
+      Output Directory
+    Operation Chain
+      01_validation
+        validCount
+        errorCount
+      02_normalization
+        fieldsNormalized
+      03_deduplication
+        duplicatesRemoved
+      ...through 11_lineage
+    Provenance
+      Data Sources
+      Transformation History
+      Field Mappings
+</pre></div>
+
+<hr>
+<h3 id="bonus-complete-pipeline-visualizations">Bonus: Complete Pipeline Visualizations</h3>
+<h4 id="pipeline-as-gantt-temporal-view">Pipeline as Gantt (Temporal View)</h4>
+<div class="code"><pre class="code literal-block"><span class="n">gantt</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="n">Complete</span><span class="w"> </span><span class="n">GuidedMapping</span><span class="w"> </span><span class="n">Pipeline</span><span class="w"> </span><span class="n">Timeline</span>
+<span class="w">    </span><span class="n">dateFormat</span><span class="w"> </span><span class="n">X</span>
+<span class="w">    </span><span class="n">axisFormat</span><span class="w"> </span><span class="o">%</span><span class="n">L</span><span class="w"> </span><span class="n">ms</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Phase</span><span class="w"> </span><span class="mh">1</span><span class="o">:</span><span class="w"> </span><span class="n">Quality</span>
+<span class="w">    </span><span class="mh">01</span><span class="n">_validation</span><span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="mh">0</span><span class="p">,</span><span class="w"> </span><span class="mh">50</span>
+<span class="w">    </span><span class="mh">02</span><span class="n">_normalization</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="mh">40</span><span class="p">,</span><span class="w"> </span><span class="mh">90</span>
+<span class="w">    </span><span class="mh">03</span><span class="n">_deduplication</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="mh">60</span><span class="p">,</span><span class="w"> </span><span class="mh">150</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Phase</span><span class="w"> </span><span class="mh">2</span><span class="o">:</span><span class="w"> </span><span class="n">Enrichment</span>
+<span class="w">    </span><span class="mh">04</span><span class="n">_transformation</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="mh">45</span><span class="p">,</span><span class="w"> </span><span class="mh">195</span>
+<span class="w">    </span><span class="mh">05</span><span class="n">_join_merge</span><span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="mh">70</span><span class="p">,</span><span class="w"> </span><span class="mh">265</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Phase</span><span class="w"> </span><span class="mh">3</span><span class="o">:</span><span class="w"> </span><span class="n">Filtering</span>
+<span class="w">    </span><span class="mh">06</span><span class="n">_filter_sort</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="mh">55</span><span class="p">,</span><span class="w"> </span><span class="mh">320</span>
+<span class="w">    </span><span class="mh">07</span><span class="n">_aggregation</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="mh">50</span><span class="p">,</span><span class="w"> </span><span class="mh">370</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Phase</span><span class="w"> </span><span class="mh">4</span><span class="o">:</span><span class="w"> </span><span class="n">Security</span>
+<span class="w">    </span><span class="mh">08</span><span class="n">_redaction</span><span class="w">       </span><span class="o">:</span><span class="w"> </span><span class="mh">30</span><span class="p">,</span><span class="w"> </span><span class="mh">400</span>
+
+<span class="w">    </span><span class="n">section</span><span class="w"> </span><span class="n">Phase</span><span class="w"> </span><span class="mh">5</span><span class="o">:</span><span class="w"> </span><span class="n">Delivery</span>
+<span class="w">    </span><span class="mh">09</span><span class="n">_response</span><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="mh">25</span><span class="p">,</span><span class="w"> </span><span class="mh">425</span>
+<span class="w">    </span><span class="mh">10</span><span class="n">_persistence</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="mh">40</span><span class="p">,</span><span class="w"> </span><span class="mh">465</span>
+<span class="w">    </span><span class="mh">11</span><span class="n">_lineage</span><span class="w">         </span><span class="o">:</span><span class="w"> </span><span class="mh">35</span><span class="p">,</span><span class="w"> </span><span class="mh">500</span>
+</pre></div>
+
+<h4 id="pipeline-as-sankey-volume-flow">Pipeline as Sankey (Volume Flow)</h4>
+<div class="code"><pre class="code literal-block"><span class="c">%%{init: {'theme':'base'}}%%</span>
+<span class="n">sankey</span><span class="o">-</span><span class="nb">beta</span>
+
+<span class="n">Input</span><span class="w"> </span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span>01<span class="n">_validation</span><span class="w"> </span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span><span class="mi">1000</span>
+01<span class="n">_validation</span><span class="w"> </span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span>02<span class="n">_normalization</span><span class="w"> </span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span><span class="mi">1000</span>
+02<span class="n">_normalization</span><span class="w"> </span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span>03<span class="n">_deduplication</span><span class="w"> </span><span class="p">(</span><span class="mi">850</span><span class="p">),</span><span class="mi">850</span>
+02<span class="n">_normalization</span><span class="w"> </span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span><span class="n">Duplicates</span><span class="w"> </span><span class="n">Removed</span><span class="w"> </span><span class="p">(</span><span class="mi">150</span><span class="p">),</span><span class="mi">150</span>
+03<span class="n">_deduplication</span><span class="w"> </span><span class="p">(</span><span class="mi">850</span><span class="p">),</span>04<span class="n">_transformation</span><span class="w"> </span><span class="p">(</span><span class="mi">850</span><span class="p">),</span><span class="mi">850</span>
+04<span class="n">_transformation</span><span class="w"> </span><span class="p">(</span><span class="mi">850</span><span class="p">),</span>05<span class="n">_join_merge</span><span class="w"> </span><span class="p">(</span><span class="mi">850</span><span class="p">),</span><span class="mi">850</span>
+05<span class="n">_join_merge</span><span class="w"> </span><span class="p">(</span><span class="mi">850</span><span class="p">),</span>06<span class="n">_filter_sort</span><span class="w"> </span><span class="p">(</span><span class="mi">600</span><span class="p">),</span><span class="mi">600</span>
+05<span class="n">_join_merge</span><span class="w"> </span><span class="p">(</span><span class="mi">850</span><span class="p">),</span><span class="n">Filtered</span><span class="w"> </span><span class="n">Out</span><span class="w"> </span><span class="p">(</span><span class="mi">250</span><span class="p">),</span><span class="mi">250</span>
+06<span class="n">_filter_sort</span><span class="w"> </span><span class="p">(</span><span class="mi">600</span><span class="p">),</span>07<span class="n">_aggregation</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="mi">5</span>
+07<span class="n">_aggregation</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span>08<span class="n">_redaction</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="mi">5</span>
+08<span class="n">_redaction</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span>09<span class="n">_response</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="mi">5</span>
+09<span class="n">_response</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span>10<span class="n">_persistence</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="mi">5</span>
+10<span class="n">_persistence</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span>11<span class="n">_lineage</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="mi">5</span>
+11<span class="n">_lineage</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="n">Final</span><span class="w"> </span><span class="n">Output</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="mi">5</span>
+</pre></div>
+
+<h4 id="category-overview-as-quadrant">Category Overview as Quadrant</h4>
+<div class="code"><pre class="code literal-block"><span class="n">quadrantChart</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="n">Operation</span><span class="w"> </span><span class="n">Categories</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">Impact</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Complexity</span>
+<span class="w">    </span><span class="n">x</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">Low</span><span class="w"> </span><span class="n">Complexity</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">High</span><span class="w"> </span><span class="n">Complexity</span>
+<span class="w">    </span><span class="n">y</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Reduction</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Enrichment</span>
+<span class="w">    </span><span class="n">quadrant</span><span class="o">-</span><span class="mi">1</span><span class="w"> </span><span class="nb nb-Type">Transform</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Enrich</span>
+<span class="w">    </span><span class="n">quadrant</span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="n">Combine</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Construct</span>
+<span class="w">    </span><span class="n">quadrant</span><span class="o">-</span><span class="mi">3</span><span class="w"> </span><span class="n">Filter</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Validate</span>
+<span class="w">    </span><span class="n">quadrant</span><span class="o">-</span><span class="mi">4</span><span class="w"> </span><span class="n">Secure</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Persist</span>
+
+<span class="w">    </span><span class="mi">01</span><span class="n">_validation</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">02</span><span class="n">_normalization</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">03</span><span class="n">_deduplication</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">04</span><span class="n">_transformation</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.6</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">05</span><span class="n">_join_merge</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.7</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">06</span><span class="n">_filter_sort</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.7</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">07</span><span class="n">_aggregation</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.6</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">08</span><span class="n">_redaction</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.6</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">09</span><span class="n">_response_construct</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.7</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">10</span><span class="n">_persistence</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">]</span>
+<span class="w">    </span><span class="mi">11</span><span class="n">_lineage</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.7</span><span class="p">,</span><span class="w"> </span><span class="mf">0.9</span><span class="p">]</span>
+</pre></div>
+
+<hr>
+<h3 id="summary-diagram-type-effectiveness">Summary: Diagram Type Effectiveness</h3>
+<table>
+<thead><tr>
+<th>Diagram Type</th>
+<th>Best For</th>
+<th>Example Operations</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>State Diagram</strong></td>
+<td>State transitions</td>
+<td>validation, redaction, persistence</td>
+</tr>
+<tr>
+<td><strong>Flowchart</strong></td>
+<td>Decision logic, processes</td>
+<td>All operations (versatile)</td>
+</tr>
+<tr>
+<td><strong>Sankey</strong></td>
+<td>Volume/flow visualization</td>
+<td>deduplication, filtering, normalization</td>
+</tr>
+<tr>
+<td><strong>Pie Chart</strong></td>
+<td>Distribution metrics</td>
+<td>aggregation, deduplication results</td>
+</tr>
+<tr>
+<td><strong>ER Diagram</strong></td>
+<td>Data relationships</td>
+<td>join_merge</td>
+</tr>
+<tr>
+<td><strong>Mindmap</strong></td>
+<td>Hierarchical concepts</td>
+<td>transformation, lineage</td>
+</tr>
+<tr>
+<td><strong>Block Diagram</strong></td>
+<td>Component architecture</td>
+<td>normalization, response_construct</td>
+</tr>
+<tr>
+<td><strong>Sequence</strong></td>
+<td>Interaction steps</td>
+<td>response_construct</td>
+</tr>
+<tr>
+<td><strong>Git Graph</strong></td>
+<td>Provenance/versioning</td>
+<td>lineage, persistence</td>
+</tr>
+<tr>
+<td><strong>Gantt</strong></td>
+<td>Timeline/temporal</td>
+<td>lineage, pipeline overview</td>
+</tr>
+<tr>
+<td><strong>Quadrant</strong></td>
+<td>2D categorization</td>
+<td>filtering criteria, category overview</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Next Steps:</strong>
+1. Test rendering in GitHub markdown preview
+2. Identify most effective diagram per operation
+3. Refine and add to official operation documentation
+4. Update visual documentation standards based on findings</p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href="../">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="../assets/js/all-nocdn.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html prefix="        og: http://ogp.me/ns# article: http://ogp.me/ns/article#     " vocab="http://ogp.me/ns" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>index | GuidedMapping Documentation</title>
+<link href="assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="canonical" href="https://rpapub.github.io/GuidedMapping/">
+<!--[if lt IE 9]><script src="assets/js/html5shiv-printshiv.min.js"></script><![endif]--><link rel="stylesheet" href="assets/css/custom.css">
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+        // Initialize Mermaid with Solarized Light theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            themeVariables: {
+                // Solarized Light colors
+                primaryColor: '#eee8d5',
+                primaryTextColor: '#586e75',
+                primaryBorderColor: '#cb4b16',
+                lineColor: '#93a1a1',
+                secondaryColor: '#fdf6e3',
+                tertiaryColor: '#eee8d5',
+
+                // Node colors
+                mainBkg: '#eee8d5',
+                nodeBorder: '#cb4b16',
+                clusterBkg: '#fdf6e3',
+                clusterBorder: '#b58900',
+
+                // Text
+                titleColor: '#cb4b16',
+                edgeLabelBackground: '#fdf6e3',
+
+                // Special node colors
+                specialNodeColor: '#cb4b16',
+                errorBkgColor: '#dc322f',
+                errorTextColor: '#fdf6e3'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Convert code blocks that start with "graph" or "flowchart" to mermaid diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('pre.code.literal-block').forEach(function(block) {
+                const code = block.textContent.trim();
+                // Check if this looks like a mermaid diagram
+                if (code.match(/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph)/)) {
+                    // Create a new div with class mermaid
+                    const mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.textContent = code;
+
+                    // Replace the code block with the mermaid div
+                    block.parentNode.replaceChild(mermaidDiv, block);
+                }
+            });
+
+            // Now render all mermaid diagrams
+            mermaid.run();
+        });
+    </script><meta name="author" content="Christian Prior-Mamulyan">
+<meta property="og:site_name" content="GuidedMapping Documentation">
+<meta property="og:title" content="index">
+<meta property="og:url" content="https://rpapub.github.io/GuidedMapping/">
+<meta property="og:description" content="GuidedMapping Documentation
+Complete documentation for the GuidedMapping data transformation pipeline.
+Architecture &amp; Pipeline
+
+Pipeline Architecture - Visual overview of the 11-operation pipeline wit">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-06T14:24:24Z">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        
+        <header id="header"><div class="container">
+                <h1 id="brand"><a href="." title="GuidedMapping Documentation" rel="home">
+                    GuidedMapping Documentation
+                </a></h1>
+                <p id="blog-description">Data transformation pipeline implementing the Eleven Fundamental Data Operations</p>
+
+                
+                <nav id="menu"><ul>
+<li><a href=".">Home</a></li>
+                        <li><a href="pipeline-architecture/">Pipeline Architecture</a></li>
+                        <li><a href="operations/">Operations</a></li>
+                        <li><a href="visualizations/">Visualizations</a></li>
+                        <li><a href="styleguide/">Styleguide</a></li>
+                    </ul></nav>
+</div>
+        </header><main id="content"><div class="container">
+                
+<article class="post-text storypage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">index</a></h1>
+
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <h2 id="guidedmapping-documentation">GuidedMapping Documentation</h2>
+<p>Complete documentation for the GuidedMapping data transformation pipeline.</p>
+<h3 id="architecture-pipeline">Architecture &amp; Pipeline</h3>
+<ul>
+<li>
+<strong><a href="pipeline-architecture/">Pipeline Architecture</a></strong> - Visual overview of the 11-operation pipeline with Mermaid diagrams</li>
+<li>
+<strong><a href="visualizations/">Operation Visualizations</a></strong> - Auto-generated input/output comparisons from real pipeline runs</li>
+</ul>
+<h3 id="code-styleguide">Code Styleguide</h3>
+<ul>
+<li>
+<strong><a href="styleguide/readme">Styleguide Overview</a></strong> - Coding standards and best practices</li>
+<li>
+<strong><a href="styleguide/01-documentation">Documentation Standards</a></strong> - JSDoc formatting and quality guidelines</li>
+<li>
+<strong><a href="styleguide/02-visual-documentation">Visual Documentation Standards</a></strong> - Diagram guidelines and visualization best practices</li>
+</ul>
+<h3 id="architecture-decision-records">Architecture Decision Records</h3>
+<ul>
+<li>
+<strong><a href="adr/adr-001-documentation-strategy">ADR-001: Documentation Strategy</a></strong> - JSDoc-style documentation with automated extraction</li>
+</ul>
+<h3 id="operations-reference">Operations Reference</h3>
+<p>Auto-generated documentation from JSDoc comments in operation source files.</p>
+<h4 id="01_validation"><a href="operations/01_validation">01_validation</a></h4>
+<p><strong>Category:</strong> Data Quality</p>
+<p>Validates input records against a JSON Schema and reports validation errors</p>
+<h4 id="02_normalization"><a href="operations/02_normalization">02_normalization</a></h4>
+<p><strong>Category:</strong> Data Quality</p>
+<p>Standardizes field names and formats to ensure consistent data representation across different source systems</p>
+<h4 id="03_deduplication"><a href="operations/03_deduplication">03_deduplication</a></h4>
+<p><strong>Category:</strong> Data Quality</p>
+<p>Removes duplicate records based on configurable key fields using deterministic hash-based matching</p>
+<h4 id="04_transformation"><a href="operations/04_transformation">04_transformation</a></h4>
+<p><strong>Category:</strong> Data Enrichment</p>
+<p>Derives new fields from existing data and adds processing metadata to enable data lineage tracking</p>
+<h4 id="05_join_merge"><a href="operations/05_join_merge">05_join_merge</a></h4>
+<p><strong>Category:</strong> Data Integration</p>
+<p>Combines records from two datasets using a left join strategy based on configurable key fields</p>
+<h4 id="06_filter_sort"><a href="operations/06_filter_sort">06_filter_sort</a></h4>
+<p><strong>Category:</strong> Data Filtering</p>
+<p>Filters records based on custom criteria and sorts results by specified field using stable sort algorithm</p>
+<h4 id="07_aggregation_window"><a href="operations/07_aggregation_window">07_aggregation_window</a></h4>
+<p><strong>Category:</strong> Data Filtering</p>
+<p>Groups records by a field value and calculates aggregate metrics (count) for each group</p>
+<h4 id="08_redaction"><a href="operations/08_redaction">08_redaction</a></h4>
+<p><strong>Category:</strong> Data Security</p>
+<p>Masks sensitive field values to protect personally identifiable information (PII) and other confidential data</p>
+<h4 id="09_response_construct"><a href="operations/09_response_construct">09_response_construct</a></h4>
+<p><strong>Category:</strong> Data Delivery</p>
+<p>Constructs API-ready response objects with metadata and optional field mapping based on templates</p>
+<h4 id="10_persistence"><a href="operations/10_persistence">10_persistence</a></h4>
+<p><strong>Category:</strong> Data Delivery</p>
+<p>Writes processed data to JSON files in the operation's output directory for durable storage</p>
+<h4 id="11_lineage_observability"><a href="operations/11_lineage_observability">11_lineage_observability</a></h4>
+<p><strong>Category:</strong> Data Observability</p>
+<p>Tracks data lineage and operation metadata across pipeline execution for observability and debugging</p>
+<hr>
+<p><em>Last generated: 2025-10-06T10:20:54.620Z</em></p>
+    </div>
+    
+
+</article>
+</div>
+        </main><footer id="footer"><div class="container">
+                <p>
+                    <a href="https://github.com/rpapub/GuidedMapping" target="_blank">GitHub Repository</a>
+                    <span class="separator">|</span>
+                    <a href=".">Documentation Home</a>
+                </p>
+                <p class="footer-meta">
+                    <small>
+                        © Christian Prior-Mamulyan
+                        <span class="separator">|</span>
+                        License: CC-BY
+                        <span class="separator">|</span>
+                        Powered by <a href="https://getnikola.com">Nikola</a>
+                    </small>
+                </p>
+            </div>
+        </footer>
+</div>
+
+    
+            <script src="assets/js/all-nocdn.js"></script>
+</body>
+</html>
